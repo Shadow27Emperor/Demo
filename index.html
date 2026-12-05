@@ -1,0 +1,1688 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Fitness Coaching Hub — by aroes</title>
+
+  <!-- Inter Font Exclusively -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent: #10B981;
+      --accent-rgb: 16, 185, 129;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #050505;
+      color: #F4F4F5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ambient top-edge accent glow so glass cards catch light */
+    .ambient-shell {
+      position: relative;
+      background:
+        radial-gradient(ellipse 85% 240px at 50% -30px, rgba(var(--accent-rgb), 0.16), transparent 72%),
+        radial-gradient(ellipse 60% 180px at 85% 10%, rgba(255, 255, 255, 0.035), transparent 70%),
+        #050505;
+    }
+
+    /* Apple-Style Dark Glassmorphism + Machined Metallic Beveled Border */
+    .glass-card {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.055) 0%,
+        rgba(255, 255, 255, 0.022) 100%
+      );
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.45),
+        0 18px 40px -16px rgba(0, 0, 0, 0.78);
+      border-radius: 22px;
+    }
+
+    .glass-surface {
+      background: rgba(12, 12, 15, 0.78);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .glass-pill:active {
+      transform: scale(0.97);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      color: #FAFAFA;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.065);
+    }
+    .glass-input::placeholder {
+      color: #71717A;
+    }
+
+    /* Primary Metallic Glowing Accent Button */
+    .btn-accent {
+      background: linear-gradient(180deg, rgba(var(--accent-rgb), 1) 0%, rgba(var(--accent-rgb), 0.82) 100%);
+      color: #03150E;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+        0 10px 26px -8px rgba(var(--accent-rgb), 0.55);
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-accent:active {
+      transform: scale(0.975);
+      filter: brightness(0.95);
+    }
+    .btn-accent:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Semantic Alert Glass Banners */
+    .glass-danger {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.06) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      box-shadow: inset 0 1px 0 0 rgba(252, 165, 165, 0.22);
+    }
+
+    .glass-amber {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.05) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow: inset 0 1px 0 0 rgba(253, 230, 138, 0.22);
+    }
+
+    /* Bottom Sheet Backdrop & Slide-Up */
+    .sheet-backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .sheet-panel {
+      background: linear-gradient(180deg, rgba(22, 22, 26, 0.96) 0%, rgba(10, 10, 13, 0.98) 100%);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+        0 -20px 50px rgba(0, 0, 0, 0.85);
+      border-radius: 26px 26px 0 0;
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .accent-dot {
+      background-color: var(--accent);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.9);
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile-First Frame (max 430px centered on desktop, full-bleed on phones) -->
+  <div id="app-shell" class="ambient-shell w-full max-w-[430px] mx-auto min-h-[100dvh] sm:border-x sm:border-white/[0.07] flex flex-col relative pb-28">
+    <!-- Sticky Live-Sync Top Bar -->
+    <header id="top-bar" class="sticky top-0 z-30 glass-surface px-4 py-3 flex items-center justify-between gap-2"></header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="flex-1 px-4 pt-4 space-y-4"></main>
+  </div>
+
+  <!-- Modal / Bottom Sheet Container -->
+  <div id="modal-root"></div>
+
+  <!-- Floating Bottom Live-Sync / Undo Toast Container -->
+  <div id="toast-root" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-[398px] pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. UX_ADAPTER LAYER (Cleanly Separated From UI — Mirrors lib/ux.js)
+     *    Handles: White-Label URL parsing, localStorage persistence (zero fake
+     *    data), IST day boundaries, 400px WebP Canvas compression, wa.me links,
+     *    double-tap locks, check-in draft auto-save, and wake re-sync.
+     * =========================================================================
+     */
+    const UX_ADAPTER = (() => {
+      const STORAGE_KEY = 'aroes_pt_real_demo_v1';
+      const inFlightLocks = new Set();
+
+      // --- White-Label URL Engine ---
+      function hexToRgbTuple(hex) {
+        const clean = hex.replace('#', '');
+        const full = clean.length === 3
+          ? clean.split('').map(c => c + c).join('')
+          : clean;
+        const num = parseInt(full, 16);
+        if (Number.isNaN(num)) return '16, 185, 129';
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
+      function parseBrandConfig() {
+        const params = new URLSearchParams(window.location.search);
+        const brandName = (params.get('b') || params.get('brand') || 'Fit With Arpit').trim() || 'Fit With Arpit';
+        const coachName = (params.get('c') || params.get('coach') || 'Coach Arpit').trim() || 'Coach Arpit';
+        const rawAccent = (params.get('a') || params.get('accent') || '10B981').replace(/^#/, '').trim();
+        const isValidHex = /^[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(rawAccent);
+        const accentHex = `#${isValidHex ? rawAccent : '10B981'}`;
+        const accentRgb = hexToRgbTuple(accentHex);
+
+        document.documentElement.style.setProperty('--accent', accentHex);
+        document.documentElement.style.setProperty('--accent-rgb', accentRgb);
+        document.title = `${brandName} — by aroes`;
+
+        return {
+          brandName,
+          coachName,
+          coachWhatsapp: '919999999999',
+          accentHex,
+          accentRgb,
+          subLabel: '- by aroes',
+        };
+      }
+
+      // --- Storage Helpers (Zero Fake Data) ---
+      function emptyStore() {
+        return { clients: [], checkins: [], meals: [] };
+      }
+
+      function readStore() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return emptyStore();
+          const parsed = JSON.parse(raw);
+          return {
+            clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+            checkins: Array.isArray(parsed.checkins) ? parsed.checkins : [],
+            meals: Array.isArray(parsed.meals) ? parsed.meals : [],
+          };
+        } catch {
+          return emptyStore();
+        }
+      }
+
+      function writeStore(store) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          return true;
+        } catch (err) {
+          throw new Error('Local storage is full. Clear old data to continue.');
+        }
+      }
+
+      function generateId(prefix = 'id') {
+        if (window.crypto && crypto.randomUUID) {
+          return `${prefix}_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
+        }
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function generateAccessToken() {
+        if (window.crypto && crypto.randomUUID) {
+          return crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+        }
+        return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+      }
+
+      // --- IST (Asia/Kolkata) Time Helpers ---
+      function getIstDayStartMs() {
+        const now = new Date();
+        const istOffsetMs = 5.5 * 60 * 60 * 1000;
+        const istNow = new Date(now.getTime() + istOffsetMs);
+        return Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate()) - istOffsetMs;
+      }
+
+      function formatIstTime(isoString) {
+        if (!isoString) return '';
+        try {
+          return new Intl.DateTimeFormat('en-IN', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+            timeZone: 'Asia/Kolkata',
+          }).format(new Date(isoString));
+        } catch {
+          return '';
+        }
+      }
+
+      function isRenewalDue(sessionsLeft, planExpiry) {
+        if (Number(sessionsLeft) <= 2) return true;
+        if (!planExpiry) return false;
+        const expiryMs = new Date(`${planExpiry}T23:59:59+05:30`).getTime();
+        if (Number.isNaN(expiryMs)) return false;
+        return expiryMs - Date.now() <= 5 * 24 * 60 * 60 * 1000;
+      }
+
+      // --- URL & WhatsApp Builders ---
+      function sanitizeMeetUrl(raw = '') {
+        const trimmed = String(raw).trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
+        return '';
+      }
+
+      function formatPhoneForWhatsApp(rawPhone = '') {
+        let digits = String(rawPhone).replace(/\D/g, '');
+        if (digits.length === 11 && digits.startsWith('0')) {
+          digits = `91${digits.slice(1)}`;
+        } else if (digits.length === 10) {
+          digits = `91${digits}`;
+        }
+        return digits;
+      }
+
+      function buildWhatsAppUrl(rawPhone, message) {
+        const digits = formatPhoneForWhatsApp(rawPhone);
+        const text = encodeURIComponent(String(message || '').trim());
+        return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`;
+      }
+
+      function buildClientPortalUrl(token) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return `${base}?client_token=${token}`;
+      }
+
+      // --- Check-In Draft Auto-Save (Protects against accidental swipe-back) ---
+      const draftStore = {
+        save(clientId, draft) {
+          if (!clientId) return;
+          try {
+            window.localStorage.setItem(`aroes_draft_${clientId}`, JSON.stringify(draft));
+          } catch {}
+        },
+        load(clientId) {
+          if (!clientId) return null;
+          try {
+            const raw = window.localStorage.getItem(`aroes_draft_${clientId}`);
+            return raw ? JSON.parse(raw) : null;
+          } catch {
+            return null;
+          }
+        },
+        clear(clientId) {
+          if (!clientId) return;
+          try {
+            window.localStorage.removeItem(`aroes_draft_${clientId}`);
+          } catch {}
+        },
+      };
+
+      // --- Wake Re-Sync Listener (visibilitychange + online) ---
+      function subscribeAppWake(callback) {
+        let lastRun = 0;
+        const trigger = () => {
+          const now = Date.now();
+          if (now - lastRun < 2000) return;
+          lastRun = now;
+          callback();
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') trigger();
+        });
+        window.addEventListener('online', trigger);
+      }
+
+      // --- HTML5 Canvas 400px WebP Compressor (< 40KB target) ---
+      function formatBytes(bytes) {
+        if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      }
+
+      function canvasToDataUrl(canvas, mime, quality) {
+        try {
+          return canvas.toDataURL(mime, quality);
+        } catch {
+          return '';
+        }
+      }
+
+      function estimateDataUrlBytes(dataUrl) {
+        const base64 = dataUrl.split(',')[1] || '';
+        return Math.round((base64.length * 3) / 4);
+      }
+
+      async function compressMealPhoto(file) {
+        if (!file || !file.type?.startsWith('image/')) {
+          throw new Error('Please choose a valid photo.');
+        }
+
+        const originalBytes = file.size || 0;
+        const objectUrl = URL.createObjectURL(file);
+
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Could not read photo. Try another image.'));
+            el.src = objectUrl;
+          });
+
+          const maxWidth = 400;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const targetW = Math.max(1, Math.round(img.width * scale));
+          const targetH = Math.max(1, Math.round(img.height * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          let mime = 'image/webp';
+          let formatLabel = 'WebP';
+          let dataUrl = canvasToDataUrl(canvas, mime, 0.72);
+
+          if (!dataUrl.startsWith('data:image/webp')) {
+            mime = 'image/jpeg';
+            formatLabel = 'JPEG';
+            dataUrl = canvasToDataUrl(canvas, mime, 0.72);
+          }
+
+          let compressedBytes = estimateDataUrlBytes(dataUrl);
+          for (const q of [0.55, 0.42, 0.30]) {
+            if (compressedBytes <= 40 * 1024) break;
+            const candidate = canvasToDataUrl(canvas, mime, q);
+            if (candidate) {
+              dataUrl = candidate;
+              compressedBytes = estimateDataUrlBytes(dataUrl);
+            }
+          }
+
+          return {
+            dataUrl,
+            formatLabel,
+            originalLabel: formatBytes(originalBytes),
+            compressedKb: Math.max(1, Math.round(compressedBytes / 1024)),
+            statsLabel: `${formatBytes(originalBytes)} → ${Math.max(1, Math.round(compressedBytes / 1024))} KB ${formatLabel}`,
+          };
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      }
+
+      // --- CRUD Operations (Cleanly Isolated) ---
+      function getDashboardData() {
+        const store = readStore();
+        const todayStartMs = getIstDayStartMs();
+
+        const clients = store.clients.map((c) => {
+          const clientCheckins = store.checkins
+            .filter((ch) => ch.clientId === c.id)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+          const latestCheckin = clientCheckins[0] || null;
+          const checkinIsToday = latestCheckin
+            ? new Date(latestCheckin.createdAt).getTime() >= todayStartMs
+            : false;
+
+          const todayMeals = store.meals
+            .filter((m) => m.clientId === c.id && new Date(m.createdAt).getTime() >= todayStartMs)
+            .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+          const hasPainAlert = Boolean(
+            latestCheckin &&
+            checkinIsToday &&
+            (latestCheckin.jointStatus === 'Pain' || latestCheckin.jointStatus === 'Mild Ache')
+          );
+
+          return {
+            ...c,
+            latestCheckin,
+            checkinIsToday,
+            todayMeals,
+            hasPainAlert,
+            renewalDue: isRenewalDue(c.sessionsLeft, c.planExpiry),
+            missedMealsToday: todayMeals.length === 0,
+          };
+        });
+
+        const clientMap = new Map(clients.map((c) => [c.id, c]));
+        const todayMealFeed = store.meals
+          .filter((m) => new Date(m.createdAt).getTime() >= todayStartMs)
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+          .map((m) => {
+            const owner = clientMap.get(m.clientId);
+            if (!owner) return null;
+            return { ...m, clientName: owner.name, clientPhone: owner.phone };
+          })
+          .filter(Boolean);
+
+        return { clients, todayMealFeed };
+      }
+
+      function addClient(input) {
+        const name = String(input.name || '').trim();
+        const phone = String(input.phone || '').trim();
+        const totalSessions = Math.max(1, Math.min(200, parseInt(input.totalSessions, 10) || 12));
+
+        if (!name) throw new Error('Client name is required.');
+        if (formatPhoneForWhatsApp(phone).length < 10) {
+          throw new Error('Enter a valid 10-digit WhatsApp number.');
+        }
+
+        const formCues = [input.cue1, input.cue2]
+          .map((s) => String(s || '').trim())
+          .filter(Boolean);
+
+        const newClient = {
+          id: generateId('cli'),
+          name,
+          phone,
+          accessToken: generateAccessToken(),
+          totalSessions,
+          sessionsLeft: totalSessions,
+          planExpiry: input.planExpiry || '',
+          nextSessionLabel: String(input.nextSessionLabel || 'TBD').trim() || 'TBD',
+          meetUrl: sanitizeMeetUrl(input.meetUrl || ''),
+          formCues,
+          createdAt: new Date().toISOString(),
+        };
+
+        const store = readStore();
+        store.clients.unshift(newClient);
+        writeStore(store);
+        return newClient;
+      }
+
+      function updateClient(clientId, input) {
+        const store = readStore();
+        const idx = store.clients.findIndex((c) => c.id === clientId);
+        if (idx === -1) throw new Error('Client not found.');
+
+        const name = String(input.name || '').trim();
+        const phone = String(input.phone || '').trim();
+        if (!name) throw new Error('Client name is required.');
+        if (formatPhoneForWhatsApp(phone).length < 10) {
+          throw new Error('Enter a valid 10-digit WhatsApp number.');
+        }
+
+        const totalSessions = Math.max(1, Math.min(200, parseInt(input.totalSessions, 10) || 12));
+        const sessionsLeft = Math.max(0, Math.min(200, parseInt(input.sessionsLeft, 10)));
+        const formCues = [input.cue1, input.cue2]
+          .map((s) => String(s || '').trim())
+          .filter(Boolean);
+
+        store.clients[idx] = {
+          ...store.clients[idx],
+          name,
+          phone,
+          totalSessions,
+          sessionsLeft: Number.isNaN(sessionsLeft) ? store.clients[idx].sessionsLeft : sessionsLeft,
+          planExpiry: input.planExpiry || '',
+          nextSessionLabel: String(input.nextSessionLabel || 'TBD').trim() || 'TBD',
+          meetUrl: sanitizeMeetUrl(input.meetUrl || ''),
+          formCues,
+        };
+        writeStore(store);
+        return store.clients[idx];
+      }
+
+      function deleteClient(clientId) {
+        const store = readStore();
+        store.clients = store.clients.filter((c) => c.id !== clientId);
+        store.checkins = store.checkins.filter((ch) => ch.clientId !== clientId);
+        store.meals = store.meals.filter((m) => m.clientId !== clientId);
+        draftStore.clear(clientId);
+        writeStore(store);
+      }
+
+      // Double-tap locked session decrement
+      function decrementSession(clientId) {
+        const lockKey = `dec_${clientId}`;
+        if (inFlightLocks.has(lockKey)) return null;
+        inFlightLocks.add(lockKey);
+
+        try {
+          const store = readStore();
+          const client = store.clients.find((c) => c.id === clientId);
+          if (!client) throw new Error('Client not found.');
+          if (client.sessionsLeft <= 0) throw new Error('No sessions left. Edit pack to renew.');
+
+          const previousCount = client.sessionsLeft;
+          client.sessionsLeft = Math.max(0, client.sessionsLeft - 1);
+          writeStore(store);
+          return { client, previousCount };
+        } finally {
+          setTimeout(() => inFlightLocks.delete(lockKey), 450);
+        }
+      }
+
+      function restoreSessionCount(clientId, previousCount) {
+        const store = readStore();
+        const client = store.clients.find((c) => c.id === clientId);
+        if (!client) return;
+        client.sessionsLeft = previousCount;
+        writeStore(store);
+      }
+
+      function saveCheckin(clientId, { jointStatus, energyLevel, note }) {
+        const store = readStore();
+        const entry = {
+          id: generateId('chk'),
+          clientId,
+          jointStatus,
+          energyLevel,
+          note: String(note || '').trim().slice(0, 160),
+          createdAt: new Date().toISOString(),
+        };
+        store.checkins.unshift(entry);
+        writeStore(store);
+        draftStore.clear(clientId);
+        return entry;
+      }
+
+      function saveMeal(clientId, { slot, portion, imageUrl, sizeKb, formatLabel }) {
+        const store = readStore();
+        const todayStartMs = getIstDayStartMs();
+        // Replace same slot today if re-uploaded
+        store.meals = store.meals.filter(
+          (m) => !(m.clientId === clientId && m.slot === slot && new Date(m.createdAt).getTime() >= todayStartMs)
+        );
+        const entry = {
+          id: generateId('ml'),
+          clientId,
+          slot,
+          portion,
+          imageUrl,
+          sizeKb,
+          formatLabel,
+          coachFeedback: '',
+          createdAt: new Date().toISOString(),
+        };
+        store.meals.unshift(entry);
+        writeStore(store);
+        return entry;
+      }
+
+      function toggleMealFeedback(mealId, chip) {
+        const store = readStore();
+        const meal = store.meals.find((m) => m.id === mealId);
+        if (!meal) return null;
+        meal.coachFeedback = meal.coachFeedback === chip ? '' : chip;
+        writeStore(store);
+        return meal;
+      }
+
+      function clearAllData() {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+
+      return {
+        parseBrandConfig,
+        getDashboardData,
+        addClient,
+        updateClient,
+        deleteClient,
+        decrementSession,
+        restoreSessionCount,
+        saveCheckin,
+        saveMeal,
+        toggleMealFeedback,
+        clearAllData,
+        compressMealPhoto,
+        buildWhatsAppUrl,
+        buildClientPortalUrl,
+        formatIstTime,
+        draftStore,
+        subscribeAppWake,
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 2. UI APPLICATION STATE & RENDERER
+     * =========================================================================
+     */
+    const BRAND = UX_ADAPTER.parseBrandConfig();
+
+    const state = {
+      activeView: 'coach', // 'coach' | 'client'
+      coachTab: 'today',   // 'today' | 'roster'
+      activeClientId: null,
+      previewExpiredLink: false,
+      unreadCoach: false,
+      unreadClient: false,
+      toastTimer: null,
+      // Temporary check-in form state for active client
+      checkinForm: { jointStatus: 'Good', energyLevel: 'Okay', note: '' },
+      // Temporary meal upload modal state
+      mealUpload: { slot: 'Breakfast', portion: 'Balanced', compressed: null, error: '', loading: false },
+    };
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function syncActiveClient(clients) {
+      if (!clients.length) {
+        state.activeClientId = null;
+        return null;
+      }
+      let current = clients.find((c) => c.id === state.activeClientId);
+      if (!current) {
+        current = clients[0];
+        state.activeClientId = current.id;
+      }
+      return current;
+    }
+
+    function loadCheckinFormForClient(client) {
+      if (!client) return;
+      const draft = UX_ADAPTER.draftStore.load(client.id);
+      if (draft) {
+        state.checkinForm = {
+          jointStatus: draft.jointStatus || 'Good',
+          energyLevel: draft.energyLevel || 'Okay',
+          note: draft.note || '',
+        };
+      } else if (client.latestCheckin && client.checkinIsToday) {
+        state.checkinForm = {
+          jointStatus: client.latestCheckin.jointStatus,
+          energyLevel: client.latestCheckin.energyLevel,
+          note: client.latestCheckin.note || '',
+        };
+      } else {
+        state.checkinForm = { jointStatus: 'Good', energyLevel: 'Okay', note: '' };
+      }
+    }
+
+    // --- Floating Toast (Live-Sync & 5s Undo) ---
+    function showToast({ message, actionLabel = '', onAction = null, duration = 4500 }) {
+      const root = document.getElementById('toast-root');
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+
+      root.innerHTML = `
+        <div class="pointer-events-auto glass-card px-4 py-3 flex items-center justify-between gap-3 border-white/15 shadow-2xl" style="border-radius: 16px;">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full accent-dot shrink-0"></span>
+            <span class="text-[13px] font-medium text-zinc-100 truncate">${escapeHtml(message)}</span>
+          </div>
+          ${actionLabel ? `
+            <button id="toast-action-btn" class="shrink-0 text-[12px] font-semibold px-3 py-1.5 rounded-lg glass-pill text-white" style="color: var(--accent);">
+              ${escapeHtml(actionLabel)}
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      if (actionLabel && onAction) {
+        document.getElementById('toast-action-btn').onclick = () => {
+          root.innerHTML = '';
+          if (state.toastTimer) clearTimeout(state.toastTimer);
+          onAction();
+        };
+      }
+
+      state.toastTimer = setTimeout(() => {
+        root.innerHTML = '';
+      }, duration);
+    }
+
+    function switchView(targetView, clientId = null) {
+      state.activeView = targetView;
+      if (targetView === 'coach') state.unreadCoach = false;
+      if (targetView === 'client') state.unreadClient = false;
+      if (clientId) {
+        state.activeClientId = clientId;
+        state.previewExpiredLink = false;
+      }
+      const { clients } = UX_ADAPTER.getDashboardData();
+      const active = syncActiveClient(clients);
+      if (targetView === 'client' && active) {
+        loadCheckinFormForClient(active);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Top Bar Render ---
+    function renderTopBar() {
+      const header = document.getElementById('top-bar');
+      header.innerHTML = `
+        <div class="min-w-0">
+          <div class="text-[15px] font-semibold tracking-tight text-white truncate">${escapeHtml(BRAND.brandName)}</div>
+          <div class="text-[11px] text-zinc-500 leading-tight mt-0.5">${escapeHtml(BRAND.subLabel)}</div>
+        </div>
+        <div class="flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0">
+          <button onclick="switchView('coach')" class="relative px-3 min-h-[36px] rounded-lg text-[12px] font-medium transition-all ${state.activeView === 'coach' ? 'bg-white/[0.12] text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-200'}">
+            Coach View
+            ${state.unreadCoach ? '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full accent-dot"></span>' : ''}
+          </button>
+          <button onclick="switchView('client')" class="relative px-3 min-h-[36px] rounded-lg text-[12px] font-medium transition-all ${state.activeView === 'client' ? 'bg-white/[0.12] text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-200'}">
+            Client View
+            ${state.unreadClient ? '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full accent-dot"></span>' : ''}
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. COACH VIEW RENDERER
+    // =========================================================================
+    function renderCoachView(clients, todayMealFeed) {
+      // Day-1 Zero Fake Data Empty State
+      if (clients.length === 0) {
+        return `
+          <section class="glass-card p-6 text-center mt-6">
+            <div class="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-white/[0.05] border border-white/10">
+              <svg class="w-6 h-6" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </div>
+            <h1 class="text-[20px] font-semibold tracking-tight text-white">Your coaching hub is ready</h1>
+            <p class="text-[13px] text-zinc-400 leading-relaxed mt-2 mb-6">
+              Zero fake data — add your first real client to test live check-ins, 400px WebP meal uploads, and WhatsApp nudges.
+            </p>
+            <button onclick="openClientFormModal()" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center gap-2">
+              <span>+ Add First Client</span>
+            </button>
+          </section>
+        `;
+      }
+
+      const subNav = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] flex-1">
+            <button onclick="setCoachTab('today')" class="flex-1 min-h-[40px] rounded-lg text-[13px] font-medium transition ${state.coachTab === 'today' ? 'bg-white/[0.11] text-white' : 'text-zinc-400'}">
+              Today
+            </button>
+            <button onclick="setCoachTab('roster')" class="flex-1 min-h-[40px] rounded-lg text-[13px] font-medium transition ${state.coachTab === 'roster' ? 'bg-white/[0.11] text-white' : 'text-zinc-400'}">
+              Roster <span class="tabular text-zinc-400 ml-1">(${clients.length})</span>
+            </button>
+          </div>
+          <button onclick="openClientFormModal()" class="btn-accent min-h-[44px] px-4 rounded-xl text-[13px] shrink-0">
+            + Add
+          </button>
+        </div>
+      `;
+
+      if (state.coachTab === 'today') {
+        return subNav + renderCoachTodayTab(clients, todayMealFeed);
+      }
+      return subNav + renderCoachRosterTab(clients);
+    }
+
+    function renderCoachTodayTab(clients, todayMealFeed) {
+      // Build Priority Flags
+      const flags = [];
+      for (const c of clients) {
+        if (c.hasPainAlert) {
+          const isPain = c.latestCheckin.jointStatus === 'Pain';
+          const noteText = c.latestCheckin.note ? ` — "${c.latestCheckin.note}"` : '';
+          const msg = `Hi ${c.name}, saw your ${c.latestCheckin.jointStatus.toLowerCase()} note${noteText}. We'll adjust today's movements to keep it safe. See you at ${c.nextSessionLabel}!`;
+          flags.push({
+            type: isPain ? 'danger' : 'amber',
+            badge: isPain ? 'JOINT PAIN' : 'MILD ACHE',
+            title: c.name,
+            subtitle: c.latestCheckin.note || `Logged ${c.latestCheckin.jointStatus} · Energy: ${c.latestCheckin.energyLevel}`,
+            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
+          });
+        }
+        if (c.renewalDue) {
+          const msg = `Hi ${c.name}, quick heads-up — you have ${c.sessionsLeft} session${c.sessionsLeft === 1 ? '' : 's'} left on your pack. Let's renew so we keep your momentum going!`;
+          flags.push({
+            type: 'amber',
+            badge: 'RENEWAL DUE',
+            title: c.name,
+            subtitle: `${c.sessionsLeft} / ${c.totalSessions} sessions left${c.planExpiry ? ` · Exp ${c.planExpiry}` : ''}`,
+            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
+          });
+        }
+        if (c.missedMealsToday) {
+          const msg = `Hi ${c.name}, quick check-in — drop a quick photo of your next meal on your link when you eat!`;
+          flags.push({
+            type: 'neutral',
+            badge: 'MISSED MEALS',
+            title: c.name,
+            subtitle: 'No meal photos logged yet today',
+            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
+          });
+        }
+      }
+
+      const flagsHtml = flags.length === 0
+        ? `
+          <div class="glass-card p-4 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full accent-dot shrink-0"></span>
+            <div>
+              <div class="text-[13px] font-medium text-white">All clear for today</div>
+              <div class="text-[12px] text-zinc-400">No pain alerts, renewals due, or missed meals.</div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="space-y-2.5">
+            ${flags.map((f) => {
+              const cardClass = f.type === 'danger' ? 'glass-danger' : f.type === 'amber' ? 'glass-amber' : 'glass-card';
+              const badgeColor = f.type === 'danger' ? 'text-red-300' : f.type === 'amber' ? 'text-amber-300' : 'text-zinc-400';
+              return `
+                <div class="${cardClass} rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-semibold tracking-wider uppercase ${badgeColor}">${f.badge}</div>
+                    <div class="text-[14px] font-semibold text-white truncate mt-0.5">${escapeHtml(f.title)}</div>
+                    <div class="text-[12px] text-zinc-300 truncate">${escapeHtml(f.subtitle)}</div>
+                  </div>
+                  <a href="${f.waUrl}" target="_blank" rel="noopener noreferrer" class="glass-pill min-h-[44px] px-3.5 rounded-xl text-[12px] font-semibold text-white flex items-center gap-1.5 shrink-0">
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      const feedbackChips = ['Great balance', 'Add protein', 'Watch portion/oil'];
+
+      const mealsHtml = todayMealFeed.length === 0
+        ? `
+          <div class="glass-card p-5 text-center">
+            <div class="text-[13px] font-medium text-zinc-200">No meal photos uploaded today yet</div>
+            <div class="text-[12px] text-zinc-500 mt-1">Switch to Client View to test a 400px WebP photo upload.</div>
+            <button onclick="switchView('client')" class="glass-pill mt-4 min-h-[44px] px-4 rounded-xl text-[12px] font-medium text-white">
+              Open Client View →
+            </button>
+          </div>
+        `
+        : `
+          <div class="space-y-3">
+            ${todayMealFeed.map((m) => `
+              <div class="glass-card overflow-hidden">
+                <div class="p-3.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[14px] font-semibold text-white">${escapeHtml(m.clientName)}</div>
+                    <div class="text-[12px] text-zinc-400 tabular">${escapeHtml(m.slot)} · ${escapeHtml(m.portion)} · ${UX_ADAPTER.formatIstTime(m.createdAt)}</div>
+                  </div>
+                  <span class="text-[11px] font-medium tabular px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">
+                    ${m.sizeKb} KB ${escapeHtml(m.formatLabel || 'WebP')}
+                  </span>
+                </div>
+                <div class="px-3.5">
+                  <img src="${m.imageUrl}" alt="${escapeHtml(m.slot)}" class="w-full h-44 object-cover rounded-xl border border-white/10 bg-zinc-900" />
+                </div>
+                <div class="p-3.5 flex flex-wrap gap-2">
+                  ${feedbackChips.map((chip) => {
+                    const active = m.coachFeedback === chip;
+                    return `
+                      <button onclick="handleMealFeedback('${m.id}', '${chip}')" class="min-h-[40px] px-3 rounded-xl text-[12px] font-medium transition ${active ? 'btn-accent' : 'glass-pill text-zinc-300'}">
+                        ${chip}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+      return `
+        <section class="space-y-2.5">
+          <h2 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400 px-1">Priority Flags</h2>
+          ${flagsHtml}
+        </section>
+
+        <section class="space-y-2.5 pt-1">
+          <h2 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400 px-1">Daily Meal Audit</h2>
+          ${mealsHtml}
+        </section>
+      `;
+    }
+
+    function renderCoachRosterTab(clients) {
+      return `
+        <section class="space-y-3">
+          ${clients.map((c) => {
+            const pct = Math.min(100, Math.max(0, Math.round((c.sessionsLeft / c.totalSessions) * 100)));
+            const barColor = c.sessionsLeft <= 2 ? '#EF4444' : 'var(--accent)';
+            const inviteMsg = `Hi ${c.name}, here is your private ${BRAND.brandName} hub link: ${UX_ADAPTER.buildClientPortalUrl(c.accessToken)}`;
+            const waUrl = UX_ADAPTER.buildWhatsAppUrl(c.phone, inviteMsg);
+
+            return `
+              <div class="glass-card p-4 space-y-3.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-[15px] font-semibold text-white truncate">${escapeHtml(c.name)}</h3>
+                      ${c.renewalDue ? '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Renewal Due</span>' : ''}
+                    </div>
+                    <div class="text-[12px] text-zinc-400 mt-0.5">Next: ${escapeHtml(c.nextSessionLabel)}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-[15px] font-semibold tabular text-white">${c.sessionsLeft} <span class="text-zinc-500 font-normal">/ ${c.totalSessions}</span></div>
+                    <div class="text-[11px] text-zinc-500">sessions left</div>
+                  </div>
+                </div>
+
+                <!-- Metallic Progress Bar -->
+                <div class="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${barColor};"></div>
+                </div>
+
+                <!-- Primary Action Row -->
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="handleMarkSessionDone('${c.id}')" ${c.sessionsLeft <= 0 ? 'disabled' : ''} class="btn-accent min-h-[44px] rounded-xl text-[13px]">
+                    Mark Done (-1)
+                  </button>
+                  <button onclick="switchView('client', '${c.id}')" class="glass-pill min-h-[44px] rounded-xl text-[13px] font-medium text-white">
+                    Open Client View
+                  </button>
+                </div>
+
+                <!-- Secondary Controls -->
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
+                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-zinc-300 hover:text-white flex items-center">
+                    WhatsApp
+                  </a>
+                  <div class="flex items-center gap-1">
+                    <button onclick="openClientFormModal('${c.id}')" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-zinc-300 hover:text-white">
+                      Edit
+                    </button>
+                    <button onclick="openConfirmModal('Delete ${escapeHtml(c.name)}?', 'This removes their sessions, check-ins, and meals from local storage.', () => handleDeleteClient('${c.id}'))" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-red-400/90 hover:text-red-300">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="pt-4 text-center">
+            <button onclick="openConfirmModal('Clear all local data?', 'Resets the app back to a clean Day-1 empty state with zero clients.', handleClearAllData)" class="text-[12px] text-zinc-500 hover:text-zinc-300 min-h-[44px] px-4">
+              Clear Local Data
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 4. CLIENT VIEW RENDERER (Passwordless Magic-Link Experience)
+    // =========================================================================
+    function renderClientView(clients) {
+      if (clients.length === 0) {
+        return `
+          <section class="glass-card p-6 text-center mt-6">
+            <h2 class="text-[18px] font-semibold text-white">No active client yet</h2>
+            <p class="text-[13px] text-zinc-400 mt-2 mb-5">
+              Add your first real client in Coach View to preview their passwordless coaching portal.
+            </p>
+            <button onclick="switchView('coach')" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px]">
+              Go to Coach View →
+            </button>
+          </section>
+        `;
+      }
+
+      const activeClient = syncActiveClient(clients);
+
+      // Compact Client Switcher + Expired Link Preview Toggle
+      const switcherBar = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            ${clients.map((c) => `
+              <button onclick="selectActiveClient('${c.id}')" class="min-h-[36px] px-3 rounded-full text-[12px] font-medium shrink-0 transition ${!state.previewExpiredLink && c.id === activeClient.id ? 'bg-white/[0.14] text-white border border-white/20' : 'bg-white/[0.04] text-zinc-400 border border-white/[0.06]'}">
+                ${escapeHtml(c.name)}
+              </button>
+            `).join('')}
+          </div>
+          <button onclick="toggleExpiredPreview()" class="shrink-0 min-h-[36px] px-2.5 rounded-full text-[11px] font-medium border transition ${state.previewExpiredLink ? 'bg-red-500/20 text-red-300 border-red-500/30' : 'bg-white/[0.03] text-zinc-500 border-white/[0.08]'}">
+            ${state.previewExpiredLink ? 'Exit 404' : 'Expired Link'}
+          </button>
+        </div>
+      `;
+
+      // Branded Expired-Link Fallback (Zero Dead 404s)
+      if (state.previewExpiredLink) {
+        const helpWa = UX_ADAPTER.buildWhatsAppUrl(
+          BRAND.coachWhatsapp,
+          `Hi ${BRAND.coachName}, my ${BRAND.brandName} coaching link says expired. Can you send me a fresh link?`
+        );
+        return `
+          ${switcherBar}
+          <section class="glass-card p-6 text-center mt-4 space-y-4">
+            <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[18px] font-semibold text-white">This coaching link has expired</h2>
+              <p class="text-[13px] text-zinc-400 mt-1.5 leading-relaxed">
+                Ask ${escapeHtml(BRAND.coachName)} for your updated private link to continue tracking sessions and meals.
+              </p>
+            </div>
+            <a href="${helpWa}" target="_blank" rel="noopener noreferrer" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center">
+              Message ${escapeHtml(BRAND.coachName)} on WhatsApp
+            </a>
+          </section>
+        `;
+      }
+
+      // Card 1: Next Session & Pack Hero
+      const pct = Math.min(100, Math.max(0, Math.round((activeClient.sessionsLeft / activeClient.totalSessions) * 100)));
+      const isLow = activeClient.sessionsLeft <= 2;
+      const barColor = isLow ? '#EF4444' : 'var(--accent)';
+
+      const card1 = `
+        <section class="glass-card p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[12px] text-zinc-400">Welcome back,</div>
+              <h1 class="text-[20px] font-semibold tracking-tight text-white">${escapeHtml(activeClient.name)}</h1>
+            </div>
+            <span class="text-[11px] font-semibold tabular px-2.5 py-1 rounded-full ${isLow ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-white/[0.06] text-zinc-200 border border-white/10'}">
+              ${activeClient.sessionsLeft} / ${activeClient.totalSessions} Left
+            </span>
+          </div>
+
+          <!-- Next Session Box -->
+          <div class="p-3.5 rounded-2xl bg-white/[0.035] border border-white/[0.08] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Next Live Session</div>
+              <div class="text-[15px] font-semibold text-white mt-0.5 truncate">${escapeHtml(activeClient.nextSessionLabel)}</div>
+            </div>
+            ${activeClient.meetUrl ? `
+              <a href="${escapeHtml(activeClient.meetUrl)}" target="_blank" rel="noopener noreferrer" class="btn-accent min-h-[44px] px-4 rounded-xl text-[13px] flex items-center shrink-0">
+                Join Session
+              </a>
+            ` : `
+              <span class="text-[12px] text-zinc-500 shrink-0">Link TBD</span>
+            `}
+          </div>
+
+          <!-- Pack Progress -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[12px]">
+              <span class="text-zinc-400">Session Pack</span>
+              <span class="tabular font-medium ${isLow ? 'text-red-300' : 'text-zinc-200'}">${activeClient.sessionsLeft} of ${activeClient.totalSessions} remaining</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${barColor};"></div>
+            </div>
+          </div>
+
+          <!-- Pinned Form Cues -->
+          ${activeClient.formCues && activeClient.formCues.length ? `
+            <div class="pt-2 border-t border-white/[0.07] space-y-1.5">
+              <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Coach Form Cues</div>
+              ${activeClient.formCues.map((cue) => `
+                <div class="text-[13px] text-zinc-200 flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full accent-dot shrink-0"></span>
+                  <span>${escapeHtml(cue)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      // Card 2: 10-Second Pre-Session Check-In
+      const jointOpts = ['Good', 'Mild Ache', 'Pain'];
+      const energyOpts = ['High', 'Okay', 'Low'];
+
+      const card2 = `
+        <section class="glass-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[15px] font-semibold text-white">Pre-Session Check-In</h2>
+            ${activeClient.checkinIsToday ? `<span class="text-[11px] text-zinc-400 tabular">Saved ${UX_ADAPTER.formatIstTime(activeClient.latestCheckin.createdAt)}</span>` : '<span class="text-[11px] text-zinc-500">10 sec</span>'}
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-[12px] font-medium text-zinc-400">How do your joints feel?</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${jointOpts.map((opt) => {
+                const selected = state.checkinForm.jointStatus === opt;
+                let activeCls = 'btn-accent';
+                if (selected && opt === 'Mild Ache') activeCls = 'bg-amber-500/25 text-amber-200 border border-amber-400/50 font-semibold';
+                if (selected && opt === 'Pain') activeCls = 'bg-red-500/25 text-red-200 border border-red-400/50 font-semibold';
+                return `
+                  <button onclick="updateCheckinDraft('jointStatus', '${opt}')" class="min-h-[44px] rounded-xl text-[13px] transition ${selected ? activeCls : 'glass-pill text-zinc-300'}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-[12px] font-medium text-zinc-400">Energy level today</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${energyOpts.map((opt) => {
+                const selected = state.checkinForm.energyLevel === opt;
+                return `
+                  <button onclick="updateCheckinDraft('energyLevel', '${opt}')" class="min-h-[44px] rounded-xl text-[13px] transition ${selected ? 'btn-accent' : 'glass-pill text-zinc-300'}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <input
+            type="text"
+            maxlength="160"
+            value="${escapeHtml(state.checkinForm.note)}"
+            oninput="updateCheckinDraft('note', this.value, false)"
+            placeholder="Optional note (e.g. Right knee stiff after stairs)"
+            class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[13px]"
+          />
+
+          <button onclick="handleSaveCheckin('${activeClient.id}')" class="btn-accent w-full min-h-[46px] rounded-xl text-[14px]">
+            Save Check-In
+          </button>
+        </section>
+      `;
+
+      // Card 3: 2-Tap Meal-Photo Feed
+      const slots = ['Breakfast', 'Lunch', 'Dinner'];
+      const mealBySlot = new Map(activeClient.todayMeals.map((m) => [m.slot, m]));
+
+      const card3 = `
+        <section class="glass-card p-5 space-y-3.5">
+          <div>
+            <h2 class="text-[15px] font-semibold text-white">Today's Meal Feed</h2>
+            <p class="text-[12px] text-zinc-400 mt-0.5">Snap a quick photo — auto-compressed under 40KB WebP.</p>
+          </div>
+
+          <div class="space-y-3">
+            ${slots.map((slot) => {
+              const logged = mealBySlot.get(slot);
+              if (!logged) {
+                return `
+                  <button onclick="openMealUploadModal('${slot}')" class="w-full min-h-[60px] p-3.5 rounded-2xl bg-white/[0.03] border border-dashed border-white/15 flex items-center justify-between gap-3 text-left hover:bg-white/[0.05] active:scale-[0.99] transition">
+                    <div>
+                      <div class="text-[14px] font-medium text-white">${slot}</div>
+                      <div class="text-[12px] text-zinc-500">Tap to upload meal photo</div>
+                    </div>
+                    <span class="glass-pill min-h-[40px] px-3.5 rounded-xl text-[12px] font-medium text-zinc-200 flex items-center">
+                      + Photo
+                    </span>
+                  </button>
+                `;
+              }
+
+              return `
+                <div class="rounded-2xl bg-white/[0.035] border border-white/10 overflow-hidden">
+                  <div class="p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-[14px] font-semibold text-white">${slot} · <span class="text-zinc-300 font-normal">${escapeHtml(logged.portion)}</span></div>
+                      <div class="text-[11px] text-zinc-400 tabular">${UX_ADAPTER.formatIstTime(logged.createdAt)} · ${logged.sizeKb} KB ${escapeHtml(logged.formatLabel || 'WebP')}</div>
+                    </div>
+                    <button onclick="openMealUploadModal('${slot}')" class="text-[12px] text-zinc-400 hover:text-white min-h-[36px] px-2">
+                      Replace
+                    </button>
+                  </div>
+                  <div class="px-3 pb-3">
+                    <img src="${logged.imageUrl}" alt="${slot}" class="w-full h-40 object-cover rounded-xl border border-white/10" />
+                    ${logged.coachFeedback ? `
+                      <div class="mt-2.5 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full accent-dot shrink-0"></span>
+                        <span class="text-[12px] font-medium text-white">${escapeHtml(BRAND.coachName)}: ${escapeHtml(logged.coachFeedback)}</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+
+      return switcherBar + card1 + card2 + card3;
+    }
+
+    // =========================================================================
+    // 5. MODALS & BOTTOM SHEETS
+    // =========================================================================
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openClientFormModal(editClientId = null) {
+      const { clients } = UX_ADAPTER.getDashboardData();
+      const existing = editClientId ? clients.find((c) => c.id === editClientId) : null;
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
+          <div class="sheet-panel w-full max-w-[430px] max-h-[90dvh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[17px] font-semibold text-white">${existing ? 'Edit Client' : 'Add Real Client'}</h3>
+              <button onclick="closeModal()" class="min-h-[40px] min-w-[40px] rounded-full glass-pill text-zinc-300 text-[16px]">✕</button>
+            </div>
+
+            <form id="client-form" class="space-y-3">
+              <div>
+                <label class="block text-[12px] text-zinc-400 mb-1">Client Name *</label>
+                <input name="name" required value="${escapeHtml(existing?.name || '')}" placeholder="e.g. Rajesh Verma" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[12px] text-zinc-400 mb-1">WhatsApp (10-digit) *</label>
+                  <input name="phone" required inputmode="tel" value="${escapeHtml(existing?.phone || '')}" placeholder="9876543210" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
+                </div>
+                <div>
+                  <label class="block text-[12px] text-zinc-400 mb-1">Session Pack</label>
+                  <input name="totalSessions" type="number" min="1" max="200" value="${existing ? existing.totalSessions : 12}" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px] tabular" />
+                </div>
+              </div>
+
+              ${existing ? `
+                <div>
+                  <label class="block text-[12px] text-zinc-400 mb-1">Sessions Remaining</label>
+                  <input name="sessionsLeft" type="number" min="0" max="200" value="${existing.sessionsLeft}" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px] tabular" />
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[12px] text-zinc-400 mb-1">Next Session</label>
+                  <input name="nextSessionLabel" value="${escapeHtml(existing?.nextSessionLabel || 'Tue · 7:00 PM')}" placeholder="Tue · 7:00 PM" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
+                </div>
+                <div>
+                  <label class="block text-[12px] text-zinc-400 mb-1">Plan Expiry (Optional)</label>
+                  <input name="planExpiry" type="date" value="${escapeHtml(existing?.planExpiry || '')}" class="glass-input w-full min-h-[46px] px-3 rounded-xl text-[13px]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[12px] text-zinc-400 mb-1">Google Meet URL (Optional)</label>
+                <input name="meetUrl" value="${escapeHtml(existing?.meetUrl || '')}" placeholder="meet.google.com/abc-defg-hij" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-[12px] text-zinc-400">Pinned Form Cues (Up to 2)</label>
+                <input name="cue1" value="${escapeHtml(existing?.formCues?.[0] || '')}" placeholder="Cue 1: Keep knees tracking over toes" class="glass-input w-full min-h-[44px] px-3.5 rounded-xl text-[13px]" />
+                <input name="cue2" value="${escapeHtml(existing?.formCues?.[1] || '')}" placeholder="Cue 2: Brace core before lifting" class="glass-input w-full min-h-[44px] px-3.5 rounded-xl text-[13px]" />
+              </div>
+
+              <div id="client-form-err" class="text-[12px] text-red-400 hidden"></div>
+
+              <button type="submit" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] mt-2">
+                ${existing ? 'Save Changes' : 'Create Client & Generate Link'}
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('client-form').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const payload = Object.fromEntries(fd.entries());
+        try {
+          if (existing) {
+            UX_ADAPTER.updateClient(existing.id, payload);
+            closeModal();
+            state.unreadClient = true;
+            render();
+            showToast({
+              message: `Updated ${payload.name}`,
+              actionLabel: 'Client View →',
+              onAction: () => switchView('client', existing.id),
+            });
+          } else {
+            const created = UX_ADAPTER.addClient(payload);
+            state.activeClientId = created.id;
+            state.unreadClient = true;
+            render();
+            openInviteConfirmModal(created);
+          }
+        } catch (err) {
+          const errEl = document.getElementById('client-form-err');
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        }
+      };
+    }
+
+    function openInviteConfirmModal(client) {
+      const portalUrl = UX_ADAPTER.buildClientPortalUrl(client.accessToken);
+      const waMsg = `Hi ${client.name}, welcome to ${BRAND.brandName}! Here is your private coaching hub (no password needed): ${portalUrl}`;
+      const waUrl = UX_ADAPTER.buildWhatsAppUrl(client.phone, waMsg);
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
+          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4 text-center">
+            <div class="w-11 h-11 rounded-2xl mx-auto flex items-center justify-center bg-white/[0.06] border border-white/15">
+              <span class="w-3 h-3 rounded-full accent-dot"></span>
+            </div>
+            <div>
+              <h3 class="text-[18px] font-semibold text-white">${escapeHtml(client.name)} is live</h3>
+              <p class="text-[12px] text-zinc-400 mt-1">Private token generated. Send their 1-tap link on WhatsApp or preview their screen right now.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] text-zinc-400 truncate font-mono">
+              ${escapeHtml(portalUrl)}
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center">
+                Send Invite on WhatsApp
+              </a>
+              <button onclick="closeModal(); switchView('client', '${client.id}')" class="glass-pill w-full min-h-[46px] rounded-xl text-[14px] font-medium text-white">
+                Open Client View →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMealUploadModal(slot) {
+      state.mealUpload = { slot, portion: 'Balanced', compressed: null, error: '', loading: false };
+      renderMealUploadModal();
+    }
+
+    function renderMealUploadModal() {
+      const m = state.mealUpload;
+      const portions = ['Light', 'Balanced', 'Heavy'];
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
+          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[17px] font-semibold text-white">Log ${escapeHtml(m.slot)}</h3>
+              <button onclick="closeModal()" class="min-h-[40px] min-w-[40px] rounded-full glass-pill text-zinc-300">✕</button>
+            </div>
+
+            <!-- File Input Trigger -->
+            <label class="block w-full rounded-2xl border border-dashed border-white/20 bg-white/[0.03] p-4 text-center cursor-pointer hover:bg-white/[0.05] transition">
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleMealFileSelect(event)" />
+              ${m.loading ? `
+                <div class="py-6 text-[13px] text-zinc-300">Compressing to 400px WebP...</div>
+              ` : m.compressed ? `
+                <img src="${m.compressed.dataUrl}" class="w-full h-44 object-cover rounded-xl border border-white/10 mb-2.5" />
+                <div class="text-[12px] font-medium tabular" style="color: var(--accent);">${escapeHtml(m.compressed.statsLabel)}</div>
+                <div class="text-[11px] text-zinc-500 mt-0.5">Tap to choose a different photo</div>
+              ` : `
+                <div class="py-6 space-y-1">
+                  <div class="text-[14px] font-medium text-white">Tap to snap or pick meal photo</div>
+                  <div class="text-[12px] text-zinc-500">Auto-resized to 400px WebP (&lt;40KB)</div>
+                </div>
+              `}
+            </label>
+
+            <!-- 3-Pill Portion Selector -->
+            <div class="space-y-1.5">
+              <div class="text-[12px] text-zinc-400">Portion Size</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${portions.map((p) => `
+                  <button type="button" onclick="setMealPortion('${p}')" class="min-h-[44px] rounded-xl text-[13px] transition ${m.portion === p ? 'btn-accent' : 'glass-pill text-zinc-300'}">
+                    ${p}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${m.error ? `<div class="text-[12px] text-red-400">${escapeHtml(m.error)}</div>` : ''}
+
+            <button onclick="handleConfirmMealUpload()" ${!m.compressed || m.loading ? 'disabled' : ''} class="btn-accent w-full min-h-[48px] rounded-xl text-[14px]">
+              Save ${escapeHtml(m.slot)}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
+          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4">
+            <div>
+              <h3 class="text-[17px] font-semibold text-white">${title}</h3>
+              <p class="text-[13px] text-zinc-400 mt-1">${desc}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="closeModal()" class="glass-pill min-h-[46px] rounded-xl text-[14px] font-medium text-zinc-200">Cancel</button>
+              <button id="confirm-yes-btn" class="min-h-[46px] rounded-xl text-[14px] font-semibold bg-red-500/90 text-white">Confirm</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('confirm-yes-btn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 6. EVENT HANDLERS
+    // =========================================================================
+    function setCoachTab(tab) {
+      state.coachTab = tab;
+      render();
+    }
+
+    function selectActiveClient(clientId) {
+      state.activeClientId = clientId;
+      state.previewExpiredLink = false;
+      const { clients } = UX_ADAPTER.getDashboardData();
+      const active = syncActiveClient(clients);
+      loadCheckinFormForClient(active);
+      render();
+    }
+
+    function toggleExpiredPreview() {
+      state.previewExpiredLink = !state.previewExpiredLink;
+      render();
+    }
+
+    function updateCheckinDraft(field, value, shouldRender = true) {
+      state.checkinForm[field] = value;
+      if (state.activeClientId) {
+        UX_ADAPTER.draftStore.save(state.activeClientId, state.checkinForm);
+      }
+      if (shouldRender) render();
+    }
+
+    function handleSaveCheckin(clientId) {
+      UX_ADAPTER.saveCheckin(clientId, state.checkinForm);
+      state.unreadCoach = true;
+      render();
+      showToast({
+        message: 'Check-in synced live to Coach View',
+        actionLabel: 'Switch →',
+        onAction: () => { state.coachTab = 'today'; switchView('coach'); },
+      });
+    }
+
+    async function handleMealFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      state.mealUpload.loading = true;
+      state.mealUpload.error = '';
+      renderMealUploadModal();
+
+      try {
+        const result = await UX_ADAPTER.compressMealPhoto(file);
+        state.mealUpload.compressed = result;
+      } catch (err) {
+        state.mealUpload.error = err.message || 'Could not process image.';
+      } finally {
+        state.mealUpload.loading = false;
+        renderMealUploadModal();
+      }
+    }
+
+    function setMealPortion(portion) {
+      state.mealUpload.portion = portion;
+      renderMealUploadModal();
+    }
+
+    function handleConfirmMealUpload() {
+      const m = state.mealUpload;
+      if (!m.compressed || !state.activeClientId) return;
+      try {
+        UX_ADAPTER.saveMeal(state.activeClientId, {
+          slot: m.slot,
+          portion: m.portion,
+          imageUrl: m.compressed.dataUrl,
+          sizeKb: m.compressed.compressedKb,
+          formatLabel: m.compressed.formatLabel,
+        });
+        closeModal();
+        state.unreadCoach = true;
+        render();
+        showToast({
+          message: `${m.slot} (${m.compressed.compressedKb} KB) synced to Coach`,
+          actionLabel: 'Switch →',
+          onAction: () => { state.coachTab = 'today'; switchView('coach'); },
+        });
+      } catch (err) {
+        state.mealUpload.error = err.message;
+        renderMealUploadModal();
+      }
+    }
+
+    function handleMealFeedback(mealId, chip) {
+      const updated = UX_ADAPTER.toggleMealFeedback(mealId, chip);
+      if (!updated) return;
+      state.unreadClient = true;
+      render();
+      showToast({
+        message: updated.coachFeedback ? `Sent "${updated.coachFeedback}" to Client` : 'Feedback cleared',
+        actionLabel: 'Client View →',
+        onAction: () => switchView('client', updated.clientId),
+      });
+    }
+
+    function handleMarkSessionDone(clientId) {
+      try {
+        const res = UX_ADAPTER.decrementSession(clientId);
+        if (!res) return;
+        state.unreadClient = true;
+        render();
+        showToast({
+          message: `${res.client.name}: ${res.client.sessionsLeft} sessions left`,
+          actionLabel: 'Undo',
+          duration: 5000,
+          onAction: () => {
+            UX_ADAPTER.restoreSessionCount(clientId, res.previousCount);
+            render();
+            showToast({ message: 'Session count restored', duration: 2500 });
+          },
+        });
+      } catch (err) {
+        showToast({ message: err.message, duration: 3500 });
+      }
+    }
+
+    function handleDeleteClient(clientId) {
+      UX_ADAPTER.deleteClient(clientId);
+      if (state.activeClientId === clientId) state.activeClientId = null;
+      render();
+      showToast({ message: 'Client removed', duration: 2500 });
+    }
+
+    function handleClearAllData() {
+      UX_ADAPTER.clearAllData();
+      state.activeClientId = null;
+      state.previewExpiredLink = false;
+      state.activeView = 'coach';
+      render();
+      showToast({ message: 'Local data cleared', duration: 2500 });
+    }
+
+    // =========================================================================
+    // 7. MASTER RENDER & WAKE RE-SYNC
+    // =========================================================================
+    function render() {
+      const { clients, todayMealFeed } = UX_ADAPTER.getDashboardData();
+      renderTopBar();
+
+      const main = document.getElementById('main-content');
+      if (state.activeView === 'coach') {
+        main.innerHTML = renderCoachView(clients, todayMealFeed);
+      } else {
+        main.innerHTML = renderClientView(clients);
+      }
+    }
+
+    // Re-sync automatically when phone wakes up from background
+    UX_ADAPTER.subscribeAppWake(() => render());
+
+    // Initial boot
+    (() => {
+      const { clients } = UX_ADAPTER.getDashboardData();
+      const active = syncActiveClient(clients);
+      if (active) loadCheckinFormForClient(active);
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
