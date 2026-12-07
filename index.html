@@ -3,26 +3,41 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Fitness Coaching Hub — by aroes</title>
-
-  <!-- Inter Font Exclusively -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HTML2VID Mobile — HTML to Video + Direct WhatsApp Sender</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- html2canvas with fallback -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"
+  ></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          screens: {
+            desktop: '900px',
+          },
+          colors: {
+            studioBg: '#0b0f17',
+            studioCard: '#131926',
+            studioBorder: '#1f293d',
+            waGreen: '#22c55e',
+            brandIndigo: '#6366f1',
+          },
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
         },
       },
@@ -30,1657 +45,1500 @@
   </script>
 
   <style>
-    :root {
-      --accent: #10B981;
-      --accent-rgb: 16, 185, 129;
-    }
-
-    * {
+    body {
+      background-color: #0b0f17;
+      color: #f1f5f9;
       -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
     }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27324a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4b6e;
+    }
+    .code-editor {
+      tab-size: 2;
+      line-height: 1.5;
+    }
+    /* Hide mobile tabs on desktop and enforce 2-column layout >= 900px */
+    @media (min-width: 900px) {
+      .mobile-only { display: none !important; }
+      .desktop-pane-visible { display: flex !important; }
+    }
+  </style>
+</head>
+<body class="bg-studioBg text-slate-100 font-sans antialiased min-h-screen flex flex-col pb-24 desktop:pb-6 selection:bg-brandIndigo/30 selection:text-indigo-200">
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #050505;
-      color: #F4F4F5;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-studioBg/95 backdrop-blur-md border-b border-studioBorder">
+    <div class="max-w-[1600px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brandIndigo via-indigo-500 to-waGreen flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate leading-tight">HTML2VID Mobile</h1>
+          <p class="text-[11px] text-slate-400 truncate">HTML → Video + Direct WhatsApp Sender</p>
+        </div>
+      </div>
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+      <!-- Live Browser Format Detector Badge -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="formatDetectorBadge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+          Detecting...
+        </span>
+      </div>
+    </div>
 
-    /* Hide scrollbars cleanly */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    <!-- MOBILE STICKY SEGMENTED TABS (< 900px) -->
+    <div class="mobile-only px-3.5 pb-2.5 pt-1">
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-studioCard border border-studioBorder">
+        <button id="mobTabSetup" data-mob-tab="setup" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-brandIndigo text-white shadow-sm transition">
+          1. HTML &amp; Setup
+        </button>
+        <button id="mobTabVideo" data-mob-tab="video" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
+          2. Video &amp; WA
+        </button>
+        <button id="mobTabBatch" data-mob-tab="batch" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
+          3. Batch (<span id="mobBatchCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
 
-    /* Ambient top-edge accent glow so glass cards catch light */
-    .ambient-shell {
-      position: relative;
-      background:
-        radial-gradient(ellipse 85% 240px at 50% -30px, rgba(var(--accent-rgb), 0.16), transparent 72%),
-        radial-gradient(ellipse 60% 180px at 85% 10%, rgba(255, 255, 255, 0.035), transparent 70%),
-        #050505;
-    }
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3.5 desktop:p-5 grid grid-cols-1 desktop:grid-cols-12 gap-5 items-start">
 
-    /* Apple-Style Dark Glassmorphism + Machined Metallic Beveled Border */
-    .glass-card {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.055) 0%,
-        rgba(255, 255, 255, 0.022) 100%
-      );
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.45),
-        0 18px 40px -16px rgba(0, 0, 0, 0.78);
-      border-radius: 22px;
-    }
+    <!-- ===================================================================
+         LEFT COLUMN (Desktop) / TAB 1 (Mobile): QUICK PERSONALIZE, HTML, SETTINGS
+         =================================================================== -->
+    <section id="paneSetup" class="desktop-pane-visible desktop:col-span-6 flex flex-col gap-4">
 
-    .glass-surface {
-      background: rgba(12, 12, 15, 0.78);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
-    }
+      <!-- 1. QUICK PERSONALIZE BAR -->
+      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-waGreen"></span>
+            Quick Personalize
+          </h2>
+          <span class="text-[11px] text-slate-400">Live-updates HTML &amp; WhatsApp</span>
+        </div>
 
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .glass-pill:active {
-      transform: scale(0.97);
-    }
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="qpBusiness" class="block text-[11px] font-semibold text-slate-400 mb-1">Business Name</label>
+            <input id="qpBusiness" type="text" value="Aesthetic Villa" placeholder="Business Name"
+              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-brandIndigo px-3 py-2 text-xs text-white outline-none transition" />
+          </div>
+          <div>
+            <label for="qpOwner" class="block text-[11px] font-semibold text-slate-400 mb-1">Owner Name</label>
+            <input id="qpOwner" type="text" value="Dr. Priya" placeholder="Owner / Doctor"
+              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-brandIndigo px-3 py-2 text-xs text-white outline-none transition" />
+          </div>
+          <div>
+            <label for="qpPhone" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Number</label>
+            <input id="qpPhone" type="tel" value="9876543210" placeholder="9876543210"
+              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-waGreen px-3 py-2 text-xs font-mono text-white outline-none transition" />
+          </div>
+          <div>
+            <label for="qpColor" class="block text-[11px] font-semibold text-slate-400 mb-1">Accent Color</label>
+            <div class="flex items-center gap-2 rounded-xl bg-studioBg border border-studioBorder px-2.5 py-1.5">
+              <input id="qpColor" type="color" value="#10b981" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0 p-0" />
+              <span id="qpColorHex" class="text-xs font-mono text-slate-300">#10b981</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    .glass-input {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
-      color: #FAFAFA;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .glass-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.065);
-    }
-    .glass-input::placeholder {
-      color: #71717A;
-    }
+      <!-- 2. HTML INPUT & PRESETS -->
+      <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl flex flex-col">
+        <div class="px-4 py-3 border-b border-studioBorder flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">HTML Source &amp; Presets</h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-preset="clinic" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Clinic App Demo</button>
+            <button data-preset="fitness" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Fitness Coach Demo</button>
+            <button data-preset="landing" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Landing Page</button>
+            <button data-preset="clear" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-rose-950/50 border border-studioBorder hover:border-rose-500/40 text-[11px] font-semibold text-slate-400 hover:text-rose-300 transition">Clear / Paste My HTML</button>
+          </div>
+        </div>
 
-    /* Primary Metallic Glowing Accent Button */
-    .btn-accent {
-      background: linear-gradient(180deg, rgba(var(--accent-rgb), 1) 0%, rgba(var(--accent-rgb), 0.82) 100%);
-      color: #03150E;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
-        0 10px 26px -8px rgba(var(--accent-rgb), 0.55);
-      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-accent:active {
-      transform: scale(0.975);
-      filter: brightness(0.95);
-    }
-    .btn-accent:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+        <!-- Upload & Paste Toolbar -->
+        <div class="px-4 py-2 bg-studioBg/60 border-b border-studioBorder flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <input type="file" id="htmlFileInput" accept=".html,.htm,text/html" class="hidden" />
+            <button id="btnUploadHtml" class="px-3 py-1.5 rounded-lg bg-brandIndigo/20 hover:bg-brandIndigo/30 border border-brandIndigo/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+              Upload .html File
+            </button>
+            <button id="btnPasteClipboard" class="px-3 py-1.5 rounded-lg bg-studioCard hover:bg-slate-800 border border-studioBorder text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+              Paste from Clipboard
+            </button>
+          </div>
+          <span class="text-[10px] text-slate-500 font-mono">Tokens: {{business}} {{owner}} {{color}}</span>
+        </div>
 
-    /* Semantic Alert Glass Banners */
-    .glass-danger {
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.06) 100%);
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      box-shadow: inset 0 1px 0 0 rgba(252, 165, 165, 0.22);
-    }
+        <textarea id="htmlEditor" rows="11" spellcheck="false"
+          class="code-editor w-full bg-studioBg p-3.5 text-xs font-mono text-slate-200 placeholder-slate-600 outline-none resize-y border-0 focus:ring-0 min-h-[210px]"
+          placeholder="Paste any HTML/CSS here..."></textarea>
+      </div>
 
-    .glass-amber {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.05) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      box-shadow: inset 0 1px 0 0 rgba(253, 230, 138, 0.22);
-    }
+      <!-- 3. VIDEO SETTINGS (MOBILE-OPTIMIZED) -->
+      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Video Settings</h2>
+          <span id="settingsSummary" class="text-[11px] font-mono text-slate-400">540×960 • 8s</span>
+        </div>
 
-    /* Bottom Sheet Backdrop & Slide-Up */
-    .sheet-backdrop {
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      animation: fadeIn 0.18s ease-out;
-    }
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="selectFormat" class="block text-[11px] font-semibold text-slate-400 mb-1">Format / Size</label>
+            <select id="selectFormat" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
+              <option value="9:16-fast" selected>9:16 Mobile Fast (540×960) — Recommended</option>
+              <option value="9:16-hd">9:16 HD (720×1280)</option>
+              <option value="16:9">16:9 Landscape (1280×720)</option>
+              <option value="1:1">1:1 Square (720×720)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectMotion" class="block text-[11px] font-semibold text-slate-400 mb-1">Motion Style</label>
+            <select id="selectMotion" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
+              <option value="scroll" selected>Smooth Auto-Scroll</option>
+              <option value="bounce">Scroll Down &amp; Back Up</option>
+              <option value="static">Static Showcase</option>
+            </select>
+          </div>
+        </div>
 
-    .sheet-panel {
-      background: linear-gradient(180deg, rgba(22, 22, 26, 0.96) 0%, rgba(10, 10, 13, 0.98) 100%);
-      backdrop-filter: blur(28px) saturate(140%);
-      -webkit-backdrop-filter: blur(28px) saturate(140%);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-        0 -20px 50px rgba(0, 0, 0, 0.85);
-      border-radius: 26px 26px 0 0;
-      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="selectFraming" class="block text-[11px] font-semibold text-slate-400 mb-1">Framing</label>
+            <select id="selectFraming" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
+              <option value="mockup" selected>Phone Mockup + Gradient Background</option>
+              <option value="fullscreen">Fullscreen Edge-to-Edge</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputTopPill" class="block text-[11px] font-semibold text-slate-400 mb-1">Optional Top Caption Pill</label>
+            <input id="inputTopPill" type="text" value="Built for {{business}}" placeholder="Leave blank to hide"
+              class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 placeholder-slate-600 outline-none focus:border-brandIndigo" />
+          </div>
+        </div>
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes slideUp {
-      from { transform: translateY(28px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="rangeDuration" class="text-[11px] font-semibold text-slate-400">Video Duration</label>
+            <span id="durationValue" class="text-xs font-mono font-bold text-indigo-300">8 seconds</span>
+          </div>
+          <input id="rangeDuration" type="range" min="5" max="20" value="8" class="w-full accent-brandIndigo cursor-pointer" />
+        </div>
+      </div>
 
-    .accent-dot {
-      background-color: var(--accent);
-      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.9);
+      <!-- Desktop Batch Mode Card (Visible on Desktop inside Left Column bottom; on Mobile it's Tab 3) -->
+    </section>
+
+    <!-- ===================================================================
+         RIGHT COLUMN (Desktop) / TAB 2 (Mobile): PREVIEW, RENDER, WHATSAPP SHARE
+         =================================================================== -->
+    <section id="paneVideo" class="hidden desktop-pane-visible desktop:col-span-6 flex flex-col gap-4">
+
+      <!-- DESKTOP RENDER BUTTON & LIVE PROGRESS -->
+      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
+        <button id="btnRenderDesktop" class="w-full py-3.5 px-5 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-500/25">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          <span>Render Video Now</span>
+        </button>
+
+        <!-- Progress Bar -->
+        <div id="renderProgressBox" class="hidden bg-studioBg border border-brandIndigo/40 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+              <span id="progressStatusText" class="font-semibold text-white truncate">Capturing HTML...</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="progressElapsedText" class="font-mono text-[11px] text-indigo-300">0% • 0.0s</span>
+              <button id="btnCancelRender" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">Cancel</button>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-gradient-to-r from-brandIndigo to-waGreen transition-all duration-150" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. MOBILE DOWNLOAD & DIRECT WHATSAPP SHARE PANEL (Shown immediately when video is ready) -->
+      <div id="shareReadyPanel" class="hidden bg-studioCard border-2 border-waGreen/50 rounded-2xl p-4 shadow-2xl shadow-emerald-500/10 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-waGreen"></span>
+            <h2 class="text-sm font-extrabold text-white">Video Ready to Save &amp; Send!</h2>
+          </div>
+          <span id="readyFileBadge" class="px-2.5 py-1 rounded-full bg-waGreen/15 border border-waGreen/30 text-emerald-300 text-[11px] font-mono font-bold">MP4 • 1.2 MB • 8s</span>
+        </div>
+
+        <!-- Inline Video Player -->
+        <div class="rounded-xl overflow-hidden bg-black border border-studioBorder flex items-center justify-center">
+          <video id="readyVideoPlayer" controls playsinline loop muted class="w-full max-h-[360px] object-contain"></video>
+        </div>
+
+        <!-- Editable WhatsApp Target & Caption -->
+        <div class="space-y-2.5 bg-studioBg/80 border border-studioBorder rounded-xl p-3">
+          <div>
+            <label for="waTargetPhone" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Target Number (auto-adds 91 for 10 digits)</label>
+            <input id="waTargetPhone" type="tel" value="9876543210" placeholder="e.g. 9876543210"
+              class="w-full rounded-xl bg-studioCard border border-studioBorder focus:border-waGreen px-3 py-2 text-xs font-mono text-white outline-none" />
+          </div>
+          <div>
+            <label for="waCaptionInput" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Message / Caption (supports {{business}} &amp; {{owner}})</label>
+            <textarea id="waCaptionInput" rows="3"
+              class="w-full rounded-xl bg-studioCard border border-studioBorder focus:border-waGreen p-2.5 text-xs text-slate-100 outline-none resize-y">Hi {{owner}}, I put together a quick demo video of a custom-branded web app for *{{business}}*. Want me to send over the live test link so you can try it on your phone?</textarea>
+          </div>
+        </div>
+
+        <!-- 3 PROMINENT ACTION BUTTONS -->
+        <div class="flex flex-col gap-2.5">
+          <!-- (b) Direct WhatsApp Share (Web Share API Level 2) -->
+          <button id="btnDirectWhatsAppShare" class="w-full py-3.5 px-4 rounded-xl bg-waGreen hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.102-1.338a9.96 9.96 0 004.929 1.304h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.826 14.234c-.246.692-1.434 1.324-1.99 1.404-.508.074-1.168.105-1.884-.121-.434-.137-.991-.32-1.703-.628-2.992-1.292-4.946-4.316-5.096-4.516-.148-.2-1.216-1.617-1.216-3.084 0-1.467.768-2.189 1.041-2.488.273-.3.597-.375.796-.375.199 0 .398.002.573.01.184.009.43-.07.673.514.249.598.847 2.067.921 2.217.075.149.124.324.025.524-.1.199-.149.324-.299.498-.149.175-.314.39-.448.524-.149.149-.304.311-.131.61.174.299.773 1.275 1.66 2.065 1.14 1.016 2.101 1.332 2.4 1.481.299.15.473.125.647-.075.174-.199.747-.872.946-1.171.199-.299.398-.249.672-.149.274.1 1.743.822 2.042.971.299.15.498.224.573.349.075.125.075.722-.171 1.414z"/></svg>
+            <span>Send Video via WhatsApp (Direct Share)</span>
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- (a) Save Video to Mobile / Download -->
+            <button id="btnSaveVideoMobile" class="py-3 px-4 rounded-xl bg-brandIndigo hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              <span>Save Video to Mobile / Download</span>
+            </button>
+
+            <!-- (c) Open WhatsApp Chat (wa.me) -->
+            <button id="btnOpenWaChat" class="py-3 px-4 rounded-xl bg-studioBg hover:bg-slate-800 border border-waGreen/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              <span>Open WhatsApp Chat (wa.me)</span>
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slate-400 text-center">
+            On iPhone: tap <strong class="text-slate-200">"Send Video via WhatsApp (Direct Share)"</strong> → <strong class="text-slate-200">"Save Video"</strong> to save straight to Photos.
+          </p>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW & ACTIVE RECORDING STAGE -->
+      <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-4 py-2.5 border-b border-studioBorder flex items-center justify-between">
+          <h2 id="stageTitle" class="text-xs font-bold uppercase tracking-wider text-slate-200">Live HTML Preview</h2>
+          <span id="stageSubtitle" class="text-[11px] text-slate-400">Real-time compiled view</span>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-studioBg/90 min-h-[430px] flex flex-col items-center justify-center overflow-hidden">
+          <!-- Iframe Preview -->
+          <div id="livePreviewWrap" class="w-full flex flex-col items-center justify-center">
+            <div id="previewBackdrop" class="p-4 sm:p-5 rounded-3xl flex flex-col items-center justify-center shadow-2xl transition-all duration-300" style="background: linear-gradient(135deg, #1e1b4b, #312e81, #0b0f17);">
+              <div id="previewTopPill" class="mb-2.5 px-3.5 py-1 rounded-full bg-studioBg/90 border border-white/20 text-[11px] font-bold text-white shadow">Built for Aesthetic Villa</div>
+              <div id="previewFrame" class="relative bg-slate-900 rounded-[2.2rem] p-2.5 border-[3px] border-slate-700 shadow-2xl w-[250px] h-[440px] transition-all duration-300">
+                <div id="previewNotch" class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-10 pointer-events-none"></div>
+                <iframe id="livePreviewIframe" sandbox="allow-same-origin" class="w-full h-full rounded-[1.6rem] bg-white border-0"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recording Canvas Feed -->
+          <div id="recordingCanvasWrap" class="hidden w-full flex flex-col items-center justify-center gap-2.5">
+            <canvas id="recordingCanvas" width="540" height="960" class="max-h-[440px] max-w-full rounded-2xl border border-studioBorder shadow-2xl bg-black object-contain"></canvas>
+            <p class="text-[11px] text-slate-400">Recording in real time — keep this tab active</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. BATCH MODE & VIDEO HISTORY TRAY (On Desktop appears here; on Mobile controlled by Tab 3) -->
+      <div id="paneBatch" class="hidden desktop-pane-visible flex-col gap-4">
+        <!-- Batch Bulk Generator -->
+        <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Batch Video Generator</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">Format: <code class="text-slate-300">Business, Owner, Phone, Color</code> (one per line)</p>
+            </div>
+            <span id="batchCountBadge" class="px-2 py-0.5 rounded-full bg-brandIndigo/20 text-indigo-300 text-[11px] font-bold">3 rows</span>
+          </div>
+
+          <textarea id="batchInput" rows="4" spellcheck="false"
+            class="w-full rounded-xl bg-studioBg border border-studioBorder p-3 text-xs font-mono text-slate-200 outline-none focus:border-brandIndigo resize-y">Aesthetic Villa, Dr. Priya, 9226856934, #10b981
+Deshwal Fit, Coach Arjun, 9538148909, #f97316
+Dr. Shivani Dental, Dr. Shivani, 9082526482, #6366f1</textarea>
+
+          <button id="btnBatchRenderAll" class="w-full py-3 px-4 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-md shadow-indigo-500/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+            <span>Render All Videos in Batch</span>
+          </button>
+        </div>
+
+        <!-- Generated Video History Tray -->
+        <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl">
+          <div class="px-4 py-3 border-b border-studioBorder flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Generated Video History</h3>
+            <span id="historyCountBadge" class="text-[11px] font-mono text-slate-400">0 videos</span>
+          </div>
+          <div id="videoHistoryTray" class="p-3.5 space-y-3 max-h-[520px] overflow-y-auto">
+            <p class="text-xs text-slate-500 text-center py-6">Every rendered video will appear here with Play, Download, Direct WhatsApp Share, and wa.me Chat buttons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE STICKY BOTTOM PRIMARY CTA (< 900px) -->
+  <div class="mobile-only fixed bottom-0 inset-x-0 z-40 bg-studioBg/95 backdrop-blur-md border-t border-studioBorder p-3">
+    <button id="btnRenderMobile" class="w-full py-3.5 px-5 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-500/30">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+      <span>Render Video Now</span>
+    </button>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* =========================================================================
+       1. HTML PRESETS
+       ========================================================================= */
+
+    const PRESETS = {
+      clinic: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business}} — Patient Booking</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0f17; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 24px 18px 44px; min-height: 1120px;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .icon {
+      width: 42px; height: 42px; border-radius: 14px; background: {{color}};
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
+    }
+    .status {
+      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      background: rgba(255,255,255,0.08); color: {{color}}; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero {
+      background: linear-gradient(145deg, #131926, #0f172a);
+      border: 1px solid #1f293d; border-radius: 20px; padding: 20px; margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; background: {{color}};
+      color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 { font-size: 22px; line-height: 1.25; font-weight: 800; margin-bottom: 8px; }
+    .sub { font-size: 13px; line-height: 1.5; color: #94a3b8; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat { background: #0b0f17; border: 1px solid #1f293d; border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .stat-v { font-size: 15px; font-weight: 800; color: {{color}}; }
+    .stat-l { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+    .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin: 18px 0 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { background: #131926; border: 1px solid #1f293d; border-radius: 14px; padding: 14px; }
+    .card.sel { border: 2px solid {{color}}; }
+    .ct { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .cd { font-size: 11px; color: #94a3b8; }
+    .slot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 14px; border-radius: 14px; background: #131926; border: 1px solid #1f293d; margin-bottom: 8px;
+    }
+    .slot.hot { border-color: {{color}}; }
+    .cta {
+      margin-top: 20px; background: {{color}}; color: #fff; text-align: center;
+      padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 800;
     }
   </style>
 </head>
 <body>
-  <!-- Mobile-First Frame (max 430px centered on desktop, full-bleed on phones) -->
-  <div id="app-shell" class="ambient-shell w-full max-w-[430px] mx-auto min-h-[100dvh] sm:border-x sm:border-white/[0.07] flex flex-col relative pb-28">
-    <!-- Sticky Live-Sync Top Bar -->
-    <header id="top-bar" class="sticky top-0 z-30 glass-surface px-4 py-3 flex items-center justify-between gap-2"></header>
-
-    <!-- Main Dynamic View Container -->
-    <main id="main-content" class="flex-1 px-4 pt-4 space-y-4"></main>
+  <div class="top">
+    <div class="brand">
+      <div class="icon">+</div>
+      <div>
+        <div style="font-size:15px;font-weight:800;">{{business}}</div>
+        <div style="font-size:11px;color:#94a3b8;">Lead Specialist: {{owner}}</div>
+      </div>
+    </div>
+    <div class="status">OPEN NOW</div>
   </div>
+  <div class="hero">
+    <div class="pill">30-Sec Self Assessment</div>
+    <h1>Get Your Personalized Skin &amp; Smile Plan</h1>
+    <p class="sub">Skip slow WhatsApp waiting. Pick your concern and lock a priority slot directly with <strong>{{owner}}</strong>.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-v">4.9 ★</div><div class="stat-l">500+ Reviews</div></div>
+      <div class="stat"><div class="stat-v">15 min</div><div class="stat-l">Fast Consult</div></div>
+      <div class="stat"><div class="stat-v">FDA</div><div class="stat-l">Safe Tech</div></div>
+    </div>
+  </div>
+  <div class="lbl">Step 1 • Select Primary Concern</div>
+  <div class="grid">
+    <div class="card sel"><div class="ct">Clear Aligners</div><div class="cd">Invisible smile design</div></div>
+    <div class="card"><div class="ct">Laser Glow</div><div class="cd">Pigmentation &amp; toning</div></div>
+    <div class="card"><div class="ct">Hair PRP</div><div class="cd">Density restoration</div></div>
+    <div class="card"><div class="ct">HydraFacial</div><div class="cd">Instant glass skin</div></div>
+  </div>
+  <div class="lbl">Step 2 • Choose Priority Slot</div>
+  <div class="slot hot"><span style="font-size:13px;font-weight:700;">Tomorrow • 11:30 AM</span><span style="font-size:11px;font-weight:700;color:{{color}};">2 Slots Left</span></div>
+  <div class="slot"><span style="font-size:13px;font-weight:600;color:#cbd5e1;">Tomorrow • 5:00 PM</span><span style="font-size:11px;color:#64748b;">Available</span></div>
+  <div class="slot"><span style="font-size:13px;font-weight:600;color:#cbd5e1;">Weekend • 10:30 AM</span><span style="font-size:11px;color:#64748b;">Available</span></div>
+  <div class="cta">Confirm Priority Slot →</div>
+</body>
+</html>`,
 
-  <!-- Modal / Bottom Sheet Container -->
-  <div id="modal-root"></div>
+      fitness: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business}} — Client Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0f17; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 24px 18px 44px; min-height: 1120px;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .badge { padding: 4px 10px; border-radius: 999px; background: {{color}}; color: #fff; font-size: 10px; font-weight: 800; }
+    .card { background: #131926; border: 1px solid #1f293d; border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: #0b0f17; border-radius: 12px; padding: 12px 6px; text-align: center; }
+    .sv { font-size: 17px; font-weight: 800; color: {{color}}; }
+    .sl { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 12px; background: #0b0f17; border-radius: 12px; margin-top: 8px; border-left: 3px solid {{color}};
+    }
+    .cta {
+      margin-top: 18px; background: {{color}}; color: #fff; text-align: center;
+      padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:{{color}};">12-Week Transformation Hub</div>
+      <div style="font-size:20px;font-weight:800;margin-top:2px;">{{business}}</div>
+    </div>
+    <div class="badge">DAY 24 STREAK</div>
+  </div>
+  <div class="card">
+    <div style="font-size:12px;color:#cbd5e1;">Head Coach: <strong style="color:#fff;">{{owner}}</strong></div>
+    <div class="stats">
+      <div class="stat"><div class="sv">74.2</div><div class="sl">Weight (kg)</div></div>
+      <div class="stat"><div class="sv">155g</div><div class="sl">Protein Hit</div></div>
+      <div class="stat"><div class="sv">9.4k</div><div class="sl">Daily Steps</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;margin-bottom:6px;">Today: Upper Body Push</div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Incline Dumbbell Press</span><span style="font-size:12px;color:#94a3b8;">4 × 10</span></div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Overhead Shoulder Press</span><span style="font-size:12px;color:#94a3b8;">3 × 12</span></div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Cable Lateral Raises</span><span style="font-size:12px;color:#94a3b8;">4 × 15</span></div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Tricep Rope Pushdowns</span><span style="font-size:12px;color:#94a3b8;">3 × 15</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;margin-bottom:6px;">Daily Meal Check-In</div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Meal 1 • High-Protein Oats</span><span style="font-size:11px;font-weight:800;color:{{color}};">LOGGED</span></div>
+    <div class="row"><span style="font-size:12px;font-weight:600;">Meal 2 • Grilled Paneer Bowl</span><span style="font-size:11px;font-weight:800;color:{{color}};">LOGGED</span></div>
+    <div class="row" style="border-left-color:#334155;"><span style="font-size:12px;color:#94a3b8;">Meal 3 • Post-Workout Dinner</span><span style="font-size:11px;color:#64748b;">+ TAP</span></div>
+  </div>
+  <div class="cta">Submit Check-In to {{owner}} →</div>
+</body>
+</html>`,
 
-  <!-- Floating Bottom Live-Sync / Undo Toast Container -->
-  <div id="toast-root" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-[398px] pointer-events-none"></div>
-
-  <script>
-    /**
-     * =========================================================================
-     * 1. UX_ADAPTER LAYER (Cleanly Separated From UI — Mirrors lib/ux.js)
-     *    Handles: White-Label URL parsing, localStorage persistence (zero fake
-     *    data), IST day boundaries, 400px WebP Canvas compression, wa.me links,
-     *    double-tap locks, check-in draft auto-save, and wake re-sync.
-     * =========================================================================
-     */
-    const UX_ADAPTER = (() => {
-      const STORAGE_KEY = 'aroes_pt_real_demo_v1';
-      const inFlightLocks = new Set();
-
-      // --- White-Label URL Engine ---
-      function hexToRgbTuple(hex) {
-        const clean = hex.replace('#', '');
-        const full = clean.length === 3
-          ? clean.split('').map(c => c + c).join('')
-          : clean;
-        const num = parseInt(full, 16);
-        if (Number.isNaN(num)) return '16, 185, 129';
-        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
-      }
-
-      function parseBrandConfig() {
-        const params = new URLSearchParams(window.location.search);
-        const brandName = (params.get('b') || params.get('brand') || 'Fit With Arpit').trim() || 'Fit With Arpit';
-        const coachName = (params.get('c') || params.get('coach') || 'Coach Arpit').trim() || 'Coach Arpit';
-        const rawAccent = (params.get('a') || params.get('accent') || '10B981').replace(/^#/, '').trim();
-        const isValidHex = /^[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(rawAccent);
-        const accentHex = `#${isValidHex ? rawAccent : '10B981'}`;
-        const accentRgb = hexToRgbTuple(accentHex);
-
-        document.documentElement.style.setProperty('--accent', accentHex);
-        document.documentElement.style.setProperty('--accent-rgb', accentRgb);
-        document.title = `${brandName} — by aroes`;
-
-        return {
-          brandName,
-          coachName,
-          coachWhatsapp: '919999999999',
-          accentHex,
-          accentRgb,
-          subLabel: '- by aroes',
-        };
-      }
-
-      // --- Storage Helpers (Zero Fake Data) ---
-      function emptyStore() {
-        return { clients: [], checkins: [], meals: [] };
-      }
-
-      function readStore() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return emptyStore();
-          const parsed = JSON.parse(raw);
-          return {
-            clients: Array.isArray(parsed.clients) ? parsed.clients : [],
-            checkins: Array.isArray(parsed.checkins) ? parsed.checkins : [],
-            meals: Array.isArray(parsed.meals) ? parsed.meals : [],
-          };
-        } catch {
-          return emptyStore();
-        }
-      }
-
-      function writeStore(store) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-          return true;
-        } catch (err) {
-          throw new Error('Local storage is full. Clear old data to continue.');
-        }
-      }
-
-      function generateId(prefix = 'id') {
-        if (window.crypto && crypto.randomUUID) {
-          return `${prefix}_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
-        }
-        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-      }
-
-      function generateAccessToken() {
-        if (window.crypto && crypto.randomUUID) {
-          return crypto.randomUUID().replace(/-/g, '').slice(0, 20);
-        }
-        return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
-      }
-
-      // --- IST (Asia/Kolkata) Time Helpers ---
-      function getIstDayStartMs() {
-        const now = new Date();
-        const istOffsetMs = 5.5 * 60 * 60 * 1000;
-        const istNow = new Date(now.getTime() + istOffsetMs);
-        return Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate()) - istOffsetMs;
-      }
-
-      function formatIstTime(isoString) {
-        if (!isoString) return '';
-        try {
-          return new Intl.DateTimeFormat('en-IN', {
-            hour: 'numeric',
-            minute: '2-digit',
-            hour12: true,
-            timeZone: 'Asia/Kolkata',
-          }).format(new Date(isoString));
-        } catch {
-          return '';
-        }
-      }
-
-      function isRenewalDue(sessionsLeft, planExpiry) {
-        if (Number(sessionsLeft) <= 2) return true;
-        if (!planExpiry) return false;
-        const expiryMs = new Date(`${planExpiry}T23:59:59+05:30`).getTime();
-        if (Number.isNaN(expiryMs)) return false;
-        return expiryMs - Date.now() <= 5 * 24 * 60 * 60 * 1000;
-      }
-
-      // --- URL & WhatsApp Builders ---
-      function sanitizeMeetUrl(raw = '') {
-        const trimmed = String(raw).trim();
-        if (!trimmed) return '';
-        if (/^https?:\/\//i.test(trimmed)) return trimmed;
-        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
-        return '';
-      }
-
-      function formatPhoneForWhatsApp(rawPhone = '') {
-        let digits = String(rawPhone).replace(/\D/g, '');
-        if (digits.length === 11 && digits.startsWith('0')) {
-          digits = `91${digits.slice(1)}`;
-        } else if (digits.length === 10) {
-          digits = `91${digits}`;
-        }
-        return digits;
-      }
-
-      function buildWhatsAppUrl(rawPhone, message) {
-        const digits = formatPhoneForWhatsApp(rawPhone);
-        const text = encodeURIComponent(String(message || '').trim());
-        return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`;
-      }
-
-      function buildClientPortalUrl(token) {
-        const base = `${window.location.origin}${window.location.pathname}`;
-        return `${base}?client_token=${token}`;
-      }
-
-      // --- Check-In Draft Auto-Save (Protects against accidental swipe-back) ---
-      const draftStore = {
-        save(clientId, draft) {
-          if (!clientId) return;
-          try {
-            window.localStorage.setItem(`aroes_draft_${clientId}`, JSON.stringify(draft));
-          } catch {}
-        },
-        load(clientId) {
-          if (!clientId) return null;
-          try {
-            const raw = window.localStorage.getItem(`aroes_draft_${clientId}`);
-            return raw ? JSON.parse(raw) : null;
-          } catch {
-            return null;
-          }
-        },
-        clear(clientId) {
-          if (!clientId) return;
-          try {
-            window.localStorage.removeItem(`aroes_draft_${clientId}`);
-          } catch {}
-        },
-      };
-
-      // --- Wake Re-Sync Listener (visibilitychange + online) ---
-      function subscribeAppWake(callback) {
-        let lastRun = 0;
-        const trigger = () => {
-          const now = Date.now();
-          if (now - lastRun < 2000) return;
-          lastRun = now;
-          callback();
-        };
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') trigger();
-        });
-        window.addEventListener('online', trigger);
-      }
-
-      // --- HTML5 Canvas 400px WebP Compressor (< 40KB target) ---
-      function formatBytes(bytes) {
-        if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-        return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-      }
-
-      function canvasToDataUrl(canvas, mime, quality) {
-        try {
-          return canvas.toDataURL(mime, quality);
-        } catch {
-          return '';
-        }
-      }
-
-      function estimateDataUrlBytes(dataUrl) {
-        const base64 = dataUrl.split(',')[1] || '';
-        return Math.round((base64.length * 3) / 4);
-      }
-
-      async function compressMealPhoto(file) {
-        if (!file || !file.type?.startsWith('image/')) {
-          throw new Error('Please choose a valid photo.');
-        }
-
-        const originalBytes = file.size || 0;
-        const objectUrl = URL.createObjectURL(file);
-
-        try {
-          const img = await new Promise((resolve, reject) => {
-            const el = new Image();
-            el.onload = () => resolve(el);
-            el.onerror = () => reject(new Error('Could not read photo. Try another image.'));
-            el.src = objectUrl;
-          });
-
-          const maxWidth = 400;
-          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-          const targetW = Math.max(1, Math.round(img.width * scale));
-          const targetH = Math.max(1, Math.round(img.height * scale));
-
-          const canvas = document.createElement('canvas');
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, targetW, targetH);
-
-          let mime = 'image/webp';
-          let formatLabel = 'WebP';
-          let dataUrl = canvasToDataUrl(canvas, mime, 0.72);
-
-          if (!dataUrl.startsWith('data:image/webp')) {
-            mime = 'image/jpeg';
-            formatLabel = 'JPEG';
-            dataUrl = canvasToDataUrl(canvas, mime, 0.72);
-          }
-
-          let compressedBytes = estimateDataUrlBytes(dataUrl);
-          for (const q of [0.55, 0.42, 0.30]) {
-            if (compressedBytes <= 40 * 1024) break;
-            const candidate = canvasToDataUrl(canvas, mime, q);
-            if (candidate) {
-              dataUrl = candidate;
-              compressedBytes = estimateDataUrlBytes(dataUrl);
-            }
-          }
-
-          return {
-            dataUrl,
-            formatLabel,
-            originalLabel: formatBytes(originalBytes),
-            compressedKb: Math.max(1, Math.round(compressedBytes / 1024)),
-            statsLabel: `${formatBytes(originalBytes)} → ${Math.max(1, Math.round(compressedBytes / 1024))} KB ${formatLabel}`,
-          };
-        } finally {
-          URL.revokeObjectURL(objectUrl);
-        }
-      }
-
-      // --- CRUD Operations (Cleanly Isolated) ---
-      function getDashboardData() {
-        const store = readStore();
-        const todayStartMs = getIstDayStartMs();
-
-        const clients = store.clients.map((c) => {
-          const clientCheckins = store.checkins
-            .filter((ch) => ch.clientId === c.id)
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-          const latestCheckin = clientCheckins[0] || null;
-          const checkinIsToday = latestCheckin
-            ? new Date(latestCheckin.createdAt).getTime() >= todayStartMs
-            : false;
-
-          const todayMeals = store.meals
-            .filter((m) => m.clientId === c.id && new Date(m.createdAt).getTime() >= todayStartMs)
-            .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-
-          const hasPainAlert = Boolean(
-            latestCheckin &&
-            checkinIsToday &&
-            (latestCheckin.jointStatus === 'Pain' || latestCheckin.jointStatus === 'Mild Ache')
-          );
-
-          return {
-            ...c,
-            latestCheckin,
-            checkinIsToday,
-            todayMeals,
-            hasPainAlert,
-            renewalDue: isRenewalDue(c.sessionsLeft, c.planExpiry),
-            missedMealsToday: todayMeals.length === 0,
-          };
-        });
-
-        const clientMap = new Map(clients.map((c) => [c.id, c]));
-        const todayMealFeed = store.meals
-          .filter((m) => new Date(m.createdAt).getTime() >= todayStartMs)
-          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-          .map((m) => {
-            const owner = clientMap.get(m.clientId);
-            if (!owner) return null;
-            return { ...m, clientName: owner.name, clientPhone: owner.phone };
-          })
-          .filter(Boolean);
-
-        return { clients, todayMealFeed };
-      }
-
-      function addClient(input) {
-        const name = String(input.name || '').trim();
-        const phone = String(input.phone || '').trim();
-        const totalSessions = Math.max(1, Math.min(200, parseInt(input.totalSessions, 10) || 12));
-
-        if (!name) throw new Error('Client name is required.');
-        if (formatPhoneForWhatsApp(phone).length < 10) {
-          throw new Error('Enter a valid 10-digit WhatsApp number.');
-        }
-
-        const formCues = [input.cue1, input.cue2]
-          .map((s) => String(s || '').trim())
-          .filter(Boolean);
-
-        const newClient = {
-          id: generateId('cli'),
-          name,
-          phone,
-          accessToken: generateAccessToken(),
-          totalSessions,
-          sessionsLeft: totalSessions,
-          planExpiry: input.planExpiry || '',
-          nextSessionLabel: String(input.nextSessionLabel || 'TBD').trim() || 'TBD',
-          meetUrl: sanitizeMeetUrl(input.meetUrl || ''),
-          formCues,
-          createdAt: new Date().toISOString(),
-        };
-
-        const store = readStore();
-        store.clients.unshift(newClient);
-        writeStore(store);
-        return newClient;
-      }
-
-      function updateClient(clientId, input) {
-        const store = readStore();
-        const idx = store.clients.findIndex((c) => c.id === clientId);
-        if (idx === -1) throw new Error('Client not found.');
-
-        const name = String(input.name || '').trim();
-        const phone = String(input.phone || '').trim();
-        if (!name) throw new Error('Client name is required.');
-        if (formatPhoneForWhatsApp(phone).length < 10) {
-          throw new Error('Enter a valid 10-digit WhatsApp number.');
-        }
-
-        const totalSessions = Math.max(1, Math.min(200, parseInt(input.totalSessions, 10) || 12));
-        const sessionsLeft = Math.max(0, Math.min(200, parseInt(input.sessionsLeft, 10)));
-        const formCues = [input.cue1, input.cue2]
-          .map((s) => String(s || '').trim())
-          .filter(Boolean);
-
-        store.clients[idx] = {
-          ...store.clients[idx],
-          name,
-          phone,
-          totalSessions,
-          sessionsLeft: Number.isNaN(sessionsLeft) ? store.clients[idx].sessionsLeft : sessionsLeft,
-          planExpiry: input.planExpiry || '',
-          nextSessionLabel: String(input.nextSessionLabel || 'TBD').trim() || 'TBD',
-          meetUrl: sanitizeMeetUrl(input.meetUrl || ''),
-          formCues,
-        };
-        writeStore(store);
-        return store.clients[idx];
-      }
-
-      function deleteClient(clientId) {
-        const store = readStore();
-        store.clients = store.clients.filter((c) => c.id !== clientId);
-        store.checkins = store.checkins.filter((ch) => ch.clientId !== clientId);
-        store.meals = store.meals.filter((m) => m.clientId !== clientId);
-        draftStore.clear(clientId);
-        writeStore(store);
-      }
-
-      // Double-tap locked session decrement
-      function decrementSession(clientId) {
-        const lockKey = `dec_${clientId}`;
-        if (inFlightLocks.has(lockKey)) return null;
-        inFlightLocks.add(lockKey);
-
-        try {
-          const store = readStore();
-          const client = store.clients.find((c) => c.id === clientId);
-          if (!client) throw new Error('Client not found.');
-          if (client.sessionsLeft <= 0) throw new Error('No sessions left. Edit pack to renew.');
-
-          const previousCount = client.sessionsLeft;
-          client.sessionsLeft = Math.max(0, client.sessionsLeft - 1);
-          writeStore(store);
-          return { client, previousCount };
-        } finally {
-          setTimeout(() => inFlightLocks.delete(lockKey), 450);
-        }
-      }
-
-      function restoreSessionCount(clientId, previousCount) {
-        const store = readStore();
-        const client = store.clients.find((c) => c.id === clientId);
-        if (!client) return;
-        client.sessionsLeft = previousCount;
-        writeStore(store);
-      }
-
-      function saveCheckin(clientId, { jointStatus, energyLevel, note }) {
-        const store = readStore();
-        const entry = {
-          id: generateId('chk'),
-          clientId,
-          jointStatus,
-          energyLevel,
-          note: String(note || '').trim().slice(0, 160),
-          createdAt: new Date().toISOString(),
-        };
-        store.checkins.unshift(entry);
-        writeStore(store);
-        draftStore.clear(clientId);
-        return entry;
-      }
-
-      function saveMeal(clientId, { slot, portion, imageUrl, sizeKb, formatLabel }) {
-        const store = readStore();
-        const todayStartMs = getIstDayStartMs();
-        // Replace same slot today if re-uploaded
-        store.meals = store.meals.filter(
-          (m) => !(m.clientId === clientId && m.slot === slot && new Date(m.createdAt).getTime() >= todayStartMs)
-        );
-        const entry = {
-          id: generateId('ml'),
-          clientId,
-          slot,
-          portion,
-          imageUrl,
-          sizeKb,
-          formatLabel,
-          coachFeedback: '',
-          createdAt: new Date().toISOString(),
-        };
-        store.meals.unshift(entry);
-        writeStore(store);
-        return entry;
-      }
-
-      function toggleMealFeedback(mealId, chip) {
-        const store = readStore();
-        const meal = store.meals.find((m) => m.id === mealId);
-        if (!meal) return null;
-        meal.coachFeedback = meal.coachFeedback === chip ? '' : chip;
-        writeStore(store);
-        return meal;
-      }
-
-      function clearAllData() {
-        window.localStorage.removeItem(STORAGE_KEY);
-      }
-
-      return {
-        parseBrandConfig,
-        getDashboardData,
-        addClient,
-        updateClient,
-        deleteClient,
-        decrementSession,
-        restoreSessionCount,
-        saveCheckin,
-        saveMeal,
-        toggleMealFeedback,
-        clearAllData,
-        compressMealPhoto,
-        buildWhatsAppUrl,
-        buildClientPortalUrl,
-        formatIstTime,
-        draftStore,
-        subscribeAppWake,
-      };
-    })();
-
-    /**
-     * =========================================================================
-     * 2. UI APPLICATION STATE & RENDERER
-     * =========================================================================
-     */
-    const BRAND = UX_ADAPTER.parseBrandConfig();
-
-    const state = {
-      activeView: 'coach', // 'coach' | 'client'
-      coachTab: 'today',   // 'today' | 'roster'
-      activeClientId: null,
-      previewExpiredLink: false,
-      unreadCoach: false,
-      unreadClient: false,
-      toastTimer: null,
-      // Temporary check-in form state for active client
-      checkinForm: { jointStatus: 'Good', energyLevel: 'Okay', note: '' },
-      // Temporary meal upload modal state
-      mealUpload: { slot: 'Breakfast', portion: 'Balanced', compressed: null, error: '', loading: false },
+      landing: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business}} — Official Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0f17; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 36px 24px 56px; min-height: 1080px;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 40px; }
+    .hero { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+    h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin-bottom: 14px; }
+    p { font-size: 16px; color: #94a3b8; line-height: 1.6; margin-bottom: 24px; }
+    .btn { display: inline-block; background: {{color}}; color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 800; font-size: 14px; }
+    .grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .box { background: #131926; border: 1px solid #1f293d; border-radius: 16px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div style="font-size:18px;font-weight:800;">{{business}}</div>
+    <div class="btn" style="padding:9px 16px;font-size:12px;">Book Now</div>
+  </div>
+  <div class="hero">
+    <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);color:{{color}};font-size:11px;font-weight:700;margin-bottom:14px;">Presented by {{owner}}</div>
+    <h1>Turn Visitors Into Booked Clients Automatically</h1>
+    <p>A fast, custom-branded mobile experience built for {{business}} to qualify leads and confirm bookings in 30 seconds.</p>
+    <div class="btn">Start Interactive Demo →</div>
+  </div>
+  <div class="grid">
+    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">01 / FAST</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Instant Qualification</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">Filter serious buyers before they hit your WhatsApp desk.</div></div>
+    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">02 / BRANDED</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">100% White-Label</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">Your logo, colors, and brand identity on every screen.</div></div>
+    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">03 / MOBILE</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">WhatsApp Native</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">One-tap booking summaries sent straight to your phone.</div></div>
+  </div>
+</body>
+</html>`
     };
 
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    const FORMAT_SPECS = {
+      '9:16-fast': { outW: 540, outH: 960, logicalW: 390, logicalH: 720, isMobile: true },
+      '9:16-hd':   { outW: 720, outH: 1280, logicalW: 390, logicalH: 720, isMobile: true },
+      '16:9':      { outW: 1280, outH: 720, logicalW: 1120, logicalH: 630, isMobile: false },
+      '1:1':       { outW: 720, outH: 720, logicalW: 500, logicalH: 500, isMobile: false },
+    };
+
+    /* =========================================================================
+       2. STATE & UTILITIES
+       ========================================================================= */
+
+    const state = {
+      mimeInfo: null,
+      isRendering: false,
+      cancelRequested: false,
+      activeRecorder: null,
+      latestVideo: null, // { id, filename, blob, url, ext, mime, sizeBytes, durationSec, business, owner, phone, caption }
+      videoHistory: [],
+      mobileTab: 'setup',
+    };
+
+    // Strict MP4-first MIME priority for WhatsApp compatibility
+    function detectWhatsAppMimeType() {
+      if (typeof MediaRecorder === 'undefined') return null;
+      const priority = [
+        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
+        { mime: 'video/mp4;codecs=avc1',        ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
+        { mime: 'video/mp4;codecs=h264',        ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
+        { mime: 'video/mp4',                    ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
+        { mime: 'video/webm;codecs=vp9',        ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
+        { mime: 'video/webm;codecs=vp8',        ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
+        { mime: 'video/webm',                   ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
+      ];
+      for (const item of priority) {
+        try {
+          if (MediaRecorder.isTypeSupported(item.mime)) return item;
+        } catch (_) {}
+      }
+      return { mime: '', ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false };
     }
 
-    function syncActiveClient(clients) {
-      if (!clients.length) {
-        state.activeClientId = null;
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const palette = {
+        info:    'bg-studioCard/95 border-studioBorder text-slate-100',
+        success: 'bg-emerald-950/95 border-waGreen/50 text-emerald-200',
+        warn:    'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        error:   'bg-rose-950/95 border-rose-500/50 text-rose-200',
+      };
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl backdrop-blur-md transition-all duration-300 ${palette[type] || palette.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    // iFrame-safe clipboard copy using document.execCommand('copy')
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function cleanWhatsAppPhone(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 10) digits = '91' + digits;
+      return digits;
+    }
+
+    function slugify(str) {
+      return (str || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'demo';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function compileTokens(template, data) {
+      return String(template || '')
+        .replace(/\{\{business\}\}/gi, data.business || 'Your Business')
+        .replace(/\{\{owner\}\}/gi, data.owner || 'Team')
+        .replace(/\{\{color\}\}/gi, data.color || '#10b981');
+    }
+
+    function getQuickData() {
+      return {
+        business: document.getElementById('qpBusiness').value.trim() || 'Your Business',
+        owner: document.getElementById('qpOwner').value.trim() || 'Team',
+        phone: document.getElementById('qpPhone').value.trim(),
+        color: document.getElementById('qpColor').value || '#10b981',
+      };
+    }
+
+    function getVideoSettings() {
+      const fmtKey = document.getElementById('selectFormat').value;
+      return {
+        fmtKey,
+        spec: FORMAT_SPECS[fmtKey] || FORMAT_SPECS['9:16-fast'],
+        motion: document.getElementById('selectMotion').value,
+        framing: document.getElementById('selectFraming').value,
+        duration: Number(document.getElementById('rangeDuration').value) || 8,
+        topPill: document.getElementById('inputTopPill').value.trim(),
+      };
+    }
+
+    function triggerBlobDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    /* =========================================================================
+       3. MOBILE TAB NAVIGATION & LIVE PREVIEW
+       ========================================================================= */
+
+    function switchMobileTab(tab) {
+      state.mobileTab = tab;
+      const paneSetup = document.getElementById('paneSetup');
+      const paneVideo = document.getElementById('paneVideo');
+      const paneBatch = document.getElementById('paneBatch');
+
+      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mob-tab') === tab;
+        btn.className = active
+          ? 'mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-brandIndigo text-white shadow-sm transition'
+          : 'mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+      });
+
+      if (window.innerWidth < 900) {
+        paneSetup.classList.toggle('hidden', tab !== 'setup');
+        paneVideo.classList.toggle('hidden', tab === 'setup');
+        // Inside paneVideo, toggle batch vs video elements cleanly on mobile
+        const sharePanel = document.getElementById('shareReadyPanel');
+        const previewCard = document.getElementById('livePreviewWrap').closest('.bg-studioCard');
+        const desktopBtnCard = document.getElementById('btnRenderDesktop').closest('.bg-studioCard');
+
+        if (tab === 'batch') {
+          paneBatch.classList.remove('hidden');
+          paneBatch.classList.add('flex');
+          previewCard.classList.add('hidden');
+          sharePanel.classList.add('hidden');
+          desktopBtnCard.classList.add('hidden');
+        } else if (tab === 'video') {
+          paneBatch.classList.add('hidden');
+          paneBatch.classList.remove('flex');
+          previewCard.classList.remove('hidden');
+          desktopBtnCard.classList.remove('hidden');
+          if (state.latestVideo) sharePanel.classList.remove('hidden');
+        }
+      }
+    }
+
+    function updatePreview() {
+      const data = getQuickData();
+      const s = getVideoSettings();
+      document.getElementById('qpColorHex').textContent = data.color;
+      document.getElementById('settingsSummary').textContent = `${s.spec.outW}×${s.spec.outH} • ${s.duration}s`;
+      document.getElementById('durationValue').textContent = `${s.duration} seconds`;
+
+      const rawHtml = document.getElementById('htmlEditor').value;
+      const compiled = compileTokens(rawHtml, data);
+
+      // Update Preview Frame
+      const backdrop = document.getElementById('previewBackdrop');
+      const frame = document.getElementById('previewFrame');
+      const notch = document.getElementById('previewNotch');
+      const pill = document.getElementById('previewTopPill');
+
+      const pillText = compileTokens(s.topPill, data);
+      if (pillText && s.framing === 'mockup') {
+        pill.textContent = pillText;
+        pill.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+      }
+
+      if (s.framing === 'fullscreen') {
+        backdrop.style.background = 'transparent';
+        backdrop.className = 'p-0 rounded-2xl flex flex-col items-center justify-center transition-all duration-300';
+        notch.classList.add('hidden');
+        if (s.fmtKey === '16:9') {
+          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-full max-w-[440px] h-[248px] overflow-hidden';
+        } else if (s.fmtKey === '1:1') {
+          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-[300px] h-[300px] overflow-hidden';
+        } else {
+          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-[240px] h-[426px] overflow-hidden';
+        }
+      } else {
+        backdrop.style.background = 'linear-gradient(135deg, #1e1b4b, #312e81, #0b0f17)';
+        backdrop.className = 'p-4 sm:p-5 rounded-3xl flex flex-col items-center justify-center shadow-2xl transition-all duration-300';
+        if (s.fmtKey === '16:9') {
+          notch.classList.add('hidden');
+          frame.className = 'relative bg-slate-900 rounded-2xl p-2 border-2 border-slate-700 shadow-2xl w-full max-w-[420px] h-[236px]';
+        } else if (s.fmtKey === '1:1') {
+          notch.classList.add('hidden');
+          frame.className = 'relative bg-slate-900 rounded-2xl p-2 border-2 border-slate-700 shadow-2xl w-[280px] h-[280px]';
+        } else {
+          notch.classList.remove('hidden');
+          frame.className = 'relative bg-slate-900 rounded-[2.2rem] p-2.5 border-[3px] border-slate-700 shadow-2xl w-[244px] h-[432px]';
+        }
+      }
+
+      document.getElementById('livePreviewIframe').srcdoc =
+        compiled || '<body style="background:#0b0f17;color:#64748b;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:13px;">Paste HTML code to preview</body>';
+    }
+
+    /* =========================================================================
+       4. BULLETPROOF HTML-TO-VIDEO ENGINE
+       ========================================================================= */
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    async function mountOffscreenIframe(html, logicalW, logicalH) {
+      const iframe = document.createElement('iframe');
+      iframe.style.position = 'fixed';
+      iframe.style.left = '-10000px';
+      iframe.style.top = '0';
+      iframe.style.width = `${logicalW}px`;
+      iframe.style.height = `${logicalH}px`;
+      iframe.style.border = '0';
+      iframe.style.opacity = '0';
+      iframe.style.pointerEvents = 'none';
+      document.body.appendChild(iframe);
+
+      await new Promise((resolve) => {
+        iframe.onload = () => resolve();
+        iframe.srcdoc = html;
+        setTimeout(resolve, 1800);
+      });
+
+      await new Promise(r => setTimeout(r, 250));
+      return iframe;
+    }
+
+    function createCleanCanvasFallback(data, width, height) {
+      const off = document.createElement('canvas');
+      off.width = width;
+      off.height = height;
+      const ctx = off.getContext('2d');
+
+      const g = ctx.createLinearGradient(0, 0, 0, height);
+      g.addColorStop(0, '#131926');
+      g.addColorStop(1, '#0b0f17');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = data.color || '#10b981';
+      roundRect(ctx, 24, 40, 140, 30, 15);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('INTERACTIVE DEMO', 38, 60);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 28px Inter, sans-serif';
+      ctx.fillText(data.business || 'Custom Web App', 24, 112);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 14px Inter, sans-serif';
+      ctx.fillText(`Prepared for ${data.owner || 'Team'}`, 24, 138);
+
+      const cards = ['Instant Client Self-Assessment', 'Custom Branded Mobile Experience', 'Direct WhatsApp Slot Confirmation'];
+      cards.forEach((title, idx) => {
+        const y = 180 + idx * 130;
+        ctx.fillStyle = '#131926';
+        ctx.strokeStyle = idx === 0 ? (data.color || '#10b981') : '#1f293d';
+        ctx.lineWidth = 2;
+        roundRect(ctx, 24, y, width - 48, 106, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText(title, 42, y + 46);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '13px Inter, sans-serif';
+        ctx.fillText(`Tailored for ${data.business}`, 42, y + 74);
+      });
+
+      ctx.fillStyle = data.color || '#10b981';
+      roundRect(ctx, 24, height - 110, width - 48, 54, 16);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Get Started →`, width / 2, height - 77);
+      ctx.textAlign = 'left';
+
+      return off;
+    }
+
+    async function captureFullPageCanvas(iframe, logicalW, fullH, data) {
+      const doc = iframe.contentDocument;
+      if (typeof window.html2canvas === 'function' && doc && doc.body) {
+        const bg = getComputedStyle(doc.body).backgroundColor || '#0b0f17';
+        try {
+          const snapped = await window.html2canvas(doc.body, {
+            scale: 1.5,
+            useCORS: true,
+            allowTaint: false,
+            logging: false,
+            width: logicalW,
+            windowWidth: logicalW,
+            height: fullH,
+            windowHeight: fullH,
+            backgroundColor: bg === 'rgba(0, 0, 0, 0)' ? '#0b0f17' : bg,
+          });
+          // Verify untainted so MediaRecorder captureStream never fails
+          snapped.getContext('2d').getImageData(0, 0, 1, 1);
+          return snapped;
+        } catch (err1) {
+          console.warn('html2canvas pass 1 failed, retrying without external images:', err1);
+          try {
+            const snapped2 = await window.html2canvas(doc.body, {
+              scale: 1.5,
+              useCORS: false,
+              allowTaint: false,
+              logging: false,
+              width: logicalW,
+              windowWidth: logicalW,
+              height: fullH,
+              windowHeight: fullH,
+              backgroundColor: bg === 'rgba(0, 0, 0, 0)' ? '#0b0f17' : bg,
+              ignoreElements: (el) => el.tagName === 'IMG' && /^https?:\/\//i.test(el.getAttribute('src') || ''),
+            });
+            return snapped2;
+          } catch (err2) {
+            console.warn('html2canvas pass 2 failed, using clean Canvas fallback:', err2);
+          }
+        }
+      }
+      showToast('Used clean fallback renderer for untrusted external assets.', 'warn');
+      return createCleanCanvasFallback(data, logicalW, Math.max(fullH, 900));
+    }
+
+    function drawVideoFrame(ctx, snapshot, settings, data, scrollY) {
+      const { outW, outH, isMobile } = settings.spec;
+      const isMockup = settings.framing === 'mockup';
+
+      ctx.clearRect(0, 0, outW, outH);
+
+      if (!isMockup) {
+        ctx.fillStyle = '#0b0f17';
+        ctx.fillRect(0, 0, outW, outH);
+        const scaleX = outW / snapshot.width;
+        ctx.drawImage(snapshot, 0, -scrollY * scaleX, outW, snapshot.height * scaleX);
+        return;
+      }
+
+      // Studio Gradient Backdrop
+      const grad = ctx.createLinearGradient(0, 0, outW, outH);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.55, '#131926');
+      grad.addColorStop(1, '#0b0f17');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, outW, outH);
+
+      const pillText = compileTokens(settings.topPill, data);
+      const hasPill = Boolean(pillText);
+
+      const topPad = hasPill ? (isMobile ? Math.round(outH * 0.115) : 82) : (isMobile ? Math.round(outH * 0.065) : 44);
+      const bottomPad = isMobile ? Math.round(outH * 0.065) : 44;
+      const sidePad = isMobile ? Math.round(outW * 0.10) : 72;
+
+      const frameW = outW - sidePad * 2;
+      const frameH = outH - topPad - bottomPad;
+      const frameX = sidePad;
+      const frameY = topPad;
+      const radius = isMobile ? 34 : 18;
+
+      // Top Caption Pill
+      if (hasPill) {
+        ctx.font = `700 ${isMobile ? 18 : 20}px Inter, sans-serif`;
+        const tw = ctx.measureText(pillText).width;
+        const pw = Math.min(outW - 48, tw + 44);
+        const ph = 38;
+        const px = (outW - pw) / 2;
+        const py = Math.max(16, (topPad - ph) / 2 - 2);
+
+        ctx.fillStyle = 'rgba(11, 15, 23, 0.85)';
+        ctx.strokeStyle = data.color || '#6366f1';
+        ctx.lineWidth = 2;
+        roundRect(ctx, px, py, pw, ph, 19);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pillText, outW / 2, py + ph / 2 + 1);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      // Phone / Desktop Frame
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 16;
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 4;
+      roundRect(ctx, frameX - 10, frameY - 10, frameW + 20, frameH + 20, radius + 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Clipped Page Content
+      ctx.save();
+      roundRect(ctx, frameX, frameY, frameW, frameH, radius);
+      ctx.clip();
+
+      ctx.fillStyle = '#0b0f17';
+      ctx.fillRect(frameX, frameY, frameW, frameH);
+
+      const scaleX = frameW / snapshot.width;
+      ctx.drawImage(snapshot, frameX, frameY - scrollY * scaleX, frameW, snapshot.height * scaleX);
+      ctx.restore();
+
+      // Dynamic Island for mobile portrait
+      if (isMobile) {
+        ctx.fillStyle = '#000000';
+        roundRect(ctx, outW / 2 - 42, frameY + 10, 84, 18, 9);
+        ctx.fill();
+      }
+    }
+
+    async function renderSingleVideo(rawHtml, data, batchPrefix = '') {
+      if (!rawHtml || !rawHtml.trim()) {
+        showToast('Paste or upload HTML code first.', 'warn');
         return null;
       }
-      let current = clients.find((c) => c.id === state.activeClientId);
-      if (!current) {
-        current = clients[0];
-        state.activeClientId = current.id;
-      }
-      return current;
-    }
-
-    function loadCheckinFormForClient(client) {
-      if (!client) return;
-      const draft = UX_ADAPTER.draftStore.load(client.id);
-      if (draft) {
-        state.checkinForm = {
-          jointStatus: draft.jointStatus || 'Good',
-          energyLevel: draft.energyLevel || 'Okay',
-          note: draft.note || '',
-        };
-      } else if (client.latestCheckin && client.checkinIsToday) {
-        state.checkinForm = {
-          jointStatus: client.latestCheckin.jointStatus,
-          energyLevel: client.latestCheckin.energyLevel,
-          note: client.latestCheckin.note || '',
-        };
-      } else {
-        state.checkinForm = { jointStatus: 'Good', energyLevel: 'Okay', note: '' };
-      }
-    }
-
-    // --- Floating Toast (Live-Sync & 5s Undo) ---
-    function showToast({ message, actionLabel = '', onAction = null, duration = 4500 }) {
-      const root = document.getElementById('toast-root');
-      if (state.toastTimer) clearTimeout(state.toastTimer);
-
-      root.innerHTML = `
-        <div class="pointer-events-auto glass-card px-4 py-3 flex items-center justify-between gap-3 border-white/15 shadow-2xl" style="border-radius: 16px;">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-2 h-2 rounded-full accent-dot shrink-0"></span>
-            <span class="text-[13px] font-medium text-zinc-100 truncate">${escapeHtml(message)}</span>
-          </div>
-          ${actionLabel ? `
-            <button id="toast-action-btn" class="shrink-0 text-[12px] font-semibold px-3 py-1.5 rounded-lg glass-pill text-white" style="color: var(--accent);">
-              ${escapeHtml(actionLabel)}
-            </button>
-          ` : ''}
-        </div>
-      `;
-
-      if (actionLabel && onAction) {
-        document.getElementById('toast-action-btn').onclick = () => {
-          root.innerHTML = '';
-          if (state.toastTimer) clearTimeout(state.toastTimer);
-          onAction();
-        };
+      if (!state.mimeInfo) {
+        showToast('MediaRecorder is not supported in this browser.', 'error');
+        return null;
       }
 
-      state.toastTimer = setTimeout(() => {
-        root.innerHTML = '';
-      }, duration);
-    }
+      const settings = getVideoSettings();
+      const { outW, outH, logicalW, logicalH, isMobile } = settings.spec;
+      const compiledHtml = compileTokens(rawHtml, data);
 
-    function switchView(targetView, clientId = null) {
-      state.activeView = targetView;
-      if (targetView === 'coach') state.unreadCoach = false;
-      if (targetView === 'client') state.unreadClient = false;
-      if (clientId) {
-        state.activeClientId = clientId;
-        state.previewExpiredLink = false;
-      }
-      const { clients } = UX_ADAPTER.getDashboardData();
-      const active = syncActiveClient(clients);
-      if (targetView === 'client' && active) {
-        loadCheckinFormForClient(active);
-      }
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      const canvas = document.getElementById('recordingCanvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
 
-    // --- Top Bar Render ---
-    function renderTopBar() {
-      const header = document.getElementById('top-bar');
-      header.innerHTML = `
-        <div class="min-w-0">
-          <div class="text-[15px] font-semibold tracking-tight text-white truncate">${escapeHtml(BRAND.brandName)}</div>
-          <div class="text-[11px] text-zinc-500 leading-tight mt-0.5">${escapeHtml(BRAND.subLabel)}</div>
-        </div>
-        <div class="flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0">
-          <button onclick="switchView('coach')" class="relative px-3 min-h-[36px] rounded-lg text-[12px] font-medium transition-all ${state.activeView === 'coach' ? 'bg-white/[0.12] text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-200'}">
-            Coach View
-            ${state.unreadCoach ? '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full accent-dot"></span>' : ''}
-          </button>
-          <button onclick="switchView('client')" class="relative px-3 min-h-[36px] rounded-lg text-[12px] font-medium transition-all ${state.activeView === 'client' ? 'bg-white/[0.12] text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-200'}">
-            Client View
-            ${state.unreadClient ? '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full accent-dot"></span>' : ''}
-          </button>
-        </div>
-      `;
-    }
+      setProgress(8, `${batchPrefix}Preparing HTML viewport...`, 0);
+      const iframe = await mountOffscreenIframe(compiledHtml, logicalW, logicalH);
 
-    // =========================================================================
-    // 3. COACH VIEW RENDERER
-    // =========================================================================
-    function renderCoachView(clients, todayMealFeed) {
-      // Day-1 Zero Fake Data Empty State
-      if (clients.length === 0) {
-        return `
-          <section class="glass-card p-6 text-center mt-6">
-            <div class="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-white/[0.05] border border-white/10">
-              <svg class="w-6 h-6" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-            </div>
-            <h1 class="text-[20px] font-semibold tracking-tight text-white">Your coaching hub is ready</h1>
-            <p class="text-[13px] text-zinc-400 leading-relaxed mt-2 mb-6">
-              Zero fake data — add your first real client to test live check-ins, 400px WebP meal uploads, and WhatsApp nudges.
-            </p>
-            <button onclick="openClientFormModal()" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center gap-2">
-              <span>+ Add First Client</span>
-            </button>
-          </section>
-        `;
-      }
-
-      const subNav = `
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] flex-1">
-            <button onclick="setCoachTab('today')" class="flex-1 min-h-[40px] rounded-lg text-[13px] font-medium transition ${state.coachTab === 'today' ? 'bg-white/[0.11] text-white' : 'text-zinc-400'}">
-              Today
-            </button>
-            <button onclick="setCoachTab('roster')" class="flex-1 min-h-[40px] rounded-lg text-[13px] font-medium transition ${state.coachTab === 'roster' ? 'bg-white/[0.11] text-white' : 'text-zinc-400'}">
-              Roster <span class="tabular text-zinc-400 ml-1">(${clients.length})</span>
-            </button>
-          </div>
-          <button onclick="openClientFormModal()" class="btn-accent min-h-[44px] px-4 rounded-xl text-[13px] shrink-0">
-            + Add
-          </button>
-        </div>
-      `;
-
-      if (state.coachTab === 'today') {
-        return subNav + renderCoachTodayTab(clients, todayMealFeed);
-      }
-      return subNav + renderCoachRosterTab(clients);
-    }
-
-    function renderCoachTodayTab(clients, todayMealFeed) {
-      // Build Priority Flags
-      const flags = [];
-      for (const c of clients) {
-        if (c.hasPainAlert) {
-          const isPain = c.latestCheckin.jointStatus === 'Pain';
-          const noteText = c.latestCheckin.note ? ` — "${c.latestCheckin.note}"` : '';
-          const msg = `Hi ${c.name}, saw your ${c.latestCheckin.jointStatus.toLowerCase()} note${noteText}. We'll adjust today's movements to keep it safe. See you at ${c.nextSessionLabel}!`;
-          flags.push({
-            type: isPain ? 'danger' : 'amber',
-            badge: isPain ? 'JOINT PAIN' : 'MILD ACHE',
-            title: c.name,
-            subtitle: c.latestCheckin.note || `Logged ${c.latestCheckin.jointStatus} · Energy: ${c.latestCheckin.energyLevel}`,
-            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
-          });
-        }
-        if (c.renewalDue) {
-          const msg = `Hi ${c.name}, quick heads-up — you have ${c.sessionsLeft} session${c.sessionsLeft === 1 ? '' : 's'} left on your pack. Let's renew so we keep your momentum going!`;
-          flags.push({
-            type: 'amber',
-            badge: 'RENEWAL DUE',
-            title: c.name,
-            subtitle: `${c.sessionsLeft} / ${c.totalSessions} sessions left${c.planExpiry ? ` · Exp ${c.planExpiry}` : ''}`,
-            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
-          });
-        }
-        if (c.missedMealsToday) {
-          const msg = `Hi ${c.name}, quick check-in — drop a quick photo of your next meal on your link when you eat!`;
-          flags.push({
-            type: 'neutral',
-            badge: 'MISSED MEALS',
-            title: c.name,
-            subtitle: 'No meal photos logged yet today',
-            waUrl: UX_ADAPTER.buildWhatsAppUrl(c.phone, msg),
-          });
-        }
-      }
-
-      const flagsHtml = flags.length === 0
-        ? `
-          <div class="glass-card p-4 flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full accent-dot shrink-0"></span>
-            <div>
-              <div class="text-[13px] font-medium text-white">All clear for today</div>
-              <div class="text-[12px] text-zinc-400">No pain alerts, renewals due, or missed meals.</div>
-            </div>
-          </div>
-        `
-        : `
-          <div class="space-y-2.5">
-            ${flags.map((f) => {
-              const cardClass = f.type === 'danger' ? 'glass-danger' : f.type === 'amber' ? 'glass-amber' : 'glass-card';
-              const badgeColor = f.type === 'danger' ? 'text-red-300' : f.type === 'amber' ? 'text-amber-300' : 'text-zinc-400';
-              return `
-                <div class="${cardClass} rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-semibold tracking-wider uppercase ${badgeColor}">${f.badge}</div>
-                    <div class="text-[14px] font-semibold text-white truncate mt-0.5">${escapeHtml(f.title)}</div>
-                    <div class="text-[12px] text-zinc-300 truncate">${escapeHtml(f.subtitle)}</div>
-                  </div>
-                  <a href="${f.waUrl}" target="_blank" rel="noopener noreferrer" class="glass-pill min-h-[44px] px-3.5 rounded-xl text-[12px] font-semibold text-white flex items-center gap-1.5 shrink-0">
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-
-      const feedbackChips = ['Great balance', 'Add protein', 'Watch portion/oil'];
-
-      const mealsHtml = todayMealFeed.length === 0
-        ? `
-          <div class="glass-card p-5 text-center">
-            <div class="text-[13px] font-medium text-zinc-200">No meal photos uploaded today yet</div>
-            <div class="text-[12px] text-zinc-500 mt-1">Switch to Client View to test a 400px WebP photo upload.</div>
-            <button onclick="switchView('client')" class="glass-pill mt-4 min-h-[44px] px-4 rounded-xl text-[12px] font-medium text-white">
-              Open Client View →
-            </button>
-          </div>
-        `
-        : `
-          <div class="space-y-3">
-            ${todayMealFeed.map((m) => `
-              <div class="glass-card overflow-hidden">
-                <div class="p-3.5 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-[14px] font-semibold text-white">${escapeHtml(m.clientName)}</div>
-                    <div class="text-[12px] text-zinc-400 tabular">${escapeHtml(m.slot)} · ${escapeHtml(m.portion)} · ${UX_ADAPTER.formatIstTime(m.createdAt)}</div>
-                  </div>
-                  <span class="text-[11px] font-medium tabular px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">
-                    ${m.sizeKb} KB ${escapeHtml(m.formatLabel || 'WebP')}
-                  </span>
-                </div>
-                <div class="px-3.5">
-                  <img src="${m.imageUrl}" alt="${escapeHtml(m.slot)}" class="w-full h-44 object-cover rounded-xl border border-white/10 bg-zinc-900" />
-                </div>
-                <div class="p-3.5 flex flex-wrap gap-2">
-                  ${feedbackChips.map((chip) => {
-                    const active = m.coachFeedback === chip;
-                    return `
-                      <button onclick="handleMealFeedback('${m.id}', '${chip}')" class="min-h-[40px] px-3 rounded-xl text-[12px] font-medium transition ${active ? 'btn-accent' : 'glass-pill text-zinc-300'}">
-                        ${chip}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-
-      return `
-        <section class="space-y-2.5">
-          <h2 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400 px-1">Priority Flags</h2>
-          ${flagsHtml}
-        </section>
-
-        <section class="space-y-2.5 pt-1">
-          <h2 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400 px-1">Daily Meal Audit</h2>
-          ${mealsHtml}
-        </section>
-      `;
-    }
-
-    function renderCoachRosterTab(clients) {
-      return `
-        <section class="space-y-3">
-          ${clients.map((c) => {
-            const pct = Math.min(100, Math.max(0, Math.round((c.sessionsLeft / c.totalSessions) * 100)));
-            const barColor = c.sessionsLeft <= 2 ? '#EF4444' : 'var(--accent)';
-            const inviteMsg = `Hi ${c.name}, here is your private ${BRAND.brandName} hub link: ${UX_ADAPTER.buildClientPortalUrl(c.accessToken)}`;
-            const waUrl = UX_ADAPTER.buildWhatsAppUrl(c.phone, inviteMsg);
-
-            return `
-              <div class="glass-card p-4 space-y-3.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h3 class="text-[15px] font-semibold text-white truncate">${escapeHtml(c.name)}</h3>
-                      ${c.renewalDue ? '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Renewal Due</span>' : ''}
-                    </div>
-                    <div class="text-[12px] text-zinc-400 mt-0.5">Next: ${escapeHtml(c.nextSessionLabel)}</div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="text-[15px] font-semibold tabular text-white">${c.sessionsLeft} <span class="text-zinc-500 font-normal">/ ${c.totalSessions}</span></div>
-                    <div class="text-[11px] text-zinc-500">sessions left</div>
-                  </div>
-                </div>
-
-                <!-- Metallic Progress Bar -->
-                <div class="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${barColor};"></div>
-                </div>
-
-                <!-- Primary Action Row -->
-                <div class="grid grid-cols-2 gap-2">
-                  <button onclick="handleMarkSessionDone('${c.id}')" ${c.sessionsLeft <= 0 ? 'disabled' : ''} class="btn-accent min-h-[44px] rounded-xl text-[13px]">
-                    Mark Done (-1)
-                  </button>
-                  <button onclick="switchView('client', '${c.id}')" class="glass-pill min-h-[44px] rounded-xl text-[13px] font-medium text-white">
-                    Open Client View
-                  </button>
-                </div>
-
-                <!-- Secondary Controls -->
-                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
-                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-zinc-300 hover:text-white flex items-center">
-                    WhatsApp
-                  </a>
-                  <div class="flex items-center gap-1">
-                    <button onclick="openClientFormModal('${c.id}')" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-zinc-300 hover:text-white">
-                      Edit
-                    </button>
-                    <button onclick="openConfirmModal('Delete ${escapeHtml(c.name)}?', 'This removes their sessions, check-ins, and meals from local storage.', () => handleDeleteClient('${c.id}'))" class="min-h-[40px] px-3 rounded-lg text-[12px] font-medium text-red-400/90 hover:text-red-300">
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-
-          <div class="pt-4 text-center">
-            <button onclick="openConfirmModal('Clear all local data?', 'Resets the app back to a clean Day-1 empty state with zero clients.', handleClearAllData)" class="text-[12px] text-zinc-500 hover:text-zinc-300 min-h-[44px] px-4">
-              Clear Local Data
-            </button>
-          </div>
-        </section>
-      `;
-    }
-
-    // =========================================================================
-    // 4. CLIENT VIEW RENDERER (Passwordless Magic-Link Experience)
-    // =========================================================================
-    function renderClientView(clients) {
-      if (clients.length === 0) {
-        return `
-          <section class="glass-card p-6 text-center mt-6">
-            <h2 class="text-[18px] font-semibold text-white">No active client yet</h2>
-            <p class="text-[13px] text-zinc-400 mt-2 mb-5">
-              Add your first real client in Coach View to preview their passwordless coaching portal.
-            </p>
-            <button onclick="switchView('coach')" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px]">
-              Go to Coach View →
-            </button>
-          </section>
-        `;
-      }
-
-      const activeClient = syncActiveClient(clients);
-
-      // Compact Client Switcher + Expired Link Preview Toggle
-      const switcherBar = `
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            ${clients.map((c) => `
-              <button onclick="selectActiveClient('${c.id}')" class="min-h-[36px] px-3 rounded-full text-[12px] font-medium shrink-0 transition ${!state.previewExpiredLink && c.id === activeClient.id ? 'bg-white/[0.14] text-white border border-white/20' : 'bg-white/[0.04] text-zinc-400 border border-white/[0.06]'}">
-                ${escapeHtml(c.name)}
-              </button>
-            `).join('')}
-          </div>
-          <button onclick="toggleExpiredPreview()" class="shrink-0 min-h-[36px] px-2.5 rounded-full text-[11px] font-medium border transition ${state.previewExpiredLink ? 'bg-red-500/20 text-red-300 border-red-500/30' : 'bg-white/[0.03] text-zinc-500 border-white/[0.08]'}">
-            ${state.previewExpiredLink ? 'Exit 404' : 'Expired Link'}
-          </button>
-        </div>
-      `;
-
-      // Branded Expired-Link Fallback (Zero Dead 404s)
-      if (state.previewExpiredLink) {
-        const helpWa = UX_ADAPTER.buildWhatsAppUrl(
-          BRAND.coachWhatsapp,
-          `Hi ${BRAND.coachName}, my ${BRAND.brandName} coaching link says expired. Can you send me a fresh link?`
+      try {
+        const doc = iframe.contentDocument;
+        const fullH = Math.max(
+          doc && doc.body ? doc.body.scrollHeight : logicalH,
+          doc && doc.documentElement ? doc.documentElement.scrollHeight : logicalH,
+          logicalH
         );
-        return `
-          ${switcherBar}
-          <section class="glass-card p-6 text-center mt-4 space-y-4">
-            <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-amber-500/15 border border-amber-500/30 text-amber-300">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-              </svg>
-            </div>
-            <div>
-              <h2 class="text-[18px] font-semibold text-white">This coaching link has expired</h2>
-              <p class="text-[13px] text-zinc-400 mt-1.5 leading-relaxed">
-                Ask ${escapeHtml(BRAND.coachName)} for your updated private link to continue tracking sessions and meals.
-              </p>
-            </div>
-            <a href="${helpWa}" target="_blank" rel="noopener noreferrer" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center">
-              Message ${escapeHtml(BRAND.coachName)} on WhatsApp
-            </a>
-          </section>
-        `;
-      }
+        iframe.style.height = `${fullH}px`;
+        await new Promise(r => setTimeout(r, 100));
 
-      // Card 1: Next Session & Pack Hero
-      const pct = Math.min(100, Math.max(0, Math.round((activeClient.sessionsLeft / activeClient.totalSessions) * 100)));
-      const isLow = activeClient.sessionsLeft <= 2;
-      const barColor = isLow ? '#EF4444' : 'var(--accent)';
+        setProgress(18, `${batchPrefix}Capturing HTML snapshot...`, 0);
+        const snapshot = await captureFullPageCanvas(iframe, logicalW, fullH, data);
 
-      const card1 = `
-        <section class="glass-card p-5 space-y-4">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[12px] text-zinc-400">Welcome back,</div>
-              <h1 class="text-[20px] font-semibold tracking-tight text-white">${escapeHtml(activeClient.name)}</h1>
-            </div>
-            <span class="text-[11px] font-semibold tabular px-2.5 py-1 rounded-full ${isLow ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-white/[0.06] text-zinc-200 border border-white/10'}">
-              ${activeClient.sessionsLeft} / ${activeClient.totalSessions} Left
-            </span>
-          </div>
+        // Compute max scroll in snapshot coordinates
+        const isMockup = settings.framing === 'mockup';
+        const pillText = compileTokens(settings.topPill, data);
+        const topPad = pillText ? (isMobile ? Math.round(outH * 0.115) : 82) : (isMobile ? Math.round(outH * 0.065) : 44);
+        const bottomPad = isMobile ? Math.round(outH * 0.065) : 44;
+        const sidePad = isMobile ? Math.round(outW * 0.10) : 72;
 
-          <!-- Next Session Box -->
-          <div class="p-3.5 rounded-2xl bg-white/[0.035] border border-white/[0.08] flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Next Live Session</div>
-              <div class="text-[15px] font-semibold text-white mt-0.5 truncate">${escapeHtml(activeClient.nextSessionLabel)}</div>
-            </div>
-            ${activeClient.meetUrl ? `
-              <a href="${escapeHtml(activeClient.meetUrl)}" target="_blank" rel="noopener noreferrer" class="btn-accent min-h-[44px] px-4 rounded-xl text-[13px] flex items-center shrink-0">
-                Join Session
-              </a>
-            ` : `
-              <span class="text-[12px] text-zinc-500 shrink-0">Link TBD</span>
-            `}
-          </div>
+        const visibleW = isMockup ? (outW - sidePad * 2) : outW;
+        const visibleH = isMockup ? (outH - topPad - bottomPad) : outH;
+        const scaleX = visibleW / snapshot.width;
+        const maxScrollPx = Math.max(0, snapshot.height - (visibleH / scaleX));
 
-          <!-- Pack Progress -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[12px]">
-              <span class="text-zinc-400">Session Pack</span>
-              <span class="tabular font-medium ${isLow ? 'text-red-300' : 'text-zinc-200'}">${activeClient.sessionsLeft} of ${activeClient.totalSessions} remaining</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${barColor};"></div>
-            </div>
-          </div>
+        const stream = canvas.captureStream(30);
+        const recOpts = state.mimeInfo.mime
+          ? { mimeType: state.mimeInfo.mime, videoBitsPerSecond: 2500000 }
+          : { videoBitsPerSecond: 2500000 };
+        const recorder = new MediaRecorder(stream, recOpts);
+        state.activeRecorder = recorder;
 
-          <!-- Pinned Form Cues -->
-          ${activeClient.formCues && activeClient.formCues.length ? `
-            <div class="pt-2 border-t border-white/[0.07] space-y-1.5">
-              <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Coach Form Cues</div>
-              ${activeClient.formCues.map((cue) => `
-                <div class="text-[13px] text-zinc-200 flex items-start gap-2">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full accent-dot shrink-0"></span>
-                  <span>${escapeHtml(cue)}</span>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </section>
-      `;
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        const donePromise = new Promise((resolve) => {
+          recorder.onstop = () => resolve(new Blob(chunks, { type: state.mimeInfo.mime || 'video/webm' }));
+        });
 
-      // Card 2: 10-Second Pre-Session Check-In
-      const jointOpts = ['Good', 'Mild Ache', 'Pain'];
-      const energyOpts = ['High', 'Okay', 'Low'];
+        recorder.start(150);
+        const durationMs = settings.duration * 1000;
+        const holdMs = Math.min(900, durationMs * 0.16);
+        const startTime = performance.now();
 
-      const card2 = `
-        <section class="glass-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-[15px] font-semibold text-white">Pre-Session Check-In</h2>
-            ${activeClient.checkinIsToday ? `<span class="text-[11px] text-zinc-400 tabular">Saved ${UX_ADAPTER.formatIstTime(activeClient.latestCheckin.createdAt)}</span>` : '<span class="text-[11px] text-zinc-500">10 sec</span>'}
-          </div>
+        await new Promise((resolve) => {
+          function tick(now) {
+            if (state.cancelRequested) {
+              resolve();
+              return;
+            }
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / durationMs);
 
-          <div class="space-y-2">
-            <div class="text-[12px] font-medium text-zinc-400">How do your joints feel?</div>
-            <div class="grid grid-cols-3 gap-2">
-              ${jointOpts.map((opt) => {
-                const selected = state.checkinForm.jointStatus === opt;
-                let activeCls = 'btn-accent';
-                if (selected && opt === 'Mild Ache') activeCls = 'bg-amber-500/25 text-amber-200 border border-amber-400/50 font-semibold';
-                if (selected && opt === 'Pain') activeCls = 'bg-red-500/25 text-red-200 border border-red-400/50 font-semibold';
-                return `
-                  <button onclick="updateCheckinDraft('jointStatus', '${opt}')" class="min-h-[44px] rounded-xl text-[13px] transition ${selected ? activeCls : 'glass-pill text-zinc-300'}">
-                    ${opt}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-[12px] font-medium text-zinc-400">Energy level today</div>
-            <div class="grid grid-cols-3 gap-2">
-              ${energyOpts.map((opt) => {
-                const selected = state.checkinForm.energyLevel === opt;
-                return `
-                  <button onclick="updateCheckinDraft('energyLevel', '${opt}')" class="min-h-[44px] rounded-xl text-[13px] transition ${selected ? 'btn-accent' : 'glass-pill text-zinc-300'}">
-                    ${opt}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <input
-            type="text"
-            maxlength="160"
-            value="${escapeHtml(state.checkinForm.note)}"
-            oninput="updateCheckinDraft('note', this.value, false)"
-            placeholder="Optional note (e.g. Right knee stiff after stairs)"
-            class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[13px]"
-          />
-
-          <button onclick="handleSaveCheckin('${activeClient.id}')" class="btn-accent w-full min-h-[46px] rounded-xl text-[14px]">
-            Save Check-In
-          </button>
-        </section>
-      `;
-
-      // Card 3: 2-Tap Meal-Photo Feed
-      const slots = ['Breakfast', 'Lunch', 'Dinner'];
-      const mealBySlot = new Map(activeClient.todayMeals.map((m) => [m.slot, m]));
-
-      const card3 = `
-        <section class="glass-card p-5 space-y-3.5">
-          <div>
-            <h2 class="text-[15px] font-semibold text-white">Today's Meal Feed</h2>
-            <p class="text-[12px] text-zinc-400 mt-0.5">Snap a quick photo — auto-compressed under 40KB WebP.</p>
-          </div>
-
-          <div class="space-y-3">
-            ${slots.map((slot) => {
-              const logged = mealBySlot.get(slot);
-              if (!logged) {
-                return `
-                  <button onclick="openMealUploadModal('${slot}')" class="w-full min-h-[60px] p-3.5 rounded-2xl bg-white/[0.03] border border-dashed border-white/15 flex items-center justify-between gap-3 text-left hover:bg-white/[0.05] active:scale-[0.99] transition">
-                    <div>
-                      <div class="text-[14px] font-medium text-white">${slot}</div>
-                      <div class="text-[12px] text-zinc-500">Tap to upload meal photo</div>
-                    </div>
-                    <span class="glass-pill min-h-[40px] px-3.5 rounded-xl text-[12px] font-medium text-zinc-200 flex items-center">
-                      + Photo
-                    </span>
-                  </button>
-                `;
+            let scrollY = 0;
+            if (settings.motion === 'scroll' && maxScrollPx > 0) {
+              if (elapsed <= holdMs) scrollY = 0;
+              else if (elapsed >= durationMs - holdMs) scrollY = maxScrollPx;
+              else {
+                const t = (elapsed - holdMs) / Math.max(1, durationMs - holdMs * 2);
+                scrollY = easeInOutCubic(t) * maxScrollPx;
               }
+            } else if (settings.motion === 'bounce' && maxScrollPx > 0) {
+              if (elapsed <= holdMs || elapsed >= durationMs - holdMs) scrollY = 0;
+              else {
+                const t = (elapsed - holdMs) / Math.max(1, durationMs - holdMs * 2);
+                const wave = t < 0.5 ? easeInOutCubic(t * 2) : easeInOutCubic((1 - t) * 2);
+                scrollY = wave * maxScrollPx;
+              }
+            }
 
-              return `
-                <div class="rounded-2xl bg-white/[0.035] border border-white/10 overflow-hidden">
-                  <div class="p-3 flex items-center justify-between gap-2">
-                    <div>
-                      <div class="text-[14px] font-semibold text-white">${slot} · <span class="text-zinc-300 font-normal">${escapeHtml(logged.portion)}</span></div>
-                      <div class="text-[11px] text-zinc-400 tabular">${UX_ADAPTER.formatIstTime(logged.createdAt)} · ${logged.sizeKb} KB ${escapeHtml(logged.formatLabel || 'WebP')}</div>
-                    </div>
-                    <button onclick="openMealUploadModal('${slot}')" class="text-[12px] text-zinc-400 hover:text-white min-h-[36px] px-2">
-                      Replace
-                    </button>
-                  </div>
-                  <div class="px-3 pb-3">
-                    <img src="${logged.imageUrl}" alt="${slot}" class="w-full h-40 object-cover rounded-xl border border-white/10" />
-                    ${logged.coachFeedback ? `
-                      <div class="mt-2.5 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full accent-dot shrink-0"></span>
-                        <span class="text-[12px] font-medium text-white">${escapeHtml(BRAND.coachName)}: ${escapeHtml(logged.coachFeedback)}</span>
-                      </div>
-                    ` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
-      `;
+            drawVideoFrame(ctx, snapshot, settings, data, scrollY);
+            const pct = Math.min(99, Math.round(progress * 100));
+            setProgress(pct, `${batchPrefix}Recording ${data.business}...`, elapsed / 1000);
 
-      return switcherBar + card1 + card2 + card3;
-    }
-
-    // =========================================================================
-    // 5. MODALS & BOTTOM SHEETS
-    // =========================================================================
-    function closeModal() {
-      document.getElementById('modal-root').innerHTML = '';
-    }
-
-    function openClientFormModal(editClientId = null) {
-      const { clients } = UX_ADAPTER.getDashboardData();
-      const existing = editClientId ? clients.find((c) => c.id === editClientId) : null;
-
-      document.getElementById('modal-root').innerHTML = `
-        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
-          <div class="sheet-panel w-full max-w-[430px] max-h-[90dvh] overflow-y-auto p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-[17px] font-semibold text-white">${existing ? 'Edit Client' : 'Add Real Client'}</h3>
-              <button onclick="closeModal()" class="min-h-[40px] min-w-[40px] rounded-full glass-pill text-zinc-300 text-[16px]">✕</button>
-            </div>
-
-            <form id="client-form" class="space-y-3">
-              <div>
-                <label class="block text-[12px] text-zinc-400 mb-1">Client Name *</label>
-                <input name="name" required value="${escapeHtml(existing?.name || '')}" placeholder="e.g. Rajesh Verma" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[12px] text-zinc-400 mb-1">WhatsApp (10-digit) *</label>
-                  <input name="phone" required inputmode="tel" value="${escapeHtml(existing?.phone || '')}" placeholder="9876543210" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
-                </div>
-                <div>
-                  <label class="block text-[12px] text-zinc-400 mb-1">Session Pack</label>
-                  <input name="totalSessions" type="number" min="1" max="200" value="${existing ? existing.totalSessions : 12}" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px] tabular" />
-                </div>
-              </div>
-
-              ${existing ? `
-                <div>
-                  <label class="block text-[12px] text-zinc-400 mb-1">Sessions Remaining</label>
-                  <input name="sessionsLeft" type="number" min="0" max="200" value="${existing.sessionsLeft}" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px] tabular" />
-                </div>
-              ` : ''}
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[12px] text-zinc-400 mb-1">Next Session</label>
-                  <input name="nextSessionLabel" value="${escapeHtml(existing?.nextSessionLabel || 'Tue · 7:00 PM')}" placeholder="Tue · 7:00 PM" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
-                </div>
-                <div>
-                  <label class="block text-[12px] text-zinc-400 mb-1">Plan Expiry (Optional)</label>
-                  <input name="planExpiry" type="date" value="${escapeHtml(existing?.planExpiry || '')}" class="glass-input w-full min-h-[46px] px-3 rounded-xl text-[13px]" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[12px] text-zinc-400 mb-1">Google Meet URL (Optional)</label>
-                <input name="meetUrl" value="${escapeHtml(existing?.meetUrl || '')}" placeholder="meet.google.com/abc-defg-hij" class="glass-input w-full min-h-[46px] px-3.5 rounded-xl text-[14px]" />
-              </div>
-
-              <div class="space-y-2">
-                <label class="block text-[12px] text-zinc-400">Pinned Form Cues (Up to 2)</label>
-                <input name="cue1" value="${escapeHtml(existing?.formCues?.[0] || '')}" placeholder="Cue 1: Keep knees tracking over toes" class="glass-input w-full min-h-[44px] px-3.5 rounded-xl text-[13px]" />
-                <input name="cue2" value="${escapeHtml(existing?.formCues?.[1] || '')}" placeholder="Cue 2: Brace core before lifting" class="glass-input w-full min-h-[44px] px-3.5 rounded-xl text-[13px]" />
-              </div>
-
-              <div id="client-form-err" class="text-[12px] text-red-400 hidden"></div>
-
-              <button type="submit" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] mt-2">
-                ${existing ? 'Save Changes' : 'Create Client & Generate Link'}
-              </button>
-            </form>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('client-form').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const payload = Object.fromEntries(fd.entries());
-        try {
-          if (existing) {
-            UX_ADAPTER.updateClient(existing.id, payload);
-            closeModal();
-            state.unreadClient = true;
-            render();
-            showToast({
-              message: `Updated ${payload.name}`,
-              actionLabel: 'Client View →',
-              onAction: () => switchView('client', existing.id),
-            });
-          } else {
-            const created = UX_ADAPTER.addClient(payload);
-            state.activeClientId = created.id;
-            state.unreadClient = true;
-            render();
-            openInviteConfirmModal(created);
+            if (progress < 1) requestAnimationFrame(tick);
+            else resolve();
           }
-        } catch (err) {
-          const errEl = document.getElementById('client-form-err');
-          errEl.textContent = err.message;
-          errEl.classList.remove('hidden');
-        }
-      };
-    }
+          requestAnimationFrame(tick);
+        });
 
-    function openInviteConfirmModal(client) {
-      const portalUrl = UX_ADAPTER.buildClientPortalUrl(client.accessToken);
-      const waMsg = `Hi ${client.name}, welcome to ${BRAND.brandName}! Here is your private coaching hub (no password needed): ${portalUrl}`;
-      const waUrl = UX_ADAPTER.buildWhatsAppUrl(client.phone, waMsg);
+        if (recorder.state !== 'inactive') recorder.stop();
+        state.activeRecorder = null;
 
-      document.getElementById('modal-root').innerHTML = `
-        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
-          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4 text-center">
-            <div class="w-11 h-11 rounded-2xl mx-auto flex items-center justify-center bg-white/[0.06] border border-white/15">
-              <span class="w-3 h-3 rounded-full accent-dot"></span>
-            </div>
-            <div>
-              <h3 class="text-[18px] font-semibold text-white">${escapeHtml(client.name)} is live</h3>
-              <p class="text-[12px] text-zinc-400 mt-1">Private token generated. Send their 1-tap link on WhatsApp or preview their screen right now.</p>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] text-zinc-400 truncate font-mono">
-              ${escapeHtml(portalUrl)}
-            </div>
-            <div class="space-y-2.5 pt-1">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-accent w-full min-h-[48px] rounded-xl text-[14px] flex items-center justify-center">
-                Send Invite on WhatsApp
-              </a>
-              <button onclick="closeModal(); switchView('client', '${client.id}')" class="glass-pill w-full min-h-[46px] rounded-xl text-[14px] font-medium text-white">
-                Open Client View →
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
+        const blob = await donePromise;
+        if (state.cancelRequested) return null;
 
-    function openMealUploadModal(slot) {
-      state.mealUpload = { slot, portion: 'Balanced', compressed: null, error: '', loading: false };
-      renderMealUploadModal();
-    }
+        const filename = `${slugify(data.business)}-demo.${state.mimeInfo.ext}`;
+        const url = URL.createObjectURL(blob);
+        const rawCaption = document.getElementById('waCaptionInput').value;
+        const compiledCaption = compileTokens(rawCaption, data);
 
-    function renderMealUploadModal() {
-      const m = state.mealUpload;
-      const portions = ['Light', 'Balanced', 'Heavy'];
+        const videoItem = {
+          id: 'vid-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          filename,
+          blob,
+          url,
+          ext: state.mimeInfo.ext,
+          mime: state.mimeInfo.mime || 'video/webm',
+          sizeBytes: blob.size,
+          durationSec: settings.duration,
+          business: data.business,
+          owner: data.owner,
+          phone: data.phone,
+          caption: compiledCaption,
+        };
 
-      document.getElementById('modal-root').innerHTML = `
-        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
-          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-[17px] font-semibold text-white">Log ${escapeHtml(m.slot)}</h3>
-              <button onclick="closeModal()" class="min-h-[40px] min-w-[40px] rounded-full glass-pill text-zinc-300">✕</button>
-            </div>
+        state.latestVideo = videoItem;
+        state.videoHistory.unshift(videoItem);
+        renderHistoryTray();
+        showShareReadyPanel(videoItem);
 
-            <!-- File Input Trigger -->
-            <label class="block w-full rounded-2xl border border-dashed border-white/20 bg-white/[0.03] p-4 text-center cursor-pointer hover:bg-white/[0.05] transition">
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleMealFileSelect(event)" />
-              ${m.loading ? `
-                <div class="py-6 text-[13px] text-zinc-300">Compressing to 400px WebP...</div>
-              ` : m.compressed ? `
-                <img src="${m.compressed.dataUrl}" class="w-full h-44 object-cover rounded-xl border border-white/10 mb-2.5" />
-                <div class="text-[12px] font-medium tabular" style="color: var(--accent);">${escapeHtml(m.compressed.statsLabel)}</div>
-                <div class="text-[11px] text-zinc-500 mt-0.5">Tap to choose a different photo</div>
-              ` : `
-                <div class="py-6 space-y-1">
-                  <div class="text-[14px] font-medium text-white">Tap to snap or pick meal photo</div>
-                  <div class="text-[12px] text-zinc-500">Auto-resized to 400px WebP (&lt;40KB)</div>
-                </div>
-              `}
-            </label>
-
-            <!-- 3-Pill Portion Selector -->
-            <div class="space-y-1.5">
-              <div class="text-[12px] text-zinc-400">Portion Size</div>
-              <div class="grid grid-cols-3 gap-2">
-                ${portions.map((p) => `
-                  <button type="button" onclick="setMealPortion('${p}')" class="min-h-[44px] rounded-xl text-[13px] transition ${m.portion === p ? 'btn-accent' : 'glass-pill text-zinc-300'}">
-                    ${p}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            ${m.error ? `<div class="text-[12px] text-red-400">${escapeHtml(m.error)}</div>` : ''}
-
-            <button onclick="handleConfirmMealUpload()" ${!m.compressed || m.loading ? 'disabled' : ''} class="btn-accent w-full min-h-[48px] rounded-xl text-[14px]">
-              Save ${escapeHtml(m.slot)}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function openConfirmModal(title, desc, onConfirm) {
-      document.getElementById('modal-root').innerHTML = `
-        <div class="fixed inset-0 z-40 sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeModal()">
-          <div class="sheet-panel w-full max-w-[430px] p-5 space-y-4">
-            <div>
-              <h3 class="text-[17px] font-semibold text-white">${title}</h3>
-              <p class="text-[13px] text-zinc-400 mt-1">${desc}</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="closeModal()" class="glass-pill min-h-[46px] rounded-xl text-[14px] font-medium text-zinc-200">Cancel</button>
-              <button id="confirm-yes-btn" class="min-h-[46px] rounded-xl text-[14px] font-semibold bg-red-500/90 text-white">Confirm</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.getElementById('confirm-yes-btn').onclick = () => {
-        closeModal();
-        onConfirm();
-      };
-    }
-
-    // =========================================================================
-    // 6. EVENT HANDLERS
-    // =========================================================================
-    function setCoachTab(tab) {
-      state.coachTab = tab;
-      render();
-    }
-
-    function selectActiveClient(clientId) {
-      state.activeClientId = clientId;
-      state.previewExpiredLink = false;
-      const { clients } = UX_ADAPTER.getDashboardData();
-      const active = syncActiveClient(clients);
-      loadCheckinFormForClient(active);
-      render();
-    }
-
-    function toggleExpiredPreview() {
-      state.previewExpiredLink = !state.previewExpiredLink;
-      render();
-    }
-
-    function updateCheckinDraft(field, value, shouldRender = true) {
-      state.checkinForm[field] = value;
-      if (state.activeClientId) {
-        UX_ADAPTER.draftStore.save(state.activeClientId, state.checkinForm);
-      }
-      if (shouldRender) render();
-    }
-
-    function handleSaveCheckin(clientId) {
-      UX_ADAPTER.saveCheckin(clientId, state.checkinForm);
-      state.unreadCoach = true;
-      render();
-      showToast({
-        message: 'Check-in synced live to Coach View',
-        actionLabel: 'Switch →',
-        onAction: () => { state.coachTab = 'today'; switchView('coach'); },
-      });
-    }
-
-    async function handleMealFileSelect(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      state.mealUpload.loading = true;
-      state.mealUpload.error = '';
-      renderMealUploadModal();
-
-      try {
-        const result = await UX_ADAPTER.compressMealPhoto(file);
-        state.mealUpload.compressed = result;
-      } catch (err) {
-        state.mealUpload.error = err.message || 'Could not process image.';
+        return videoItem;
       } finally {
-        state.mealUpload.loading = false;
-        renderMealUploadModal();
+        iframe.remove();
       }
     }
 
-    function setMealPortion(portion) {
-      state.mealUpload.portion = portion;
-      renderMealUploadModal();
+    function setProgress(pct, text, elapsedSec) {
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('progressStatusText').textContent = text;
+      document.getElementById('progressElapsedText').textContent = `${pct}% • ${elapsedSec.toFixed(1)}s`;
     }
 
-    function handleConfirmMealUpload() {
-      const m = state.mealUpload;
-      if (!m.compressed || !state.activeClientId) return;
+    function setRenderingUI(active) {
+      state.isRendering = active;
+      document.getElementById('btnRenderDesktop').disabled = active;
+      document.getElementById('btnRenderMobile').disabled = active;
+      document.getElementById('btnBatchRenderAll').disabled = active;
+      document.getElementById('renderProgressBox').classList.toggle('hidden', !active);
+      document.getElementById('livePreviewWrap').classList.toggle('hidden', active);
+      document.getElementById('recordingCanvasWrap').classList.toggle('hidden', !active);
+      document.getElementById('stageTitle').textContent = active ? 'Recording Video...' : 'Live HTML Preview';
+      document.getElementById('stageSubtitle').textContent = active ? 'Live Canvas Feed' : 'Real-time compiled view';
+
+      if (active && window.innerWidth < 900) {
+        switchMobileTab('video');
+      }
+    }
+
+    /* =========================================================================
+       5. MOBILE DOWNLOAD & DIRECT WHATSAPP SHARE ACTIONS
+       ========================================================================= */
+
+    function showShareReadyPanel(videoItem) {
+      const panel = document.getElementById('shareReadyPanel');
+      panel.classList.remove('hidden');
+
+      const mb = (videoItem.sizeBytes / (1024 * 1024)).toFixed(2);
+      document.getElementById('readyFileBadge').textContent = `${videoItem.ext.toUpperCase()} • ${mb} MB • ${videoItem.durationSec}s`;
+
+      const player = document.getElementById('readyVideoPlayer');
+      player.src = videoItem.url;
+      player.load();
+
+      document.getElementById('waTargetPhone').value = videoItem.phone || document.getElementById('qpPhone').value;
+
+      if (window.innerWidth < 900) {
+        switchMobileTab('video');
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+      }
+    }
+
+    function buildWaLink(phone, caption) {
+      const clean = cleanWhatsAppPhone(phone);
+      const enc = encodeURIComponent(caption || '');
+      return clean ? `https://wa.me/${clean}?text=${enc}` : `https://wa.me/?text=${enc}`;
+    }
+
+    async function shareVideoViaWhatsApp(videoItem, overridePhone = null, overrideCaption = null) {
+      if (!videoItem) return;
+      const phone = overridePhone !== null ? overridePhone : document.getElementById('waTargetPhone').value;
+      const rawCap = overrideCaption !== null ? overrideCaption : document.getElementById('waCaptionInput').value;
+      const caption = compileTokens(rawCap, { business: videoItem.business, owner: videoItem.owner, color: '#10b981' });
+
+      // Copy caption first so user can paste if WhatsApp strips shared text
+      copyTextSafe(caption);
+
       try {
-        UX_ADAPTER.saveMeal(state.activeClientId, {
-          slot: m.slot,
-          portion: m.portion,
-          imageUrl: m.compressed.dataUrl,
-          sizeKb: m.compressed.compressedKb,
-          formatLabel: m.compressed.formatLabel,
-        });
-        closeModal();
-        state.unreadCoach = true;
-        render();
-        showToast({
-          message: `${m.slot} (${m.compressed.compressedKb} KB) synced to Coach`,
-          actionLabel: 'Switch →',
-          onAction: () => { state.coachTab = 'today'; switchView('coach'); },
-        });
+        const file = new File([videoItem.blob], videoItem.filename, { type: videoItem.mime });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          showToast('Caption copied! Pick WhatsApp in the share sheet.', 'success');
+          await navigator.share({
+            files: [file],
+            title: videoItem.filename,
+            text: caption,
+          });
+          return;
+        }
       } catch (err) {
-        state.mealUpload.error = err.message;
-        renderMealUploadModal();
+        if (err && err.name === 'AbortError') {
+          showToast('Share cancelled.', 'info');
+          return;
+        }
+        console.warn('Web Share API file share unavailable, falling back to Desktop flow:', err);
       }
+
+      // Desktop fallback: download video + open wa.me in new tab
+      triggerBlobDownload(videoItem.url, videoItem.filename);
+      const waUrl = buildWaLink(phone, caption);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Video downloaded! Drag & drop it into the WhatsApp chat that just opened.', 'success');
     }
 
-    function handleMealFeedback(mealId, chip) {
-      const updated = UX_ADAPTER.toggleMealFeedback(mealId, chip);
-      if (!updated) return;
-      state.unreadClient = true;
-      render();
-      showToast({
-        message: updated.coachFeedback ? `Sent "${updated.coachFeedback}" to Client` : 'Feedback cleared',
-        actionLabel: 'Client View →',
-        onAction: () => switchView('client', updated.clientId),
+    function renderHistoryTray() {
+      const count = state.videoHistory.length;
+      document.getElementById('historyCountBadge').textContent = `${count} ${count === 1 ? 'video' : 'videos'}`;
+      document.getElementById('mobBatchCount').textContent = count;
+
+      const tray = document.getElementById('videoHistoryTray');
+      tray.innerHTML = '';
+
+      if (count === 0) {
+        tray.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Every rendered video will appear here with Play, Download, Direct WhatsApp Share, and wa.me Chat buttons.</p>`;
+        return;
+      }
+
+      state.videoHistory.forEach((v) => {
+        const mb = (v.sizeBytes / (1024 * 1024)).toFixed(2);
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-xl bg-studioBg border border-studioBorder space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(v.business)}</div>
+              <div class="text-[11px] text-slate-400 font-mono">${v.ext.toUpperCase()} • ${mb} MB • ${v.durationSec}s</div>
+            </div>
+            <button data-act="dl" class="px-2.5 py-1.5 rounded-lg bg-brandIndigo hover:bg-indigo-500 text-white text-[11px] font-bold shrink-0 transition">Download</button>
+          </div>
+          <video src="${v.url}" controls playsinline muted class="w-full max-h-[200px] rounded-lg bg-black object-contain"></video>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-act="share" class="py-2 px-2.5 rounded-lg bg-waGreen hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold transition">Direct WhatsApp Share</button>
+            <button data-act="wame" class="py-2 px-2.5 rounded-lg bg-studioCard hover:bg-slate-800 border border-waGreen/40 text-emerald-300 text-[11px] font-bold transition">Open wa.me Chat</button>
+          </div>
+        `;
+
+        card.querySelector('[data-act="dl"]').addEventListener('click', () => {
+          triggerBlobDownload(v.url, v.filename);
+          showToast(`Downloading ${v.filename}`, 'success');
+        });
+        card.querySelector('[data-act="share"]').addEventListener('click', () => {
+          shareVideoViaWhatsApp(v, v.phone, v.caption);
+        });
+        card.querySelector('[data-act="wame"]').addEventListener('click', () => {
+          const url = buildWaLink(v.phone, v.caption);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        tray.appendChild(card);
       });
     }
 
-    function handleMarkSessionDone(clientId) {
+    /* =========================================================================
+       6. EVENT LISTENERS
+       ========================================================================= */
+
+    // Mobile Tabs
+    document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMobileTab(btn.getAttribute('data-mob-tab')));
+    });
+
+    // Quick Personalize & Settings live preview
+    ['qpBusiness', 'qpOwner', 'qpPhone', 'qpColor', 'selectFormat', 'selectMotion', 'selectFraming', 'rangeDuration', 'inputTopPill'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        if (id === 'qpPhone') document.getElementById('waTargetPhone').value = el.value;
+        updatePreview();
+      });
+      el.addEventListener('change', updatePreview);
+    });
+
+    let editorTimer = null;
+    document.getElementById('htmlEditor').addEventListener('input', () => {
+      clearTimeout(editorTimer);
+      editorTimer = setTimeout(updatePreview, 220);
+    });
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const editor = document.getElementById('htmlEditor');
+        if (key === 'clear') {
+          editor.value = '';
+          showToast('Editor cleared — paste your HTML.', 'info');
+        } else if (PRESETS[key]) {
+          editor.value = PRESETS[key];
+          if (key === 'landing') document.getElementById('selectFormat').value = '16:9';
+          else document.getElementById('selectFormat').value = '9:16-fast';
+          showToast(`Loaded ${btn.textContent}`, 'success');
+        }
+        updatePreview();
+      });
+    });
+
+    // Upload .html File
+    document.getElementById('btnUploadHtml').addEventListener('click', () => {
+      document.getElementById('htmlFileInput').click();
+    });
+    document.getElementById('htmlFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('htmlEditor').value = ev.target.result || '';
+        updatePreview();
+        showToast(`Loaded ${file.name}`, 'success');
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Paste from Clipboard
+    document.getElementById('btnPasteClipboard').addEventListener('click', async () => {
       try {
-        const res = UX_ADAPTER.decrementSession(clientId);
-        if (!res) return;
-        state.unreadClient = true;
-        render();
-        showToast({
-          message: `${res.client.name}: ${res.client.sessionsLeft} sessions left`,
-          actionLabel: 'Undo',
-          duration: 5000,
-          onAction: () => {
-            UX_ADAPTER.restoreSessionCount(clientId, res.previousCount);
-            render();
-            showToast({ message: 'Session count restored', duration: 2500 });
-          },
-        });
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            document.getElementById('htmlEditor').value = txt;
+            updatePreview();
+            showToast('Pasted HTML from clipboard!', 'success');
+            return;
+          }
+        }
+        showToast('Tap inside the HTML box and press Paste (Ctrl+V / Long-press).', 'info');
+      } catch (_) {
+        showToast('Clipboard access blocked — long-press inside the HTML box to paste.', 'warn');
+      }
+    });
+
+    // Single Render (Desktop & Mobile buttons)
+    async function handleRenderSingle() {
+      if (state.isRendering) return;
+      state.cancelRequested = false;
+      setRenderingUI(true);
+      try {
+        const res = await renderSingleVideo(document.getElementById('htmlEditor').value, getQuickData());
+        if (res) {
+          showToast(`Video ready: ${res.filename}`, 'success');
+        } else if (state.cancelRequested) {
+          showToast('Recording cancelled.', 'info');
+        }
       } catch (err) {
-        showToast({ message: err.message, duration: 3500 });
+        console.error(err);
+        showToast('Render failed. Try "9:16 Mobile Fast" or check HTML.', 'error');
+      } finally {
+        setRenderingUI(false);
       }
     }
 
-    function handleDeleteClient(clientId) {
-      UX_ADAPTER.deleteClient(clientId);
-      if (state.activeClientId === clientId) state.activeClientId = null;
-      render();
-      showToast({ message: 'Client removed', duration: 2500 });
-    }
+    document.getElementById('btnRenderDesktop').addEventListener('click', handleRenderSingle);
+    document.getElementById('btnRenderMobile').addEventListener('click', handleRenderSingle);
 
-    function handleClearAllData() {
-      UX_ADAPTER.clearAllData();
-      state.activeClientId = null;
-      state.previewExpiredLink = false;
-      state.activeView = 'coach';
-      render();
-      showToast({ message: 'Local data cleared', duration: 2500 });
-    }
+    // Cancel Render
+    document.getElementById('btnCancelRender').addEventListener('click', () => {
+      state.cancelRequested = true;
+      if (state.activeRecorder && state.activeRecorder.state !== 'inactive') {
+        state.activeRecorder.stop();
+      }
+    });
 
-    // =========================================================================
-    // 7. MASTER RENDER & WAKE RE-SYNC
-    // =========================================================================
-    function render() {
-      const { clients, todayMealFeed } = UX_ADAPTER.getDashboardData();
-      renderTopBar();
+    // Share Panel Buttons
+    document.getElementById('btnSaveVideoMobile').addEventListener('click', () => {
+      if (!state.latestVideo) return;
+      triggerBlobDownload(state.latestVideo.url, state.latestVideo.filename);
+      showToast(`Saving ${state.latestVideo.filename}...`, 'success');
+    });
 
-      const main = document.getElementById('main-content');
-      if (state.activeView === 'coach') {
-        main.innerHTML = renderCoachView(clients, todayMealFeed);
+    document.getElementById('btnDirectWhatsAppShare').addEventListener('click', () => {
+      shareVideoViaWhatsApp(state.latestVideo);
+    });
+
+    document.getElementById('btnOpenWaChat').addEventListener('click', () => {
+      const phone = document.getElementById('waTargetPhone').value;
+      const data = state.latestVideo || getQuickData();
+      const caption = compileTokens(document.getElementById('waCaptionInput').value, data);
+      window.open(buildWaLink(phone, caption), '_blank', 'noopener,noreferrer');
+    });
+
+    // Batch Mode
+    document.getElementById('batchInput').addEventListener('input', (e) => {
+      const rows = e.target.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      document.getElementById('batchCountBadge').textContent = `${rows.length} ${rows.length === 1 ? 'row' : 'rows'}`;
+    });
+
+    document.getElementById('btnBatchRenderAll').addEventListener('click', async () => {
+      if (state.isRendering) return;
+      const rawHtml = document.getElementById('htmlEditor').value;
+      if (!rawHtml.trim()) {
+        showToast('Paste HTML code first.', 'warn');
+        return;
+      }
+      const lines = document.getElementById('batchInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('Add at least one row in Batch Mode.', 'warn');
+        return;
+      }
+
+      state.cancelRequested = false;
+      setRenderingUI(true);
+      let done = 0;
+
+      try {
+        for (let i = 0; i < lines.length; i++) {
+          if (state.cancelRequested) break;
+          const parts = lines[i].split(',').map(p => p.trim());
+          const data = {
+            business: parts[0] || `Business ${i + 1}`,
+            owner: parts[1] || 'Team',
+            phone: parts[2] || '',
+            color: parts[3] || '#10b981',
+          };
+          const res = await renderSingleVideo(rawHtml, data, `[${i + 1}/${lines.length}] `);
+          if (res) done++;
+        }
+        if (state.cancelRequested) {
+          showToast(`Batch cancelled (${done}/${lines.length} rendered).`, 'info');
+        } else {
+          showToast(`Batch complete! ${done} videos ready in History.`, 'success');
+          if (window.innerWidth < 900) switchMobileTab('batch');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Batch render encountered an error.', 'error');
+      } finally {
+        setRenderingUI(false);
+      }
+    });
+
+    /* =========================================================================
+       7. INITIALIZATION
+       ========================================================================= */
+
+    (function init() {
+      state.mimeInfo = detectWhatsAppMimeType();
+      const badge = document.getElementById('formatDetectorBadge');
+      if (state.mimeInfo) {
+        badge.textContent = state.mimeInfo.label;
+        if (!state.mimeInfo.isMp4) {
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap';
+        }
       } else {
-        main.innerHTML = renderClientView(clients);
+        badge.textContent = 'Recording Unsupported';
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap';
       }
-    }
 
-    // Re-sync automatically when phone wakes up from background
-    UX_ADAPTER.subscribeAppWake(() => render());
-
-    // Initial boot
-    (() => {
-      const { clients } = UX_ADAPTER.getDashboardData();
-      const active = syncActiveClient(clients);
-      if (active) loadCheckinFormForClient(active);
-      render();
+      document.getElementById('htmlEditor').value = PRESETS.clinic;
+      updatePreview();
     })();
   </script>
 </body>
