@@ -1,1545 +1,1522 @@
 ```html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HTML2VID Mobile — HTML to Video + Direct WhatsApp Sender</title>
+  <title>Arun Fitness — Client Transformation Portal</title>
+
+  <!-- Google Fonts: Space Grotesk (600, 700), Inter (400, 600, 700), Newsreader (400 italic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Inter & JetBrains Mono Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <!-- html2canvas with fallback -->
-  <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
-    onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"
-  ></script>
-
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
-          screens: {
-            desktop: '900px',
-          },
-          colors: {
-            studioBg: '#0b0f17',
-            studioCard: '#131926',
-            studioBorder: '#1f293d',
-            waGreen: '#22c55e',
-            brandIndigo: '#6366f1',
-          },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
           },
-        },
-      },
+          fontSize: {
+            't-xs': ['12px', { lineHeight: '1.45' }],
+            't-sm': ['14px', { lineHeight: '1.5' }],
+            't-md': ['16px', { lineHeight: '1.35' }],
+            't-lg': ['22px', { lineHeight: '1.2' }],
+            't-hero': ['48px', { lineHeight: '1' }],
+          }
+        }
+      }
     };
   </script>
 
   <style>
-    body {
-      background-color: #0b0f17;
-      color: #f1f5f9;
+    :root {
+      --bg-canvas: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --bg-recessed: #F1F0EA;
+      --bg-dashed: #FCFBF8;
+      --bg-sticky: rgba(250, 249, 245, 0.94);
+      --border-subtle: rgba(20, 23, 18, 0.08);
+      --border-dashed: #B8BBB0;
+      --grid-line: rgba(61, 79, 43, 0.042);
+
+      /* High-contrast WCAG AA/AAA text tokens on #FAF9F5 cream paper */
+      --text-primary: #141712;
+      --text-secondary: #474C42;
+      --text-muted: #52584D;
+
+      --accent-primary: #4B5E35;
+      --accent-hover: #3B4B29;
+      --accent-tint: #E9EFE0;
+      --accent-dark-text: #2F3E1E;
+
+      --amber-tint: #FBF0DC;
+      --amber-text: #7A4708;
+
+      --card-shadow: 0 10px 30px rgba(20, 23, 18, 0.045), 0 1px 3px rgba(20, 23, 18, 0.025);
+      --grain-opacity: 0.048;
+      --grain-blend: multiply;
+    }
+
+    body.theme-dark {
+      --bg-canvas: #0C0F0D;
+      --bg-card: #151A17;
+      --bg-recessed: #1E2520;
+      --bg-dashed: #121714;
+      --bg-sticky: rgba(12, 15, 13, 0.94);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.22);
+      --grid-line: rgba(163, 184, 138, 0.045);
+
+      --text-primary: #F4F6F2;
+      --text-secondary: #B6BDB2;
+      --text-muted: #A6AEA2;
+
+      --accent-primary: #6D874E;
+      --accent-hover: #7D9A5B;
+      --accent-tint: rgba(109, 135, 78, 0.22);
+      --accent-dark-text: #C8E2A8;
+
+      --amber-tint: rgba(217, 145, 42, 0.2);
+      --amber-text: #F5C378;
+
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --grain-opacity: 0.035;
+      --grain-blend: screen;
+    }
+
+    * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
     }
-    ::-webkit-scrollbar-track {
-      background: #0b0f17;
+
+    /* Typography Utility Classes (Strict 5-step scale & 3 weights) */
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #27324a;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3b4b6e;
-    }
-    .code-editor {
-      tab-size: 2;
+
+    .font-quote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
       line-height: 1.5;
     }
-    /* Hide mobile tabs on desktop and enforce 2-column layout >= 900px */
-    @media (min-width: 900px) {
-      .mobile-only { display: none !important; }
-      .desktop-pane-visible { display: flex !important; }
+
+    .hero-numeral {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sole Uppercase Tier: Small Status Pills Only (12px, bold, 0.06em) */
+    .status-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* Subtle architectural vertical grid lines */
+    .architectural-grid {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 47px,
+        var(--grid-line) 47px,
+        var(--grid-line) 48px
+      );
+      background-position: center top;
+    }
+
+    /* Handmade cotton paper fractalNoise overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: var(--grain-blend);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+    }
+
+    /* Surface tokens */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.18s ease;
+    }
+
+    .surface-recessed {
+      background-color: var(--bg-recessed);
+      transition: background-color 0.25s ease;
+    }
+
+    .surface-dashed {
+      background-color: var(--bg-dashed);
+      border: 1.5px dashed var(--border-dashed);
+      transition: all 0.2s ease;
+    }
+
+    .surface-dashed:hover {
+      border-color: var(--accent-primary);
+    }
+
+    /* Tactile Habit Check-Pills (Sentence Case, 14px) */
+    .tactile-habit {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      user-select: none;
+    }
+
+    .tactile-habit:active {
+      transform: scale(0.96);
+    }
+
+    .tactile-habit .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-dashed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background-color: transparent;
+      color: transparent;
+    }
+
+    .tactile-habit.active {
+      background-color: var(--accent-tint);
+      border-color: rgba(75, 94, 53, 0.35);
+      color: var(--text-primary);
+    }
+
+    .tactile-habit.active .check-circle {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+
+    /* Workout Single-Select Pills */
+    .workout-pill {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .workout-pill:active {
+      transform: scale(0.96);
+    }
+
+    .workout-pill.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(75, 94, 53, 0.24);
+    }
+
+    /* Segmented control tab */
+    .segment-btn {
+      color: var(--text-secondary);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segment-btn.active {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(20, 23, 18, 0.08);
+    }
+
+    /* Sticky Bottom Action Bar & Primary Olive CTA */
+    .sticky-cta-dock {
+      background-color: var(--bg-sticky);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .olive-cta {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(75, 94, 53, 0.32);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .olive-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .olive-cta:active {
+      transform: scale(0.985);
+    }
+
+    .olive-cta.submitted {
+      background-color: #263817 !important;
+      box-shadow: 0 8px 20px -4px rgba(38, 56, 23, 0.38);
+    }
+
+    /* Ring progress animation */
+    #habitRingCircle {
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth panel reveal */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-panel {
+      animation: fadeSlideUp 0.22s ease forwards;
     }
   </style>
 </head>
-<body class="bg-studioBg text-slate-100 font-sans antialiased min-h-screen flex flex-col pb-24 desktop:pb-6 selection:bg-brandIndigo/30 selection:text-indigo-200">
+<body class="architectural-grid antialiased selection:bg-[#E9EFE0] selection:text-[#2F3E1E]">
 
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-40 bg-studioBg/95 backdrop-blur-md border-b border-studioBorder">
-    <div class="max-w-[1600px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brandIndigo via-indigo-500 to-waGreen flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+  <!-- Handmade Cotton Paper Fractal Grain Overlay -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Centered Mobile Viewport Shell (max-width 430px) -->
+  <div class="relative z-10 mx-auto w-full max-w-[430px] min-h-screen px-4 pt-5 pb-32 flex flex-col">
+
+    <!-- 1. TOP BRAND HEADER -->
+    <header class="w-full pt-1 pb-5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Refined Space Grotesk Wordmark (22px Bold, 0.01em tracking, olive mark) -->
+        <div class="flex items-center gap-2 select-none">
+          <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: var(--accent-primary);"></span>
+          <span id="brandWordmarkDisplay" class="font-display text-t-lg font-bold tracking-[0.01em] text-[var(--text-primary)]">
+            Arun Fitness
+          </span>
+        </div>
+
+        <!-- White-Label Customizer Trigger -->
+        <button
+          id="openCustomizerBtn"
+          type="button"
+          title="Customize White-Label Branding"
+          aria-label="Customize White-Label Branding"
+          class="w-9 h-9 rounded-full surface-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-95 transition flex-shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate leading-tight">HTML2VID Mobile</h1>
-          <p class="text-[11px] text-slate-400 truncate">HTML → Video + Direct WhatsApp Sender</p>
-        </div>
-      </div>
-
-      <!-- Live Browser Format Detector Badge -->
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="formatDetectorBadge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
-          Detecting...
-        </span>
-      </div>
-    </div>
-
-    <!-- MOBILE STICKY SEGMENTED TABS (< 900px) -->
-    <div class="mobile-only px-3.5 pb-2.5 pt-1">
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-studioCard border border-studioBorder">
-        <button id="mobTabSetup" data-mob-tab="setup" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-brandIndigo text-white shadow-sm transition">
-          1. HTML &amp; Setup
-        </button>
-        <button id="mobTabVideo" data-mob-tab="video" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
-          2. Video &amp; WA
-        </button>
-        <button id="mobTabBatch" data-mob-tab="batch" class="mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
-          3. Batch (<span id="mobBatchCount">0</span>)
         </button>
       </div>
-    </div>
-  </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3.5 desktop:p-5 grid grid-cols-1 desktop:grid-cols-12 gap-5 items-start">
-
-    <!-- ===================================================================
-         LEFT COLUMN (Desktop) / TAB 1 (Mobile): QUICK PERSONALIZE, HTML, SETTINGS
-         =================================================================== -->
-    <section id="paneSetup" class="desktop-pane-visible desktop:col-span-6 flex flex-col gap-4">
-
-      <!-- 1. QUICK PERSONALIZE BAR -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-waGreen"></span>
-            Quick Personalize
-          </h2>
-          <span class="text-[11px] text-slate-400">Live-updates HTML &amp; WhatsApp</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div>
-            <label for="qpBusiness" class="block text-[11px] font-semibold text-slate-400 mb-1">Business Name</label>
-            <input id="qpBusiness" type="text" value="Aesthetic Villa" placeholder="Business Name"
-              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-brandIndigo px-3 py-2 text-xs text-white outline-none transition" />
-          </div>
-          <div>
-            <label for="qpOwner" class="block text-[11px] font-semibold text-slate-400 mb-1">Owner Name</label>
-            <input id="qpOwner" type="text" value="Dr. Priya" placeholder="Owner / Doctor"
-              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-brandIndigo px-3 py-2 text-xs text-white outline-none transition" />
-          </div>
-          <div>
-            <label for="qpPhone" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Number</label>
-            <input id="qpPhone" type="tel" value="9876543210" placeholder="9876543210"
-              class="w-full rounded-xl bg-studioBg border border-studioBorder focus:border-waGreen px-3 py-2 text-xs font-mono text-white outline-none transition" />
-          </div>
-          <div>
-            <label for="qpColor" class="block text-[11px] font-semibold text-slate-400 mb-1">Accent Color</label>
-            <div class="flex items-center gap-2 rounded-xl bg-studioBg border border-studioBorder px-2.5 py-1.5">
-              <input id="qpColor" type="color" value="#10b981" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0 p-0" />
-              <span id="qpColorHex" class="text-xs font-mono text-slate-300">#10b981</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. HTML INPUT & PRESETS -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl flex flex-col">
-        <div class="px-4 py-3 border-b border-studioBorder flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">HTML Source &amp; Presets</h2>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-preset="clinic" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Clinic App Demo</button>
-            <button data-preset="fitness" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Fitness Coach Demo</button>
-            <button data-preset="landing" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-indigo-600/20 border border-studioBorder hover:border-brandIndigo/50 text-[11px] font-semibold text-slate-200 transition">Landing Page</button>
-            <button data-preset="clear" class="preset-btn px-2.5 py-1.5 rounded-lg bg-studioBg hover:bg-rose-950/50 border border-studioBorder hover:border-rose-500/40 text-[11px] font-semibold text-slate-400 hover:text-rose-300 transition">Clear / Paste My HTML</button>
-          </div>
-        </div>
-
-        <!-- Upload & Paste Toolbar -->
-        <div class="px-4 py-2 bg-studioBg/60 border-b border-studioBorder flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <input type="file" id="htmlFileInput" accept=".html,.htm,text/html" class="hidden" />
-            <button id="btnUploadHtml" class="px-3 py-1.5 rounded-lg bg-brandIndigo/20 hover:bg-brandIndigo/30 border border-brandIndigo/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-              Upload .html File
-            </button>
-            <button id="btnPasteClipboard" class="px-3 py-1.5 rounded-lg bg-studioCard hover:bg-slate-800 border border-studioBorder text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
-              Paste from Clipboard
-            </button>
-          </div>
-          <span class="text-[10px] text-slate-500 font-mono">Tokens: {{business}} {{owner}} {{color}}</span>
-        </div>
-
-        <textarea id="htmlEditor" rows="11" spellcheck="false"
-          class="code-editor w-full bg-studioBg p-3.5 text-xs font-mono text-slate-200 placeholder-slate-600 outline-none resize-y border-0 focus:ring-0 min-h-[210px]"
-          placeholder="Paste any HTML/CSS here..."></textarea>
-      </div>
-
-      <!-- 3. VIDEO SETTINGS (MOBILE-OPTIMIZED) -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Video Settings</h2>
-          <span id="settingsSummary" class="text-[11px] font-mono text-slate-400">540×960 • 8s</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="selectFormat" class="block text-[11px] font-semibold text-slate-400 mb-1">Format / Size</label>
-            <select id="selectFormat" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
-              <option value="9:16-fast" selected>9:16 Mobile Fast (540×960) — Recommended</option>
-              <option value="9:16-hd">9:16 HD (720×1280)</option>
-              <option value="16:9">16:9 Landscape (1280×720)</option>
-              <option value="1:1">1:1 Square (720×720)</option>
-            </select>
-          </div>
-          <div>
-            <label for="selectMotion" class="block text-[11px] font-semibold text-slate-400 mb-1">Motion Style</label>
-            <select id="selectMotion" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
-              <option value="scroll" selected>Smooth Auto-Scroll</option>
-              <option value="bounce">Scroll Down &amp; Back Up</option>
-              <option value="static">Static Showcase</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="selectFraming" class="block text-[11px] font-semibold text-slate-400 mb-1">Framing</label>
-            <select id="selectFraming" class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 outline-none focus:border-brandIndigo">
-              <option value="mockup" selected>Phone Mockup + Gradient Background</option>
-              <option value="fullscreen">Fullscreen Edge-to-Edge</option>
-            </select>
-          </div>
-          <div>
-            <label for="inputTopPill" class="block text-[11px] font-semibold text-slate-400 mb-1">Optional Top Caption Pill</label>
-            <input id="inputTopPill" type="text" value="Built for {{business}}" placeholder="Leave blank to hide"
-              class="w-full rounded-xl bg-studioBg border border-studioBorder px-3 py-2.5 text-xs text-slate-100 placeholder-slate-600 outline-none focus:border-brandIndigo" />
-          </div>
-        </div>
-
+      <!-- Greeting & Active Streak (Zero Truncation) -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="rangeDuration" class="text-[11px] font-semibold text-slate-400">Video Duration</label>
-            <span id="durationValue" class="text-xs font-mono font-bold text-indigo-300">8 seconds</span>
-          </div>
-          <input id="rangeDuration" type="range" min="5" max="20" value="8" class="w-full accent-brandIndigo cursor-pointer" />
-        </div>
-      </div>
-
-      <!-- Desktop Batch Mode Card (Visible on Desktop inside Left Column bottom; on Mobile it's Tab 3) -->
-    </section>
-
-    <!-- ===================================================================
-         RIGHT COLUMN (Desktop) / TAB 2 (Mobile): PREVIEW, RENDER, WHATSAPP SHARE
-         =================================================================== -->
-    <section id="paneVideo" class="hidden desktop-pane-visible desktop:col-span-6 flex flex-col gap-4">
-
-      <!-- DESKTOP RENDER BUTTON & LIVE PROGRESS -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
-        <button id="btnRenderDesktop" class="w-full py-3.5 px-5 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-500/25">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-          <span>Render Video Now</span>
-        </button>
-
-        <!-- Progress Bar -->
-        <div id="renderProgressBox" class="hidden bg-studioBg border border-brandIndigo/40 rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
-              <span id="progressStatusText" class="font-semibold text-white truncate">Capturing HTML...</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="progressElapsedText" class="font-mono text-[11px] text-indigo-300">0% • 0.0s</span>
-              <button id="btnCancelRender" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">Cancel</button>
-            </div>
-          </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="progressBarFill" class="h-full bg-gradient-to-r from-brandIndigo to-waGreen transition-all duration-150" style="width: 0%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. MOBILE DOWNLOAD & DIRECT WHATSAPP SHARE PANEL (Shown immediately when video is ready) -->
-      <div id="shareReadyPanel" class="hidden bg-studioCard border-2 border-waGreen/50 rounded-2xl p-4 shadow-2xl shadow-emerald-500/10 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-waGreen"></span>
-            <h2 class="text-sm font-extrabold text-white">Video Ready to Save &amp; Send!</h2>
-          </div>
-          <span id="readyFileBadge" class="px-2.5 py-1 rounded-full bg-waGreen/15 border border-waGreen/30 text-emerald-300 text-[11px] font-mono font-bold">MP4 • 1.2 MB • 8s</span>
-        </div>
-
-        <!-- Inline Video Player -->
-        <div class="rounded-xl overflow-hidden bg-black border border-studioBorder flex items-center justify-center">
-          <video id="readyVideoPlayer" controls playsinline loop muted class="w-full max-h-[360px] object-contain"></video>
-        </div>
-
-        <!-- Editable WhatsApp Target & Caption -->
-        <div class="space-y-2.5 bg-studioBg/80 border border-studioBorder rounded-xl p-3">
-          <div>
-            <label for="waTargetPhone" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Target Number (auto-adds 91 for 10 digits)</label>
-            <input id="waTargetPhone" type="tel" value="9876543210" placeholder="e.g. 9876543210"
-              class="w-full rounded-xl bg-studioCard border border-studioBorder focus:border-waGreen px-3 py-2 text-xs font-mono text-white outline-none" />
-          </div>
-          <div>
-            <label for="waCaptionInput" class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp Message / Caption (supports {{business}} &amp; {{owner}})</label>
-            <textarea id="waCaptionInput" rows="3"
-              class="w-full rounded-xl bg-studioCard border border-studioBorder focus:border-waGreen p-2.5 text-xs text-slate-100 outline-none resize-y">Hi {{owner}}, I put together a quick demo video of a custom-branded web app for *{{business}}*. Want me to send over the live test link so you can try it on your phone?</textarea>
-          </div>
-        </div>
-
-        <!-- 3 PROMINENT ACTION BUTTONS -->
-        <div class="flex flex-col gap-2.5">
-          <!-- (b) Direct WhatsApp Share (Web Share API Level 2) -->
-          <button id="btnDirectWhatsAppShare" class="w-full py-3.5 px-4 rounded-xl bg-waGreen hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.102-1.338a9.96 9.96 0 004.929 1.304h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.826 14.234c-.246.692-1.434 1.324-1.99 1.404-.508.074-1.168.105-1.884-.121-.434-.137-.991-.32-1.703-.628-2.992-1.292-4.946-4.316-5.096-4.516-.148-.2-1.216-1.617-1.216-3.084 0-1.467.768-2.189 1.041-2.488.273-.3.597-.375.796-.375.199 0 .398.002.573.01.184.009.43-.07.673.514.249.598.847 2.067.921 2.217.075.149.124.324.025.524-.1.199-.149.324-.299.498-.149.175-.314.39-.448.524-.149.149-.304.311-.131.61.174.299.773 1.275 1.66 2.065 1.14 1.016 2.101 1.332 2.4 1.481.299.15.473.125.647-.075.174-.199.747-.872.946-1.171.199-.299.398-.249.672-.149.274.1 1.743.822 2.042.971.299.15.498.224.573.349.075.125.075.722-.171 1.414z"/></svg>
-            <span>Send Video via WhatsApp (Direct Share)</span>
-          </button>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- (a) Save Video to Mobile / Download -->
-            <button id="btnSaveVideoMobile" class="py-3 px-4 rounded-xl bg-brandIndigo hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-              <span>Save Video to Mobile / Download</span>
-            </button>
-
-            <!-- (c) Open WhatsApp Chat (wa.me) -->
-            <button id="btnOpenWaChat" class="py-3 px-4 rounded-xl bg-studioBg hover:bg-slate-800 border border-waGreen/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-              <span>Open WhatsApp Chat (wa.me)</span>
-            </button>
-          </div>
-
-          <p class="text-[11px] text-slate-400 text-center">
-            On iPhone: tap <strong class="text-slate-200">"Send Video via WhatsApp (Direct Share)"</strong> → <strong class="text-slate-200">"Save Video"</strong> to save straight to Photos.
+          <h1 class="font-display text-t-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+            Hi, <span id="clientNameDisplay">Rohan</span>
+          </h1>
+          <p class="text-t-sm text-[var(--text-secondary)] mt-0.5">
+            Week 8 check-in with <span id="coachNameDisplay" class="font-semibold text-[var(--text-primary)]">Coach Arun Kumar</span>
           </p>
         </div>
+
+        <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+          14-day streak
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. HERO TRANSFORMATION PROGRESS CARD (-5.2 kg lost + 8-Week Sparkline) -->
+    <section class="surface-card rounded-[24px] p-5 mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+            8-week transformation
+          </h2>
+          <p class="text-t-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
+            Started at 79.4 kg on Oct 14
+          </p>
+        </div>
+        <button
+          type="button"
+          id="jumpBeforeAfterBtn"
+          class="px-3 py-1.5 rounded-full text-t-xs font-semibold surface-recessed text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition flex-shrink-0"
+        >
+          Compare photos
+        </button>
       </div>
 
-      <!-- LIVE PREVIEW & ACTIVE RECORDING STAGE -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl">
-        <div class="px-4 py-2.5 border-b border-studioBorder flex items-center justify-between">
-          <h2 id="stageTitle" class="text-xs font-bold uppercase tracking-wider text-slate-200">Live HTML Preview</h2>
-          <span id="stageSubtitle" class="text-[11px] text-slate-400">Real-time compiled view</span>
+      <!-- Oversized 48px Hero Numeral + 14px Baseline Unit -->
+      <div class="mt-4 flex items-baseline gap-2">
+        <span id="heroTotalDeltaNum" class="hero-numeral" style="color: var(--accent-dark-text);">-5.2</span>
+        <span id="heroTotalDeltaUnit" class="text-t-sm font-normal text-[var(--text-secondary)]">kg lost</span>
+      </div>
+
+      <!-- Interactive 8-Week Weight Sparkline -->
+      <div class="mt-4 surface-recessed rounded-[16px] px-3 pt-3 pb-2">
+        <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-1.5 tabular-nums">
+          <span>8-week weight trend</span>
+          <span id="sparklineRangeText" class="font-semibold text-[var(--text-primary)]">79.4 → 74.2 kg</span>
         </div>
 
-        <div class="p-4 sm:p-5 bg-studioBg/90 min-h-[430px] flex flex-col items-center justify-center overflow-hidden">
-          <!-- Iframe Preview -->
-          <div id="livePreviewWrap" class="w-full flex flex-col items-center justify-center">
-            <div id="previewBackdrop" class="p-4 sm:p-5 rounded-3xl flex flex-col items-center justify-center shadow-2xl transition-all duration-300" style="background: linear-gradient(135deg, #1e1b4b, #312e81, #0b0f17);">
-              <div id="previewTopPill" class="mb-2.5 px-3.5 py-1 rounded-full bg-studioBg/90 border border-white/20 text-[11px] font-bold text-white shadow">Built for Aesthetic Villa</div>
-              <div id="previewFrame" class="relative bg-slate-900 rounded-[2.2rem] p-2.5 border-[3px] border-slate-700 shadow-2xl w-[250px] h-[440px] transition-all duration-300">
-                <div id="previewNotch" class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-10 pointer-events-none"></div>
-                <iframe id="livePreviewIframe" sandbox="allow-same-origin" class="w-full h-full rounded-[1.6rem] bg-white border-0"></iframe>
+        <svg id="weightSparklineSvg" viewBox="0 0 320 76" class="w-full h-[76px] overflow-visible" aria-label="8-week weight loss trend chart">
+          <defs>
+            <linearGradient id="oliveAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4B5E35" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#4B5E35" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="16" y1="14" x2="304" y2="14" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+          <line x1="16" y1="48" x2="304" y2="48" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+          <path id="sparklineArea" d="" fill="url(#oliveAreaGrad)" />
+          <path id="sparklineLine" d="" fill="none" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="sparklinePoints"></g>
+        </svg>
+      </div>
+
+      <!-- Full-Width Wrapping Weekly Milestone Goal (Zero Truncation) -->
+      <div class="mt-3.5 rounded-[14px] px-3.5 py-2.5 border border-[#4B5E35]/15" style="background-color: var(--accent-tint);">
+        <p id="weeklyStakesText" class="text-t-sm font-semibold leading-snug" style="color: var(--accent-dark-text);">
+          0.4 kg left to hit your Week 8 goal of 73.8 kg.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. MAIN CHECK-IN WORKSPACE -->
+    <main class="surface-card rounded-[24px] p-5 mb-5">
+      <!-- Card Header + Sole Uppercase Status Tier -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+          Sunday check-in
+        </h2>
+        <span id="statusBadge" class="status-pill" style="background-color: var(--amber-tint); color: var(--amber-text);">
+          In progress
+        </span>
+      </div>
+
+      <!-- 3-Tab Segmented Control -->
+      <div class="surface-recessed p-1 rounded-[14px] grid grid-cols-3 gap-1 mb-5" role="tablist">
+        <button type="button" data-tab="log" class="segment-btn active py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
+          Today's log
+        </button>
+        <button type="button" data-tab="macros" class="segment-btn py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
+          Macro targets
+        </button>
+        <button type="button" data-tab="body" class="segment-btn py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
+          Body stats
+        </button>
+      </div>
+
+      <!-- TAB 1: TODAY'S LOG -->
+      <div id="panel-log" class="animate-panel space-y-6">
+
+        <!-- A. HERO DAILY HABITS (48px 3/6 Hero Counter + Ring + Tappable Pills) -->
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+                Daily habits
+              </h3>
+              <p id="habitSubtext" class="text-t-xs text-[var(--text-muted)] mt-0.5">
+                Tap to check off · 3 left for 100%
+              </p>
+            </div>
+
+            <!-- Oversized 48px Hero Counter + 14px Unit + Ring -->
+            <div class="flex items-center gap-3">
+              <div class="flex items-baseline gap-1.5">
+                <span id="habitHeroCount" class="hero-numeral text-[var(--text-primary)]">3/6</span>
+                <span class="text-t-sm font-normal text-[var(--text-secondary)]">done</span>
+              </div>
+
+              <div class="relative w-11 h-11 flex items-center justify-center flex-shrink-0">
+                <svg class="w-11 h-11 -rotate-90" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="3.5" />
+                  <circle
+                    id="habitRingCircle"
+                    cx="20"
+                    cy="20"
+                    r="16"
+                    fill="none"
+                    stroke="var(--accent-primary)"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="100.53"
+                    stroke-dashoffset="50.27"
+                  />
+                </svg>
+                <span id="habitPercentTag" class="absolute text-t-xs font-bold tabular-nums text-[var(--text-primary)]">50%</span>
               </div>
             </div>
           </div>
 
-          <!-- Recording Canvas Feed -->
-          <div id="recordingCanvasWrap" class="hidden w-full flex flex-col items-center justify-center gap-2.5">
-            <canvas id="recordingCanvas" width="540" height="960" class="max-h-[440px] max-w-full rounded-2xl border border-studioBorder shadow-2xl bg-black object-contain"></canvas>
-            <p class="text-[11px] text-slate-400">Recording in real time — keep this tab active</p>
+          <div id="habitPills" class="grid grid-cols-2 gap-2">
+            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="10,000 steps">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>10,000 steps</span>
+            </button>
+
+            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="2,150 kcal hit">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>2,150 kcal hit</span>
+            </button>
+
+            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="140g protein">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>140g protein</span>
+            </button>
+
+            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="3.5L water">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>3.5L water</span>
+            </button>
+
+            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="7.5h sleep">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>7.5h sleep</span>
+            </button>
+
+            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="Zero sugar">
+              <span class="check-circle" aria-hidden="true">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Zero sugar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- B. WORKOUT SPLIT (Sentence Case) -->
+        <div>
+          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)] mb-2.5">
+            Workout split
+          </h3>
+          <div id="workoutPills" class="flex flex-wrap gap-2">
+            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Push Strength">Push strength</button>
+            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Pull & Back">Pull &amp; back</button>
+            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Legs & Core">Legs &amp; core</button>
+            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="45m Cardio">45m cardio</button>
+            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Mobility">Mobility</button>
+          </div>
+        </div>
+
+        <!-- C. HERO SUNDAY WEIGHT STEPPER (48px Bold Numeral + 14px Unit + Stepper) -->
+        <div class="surface-recessed rounded-[18px] p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Sunday weight
+            </h3>
+            <span id="weeklyDeltaPill" class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+              -0.3 kg vs wk 7
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              id="weightMinusBtn"
+              aria-label="Decrease weight by 0.1 kg"
+              class="w-11 h-11 rounded-[14px] surface-card flex items-center justify-center text-t-lg font-bold text-[var(--text-primary)] active:scale-95 transition select-none"
+            >
+              −
+            </button>
+
+            <div class="flex-1 flex flex-col items-center justify-center">
+              <div class="flex items-baseline justify-center gap-1.5">
+                <input
+                  id="weightNumberInput"
+                  type="number"
+                  step="0.1"
+                  min="35"
+                  max="220"
+                  value="74.2"
+                  aria-label="Current weight in kilograms"
+                  class="hero-numeral w-[132px] text-center bg-transparent text-[var(--text-primary)] outline-none border-b border-transparent focus:border-[var(--accent-primary)]"
+                />
+                <span class="text-t-sm font-normal text-[var(--text-secondary)]">kg</span>
+              </div>
+              <span class="text-t-xs text-[var(--text-muted)] mt-1">
+                Tap number to type or step ±0.1 kg
+              </span>
+            </div>
+
+            <button
+              type="button"
+              id="weightPlusBtn"
+              aria-label="Increase weight by 0.1 kg"
+              class="w-11 h-11 rounded-[14px] surface-card flex items-center justify-center text-t-lg font-bold text-[var(--text-primary)] active:scale-95 transition select-none"
+            >
+              +
+            </button>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-[var(--border-subtle)] text-center">
+            <p id="weightComparisonLine" class="text-t-sm text-[var(--text-secondary)] tabular-nums">
+              Down <strong class="font-semibold" style="color: var(--accent-dark-text);">0.3 kg</strong> from last week (74.5 kg)
+            </p>
+          </div>
+        </div>
+
+        <!-- D. GUIDED PHYSIQUE PHOTOS (Front / Side / Back + Ghost Guide) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Physique check-in
+            </h3>
+            <button
+              type="button"
+              id="toggleGhostBtn"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-t-xs font-semibold transition active:scale-95"
+              style="background-color: var(--accent-tint); color: var(--accent-dark-text);"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
+              <span id="ghostToggleText">Week 7 ghost: On</span>
+            </button>
+          </div>
+
+          <!-- Angle Selector Tabs -->
+          <div class="surface-recessed p-1 rounded-[12px] grid grid-cols-3 gap-1 mb-3">
+            <button type="button" data-angle="front" class="angle-tab-btn segment-btn active py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
+              <span>Front</span>
+              <span id="angleDot-front" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
+            </button>
+            <button type="button" data-angle="side" class="angle-tab-btn segment-btn py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
+              <span>Side</span>
+              <span id="angleDot-side" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
+            </button>
+            <button type="button" data-angle="back" class="angle-tab-btn segment-btn py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
+              <span>Back</span>
+              <span id="angleDot-back" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
+            </button>
+          </div>
+
+          <!-- Guided Pose Frame Upload Box -->
+          <label for="physiquePhotoInput" class="surface-dashed rounded-[18px] p-4 flex flex-col items-center text-center cursor-pointer block relative overflow-hidden">
+            <input id="physiquePhotoInput" type="file" accept="image/*" class="hidden" />
+
+            <!-- Uploaded Photo Preview State -->
+            <div id="angleUploadedView" class="hidden w-full">
+              <div class="relative mx-auto w-32 h-36 rounded-2xl overflow-hidden border border-[var(--border-subtle)] shadow-sm">
+                <img id="angleUploadedImg" src="" alt="Uploaded physique angle" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-t-xs font-semibold bg-black/75 text-white whitespace-nowrap">
+                  Tap to retake
+                </span>
+              </div>
+            </div>
+
+            <!-- Anatomical Pose Outline + Week 7 Ghost Overlay -->
+            <div id="angleGuideView" class="w-full flex flex-col items-center">
+              <div class="relative w-28 h-28 rounded-2xl flex items-center justify-center mb-2.5" style="background-color: var(--accent-tint);">
+                <svg id="ghostOverlaySvg" class="absolute inset-0 w-full h-full p-2.5 text-[#4B5E35] opacity-25 transition-opacity duration-200" viewBox="0 0 100 100" fill="currentColor">
+                  <circle cx="50" cy="18" r="8" />
+                  <path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" />
+                </svg>
+
+                <svg id="poseOutlineSvg" class="relative z-10 w-full h-full p-2.5" style="color: var(--accent-primary);" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="50" cy="18" r="7.5" />
+                  <path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" stroke-dasharray="4 3" />
+                  <path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />
+                </svg>
+              </div>
+
+              <div id="anglePromptTitle" class="text-t-sm font-semibold text-[var(--text-primary)]">
+                Upload front relaxed pose
+              </div>
+              <p id="anglePromptSub" class="text-t-xs text-[var(--text-muted)] mt-1 max-w-[270px]">
+                Align shoulders and waist with the Week 7 ghost guide for accurate comparison
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 2: MACRO TARGETS -->
+      <div id="panel-macros" class="hidden animate-panel space-y-5">
+        <div class="surface-recessed rounded-[16px] p-4 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-t-xs font-semibold text-[var(--text-muted)] block">Daily calorie target</span>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span class="hero-numeral text-[var(--text-primary)]">2,150</span>
+              <span class="text-t-sm font-normal text-[var(--text-secondary)]">kcal</span>
+            </div>
+          </div>
+          <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+            1,980 logged
+          </span>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
+              <span class="font-semibold text-[var(--text-primary)]">Protein (whey, chicken, paneer)</span>
+              <span class="font-bold" style="color: var(--accent-dark-text);">142g / 145g</span>
+            </div>
+            <div class="h-2 rounded-full surface-recessed overflow-hidden">
+              <div class="h-full rounded-full" style="width: 96%; background-color: var(--accent-primary);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
+              <span class="font-semibold text-[var(--text-primary)]">Clean carbs (rice, oats, fruit)</span>
+              <span class="font-semibold text-[var(--text-secondary)]">195g / 220g</span>
+            </div>
+            <div class="h-2 rounded-full surface-recessed overflow-hidden">
+              <div class="h-full rounded-full" style="width: 85%; background-color: var(--accent-primary);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
+              <span class="font-semibold text-[var(--text-primary)]">Healthy fats (nuts, ghee, eggs)</span>
+              <span class="font-semibold text-[var(--text-secondary)]">54g / 60g</span>
+            </div>
+            <div class="h-2 rounded-full surface-recessed overflow-hidden">
+              <div class="h-full rounded-full" style="width: 90%; background-color: var(--accent-primary);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)] mb-2.5">
+            Meals completed today
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 1 · Pre-workout</button>
+            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 2 · High-protein lunch</button>
+            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 3 · Evening whey</button>
+            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 4 · Light dinner</button>
           </div>
         </div>
       </div>
 
-      <!-- 6. BATCH MODE & VIDEO HISTORY TRAY (On Desktop appears here; on Mobile controlled by Tab 3) -->
-      <div id="paneBatch" class="hidden desktop-pane-visible flex-col gap-4">
-        <!-- Batch Bulk Generator -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-4 shadow-xl space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Batch Video Generator</h2>
-              <p class="text-[11px] text-slate-400 mt-0.5">Format: <code class="text-slate-300">Business, Owner, Phone, Color</code> (one per line)</p>
+      <!-- TAB 3: BODY STATS & BEFORE/AFTER PHOTO STRIP -->
+      <div id="panel-body" class="hidden animate-panel space-y-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Before &amp; after comparison
+            </h3>
+            <span class="text-t-xs font-semibold tabular-nums" style="color: var(--accent-dark-text);">
+              -2.5 in waist
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Week 1 Baseline -->
+            <div class="surface-recessed rounded-[16px] p-3 flex flex-col items-center text-center">
+              <div class="w-full h-32 rounded-xl overflow-hidden bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center relative border border-[var(--border-subtle)]">
+                <svg class="w-16 h-22 text-[var(--text-secondary)] opacity-65" viewBox="0 0 100 100" fill="currentColor">
+                  <circle cx="50" cy="18" r="8" />
+                  <path d="M32 32 C32 27, 68 27, 68 32 L72 55 L65 56 L62 40 L61 63 L63 92 L54 92 L50 67 L46 92 L37 92 L39 63 L38 40 L35 56 L28 55 Z" />
+                </svg>
+                <span class="status-pill absolute top-2 left-2 bg-black/70 text-white">Week 1</span>
+              </div>
+              <span class="font-display text-t-md font-bold text-[var(--text-primary)] mt-2 tabular-nums">79.4 kg</span>
+              <span class="text-t-xs text-[var(--text-muted)]">Oct 14 · Baseline</span>
             </div>
-            <span id="batchCountBadge" class="px-2 py-0.5 rounded-full bg-brandIndigo/20 text-indigo-300 text-[11px] font-bold">3 rows</span>
-          </div>
 
-          <textarea id="batchInput" rows="4" spellcheck="false"
-            class="w-full rounded-xl bg-studioBg border border-studioBorder p-3 text-xs font-mono text-slate-200 outline-none focus:border-brandIndigo resize-y">Aesthetic Villa, Dr. Priya, 9226856934, #10b981
-Deshwal Fit, Coach Arjun, 9538148909, #f97316
-Dr. Shivani Dental, Dr. Shivani, 9082526482, #6366f1</textarea>
-
-          <button id="btnBatchRenderAll" class="w-full py-3 px-4 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-md shadow-indigo-500/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-            <span>Render All Videos in Batch</span>
-          </button>
-        </div>
-
-        <!-- Generated Video History Tray -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl overflow-hidden shadow-xl">
-          <div class="px-4 py-3 border-b border-studioBorder flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Generated Video History</h3>
-            <span id="historyCountBadge" class="text-[11px] font-mono text-slate-400">0 videos</span>
-          </div>
-          <div id="videoHistoryTray" class="p-3.5 space-y-3 max-h-[520px] overflow-y-auto">
-            <p class="text-xs text-slate-500 text-center py-6">Every rendered video will appear here with Play, Download, Direct WhatsApp Share, and wa.me Chat buttons.</p>
+            <!-- Week 8 Current -->
+            <div class="rounded-[16px] p-3 flex flex-col items-center text-center border border-[#4B5E35]/20" style="background-color: var(--accent-tint);">
+              <div class="w-full h-32 rounded-xl overflow-hidden bg-white/60 dark:bg-black/20 flex flex-col items-center justify-center relative border border-[#4B5E35]/15">
+                <img id="week8CompareImg" src="" alt="Week 8 Front Progress" class="hidden w-full h-full object-cover" />
+                <div id="week8ComparePlaceholder" class="flex flex-col items-center justify-center">
+                  <svg class="w-16 h-22" style="color: var(--accent-primary);" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="18" r="7.5" />
+                    <path d="M35 32 C35 28, 65 28, 65 32 L68 54 L63 55 L60 39 L57 62 L60 92 L52 92 L50 66 L48 92 L40 92 L43 62 L40 39 L37 55 L32 54 Z" />
+                  </svg>
+                </div>
+                <span class="status-pill absolute top-2 left-2 text-white" style="background-color: var(--accent-primary);">Week 8</span>
+              </div>
+              <span class="font-display text-t-md font-bold mt-2 tabular-nums" style="color: var(--accent-dark-text);">
+                <span id="compareWeightMirror">74.2</span> kg
+              </span>
+              <span class="text-t-xs font-semibold" style="color: var(--accent-dark-text);">Today · Leaner core</span>
+            </div>
           </div>
         </div>
+
+        <!-- Measurements Summary -->
+        <div class="surface-recessed rounded-[16px] p-4 space-y-3">
+          <div class="flex items-center justify-between text-t-sm">
+            <span class="text-[var(--text-secondary)]">Waist circumference</span>
+            <span class="font-bold text-[var(--text-primary)] tabular-nums">31.5 in (-2.5 in)</span>
+          </div>
+          <div class="flex items-center justify-between text-t-sm pt-2.5 border-t border-[var(--border-subtle)]">
+            <span class="text-[var(--text-secondary)]">Average daily steps</span>
+            <span class="font-bold text-[var(--text-primary)] tabular-nums">10,420 steps</span>
+          </div>
+          <div class="flex items-center justify-between text-t-sm pt-2.5 border-t border-[var(--border-subtle)]">
+            <span class="text-[var(--text-secondary)]">Check-in adherence</span>
+            <span class="font-bold tabular-nums" style="color: var(--accent-dark-text);">8 of 8 weeks on time</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. RECENT CHECK-INS & COACH FEEDBACK (Clean Human Titles, Newsreader Italic Quotes, No Monospace IDs) -->
+    <section>
+      <div class="flex items-center justify-between gap-2 mb-3 px-0.5">
+        <div>
+          <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+            Recent check-ins
+          </h2>
+          <p class="text-t-xs text-[var(--text-muted)] mt-0.5">
+            Tap any entry to view full macros and coach note
+          </p>
+        </div>
+        <span id="sessionCountBadge" class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+          3 logged
+        </span>
+      </div>
+
+      <div id="recentFeedList" class="space-y-3">
+        <!-- Entry 1: Last Sunday (74.5 kg — exact 0.3 kg diff to Today's 74.2 kg) -->
+        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Sun · Sunday Physique
+            </h3>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+                -0.5 kg
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
+            <span class="font-semibold text-[var(--text-primary)]">74.5 kg · 10,920 steps</span>
+            <span>Last week</span>
+          </div>
+
+          <!-- Coach Feedback Quote in Newsreader Italic -->
+          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
+            <p class="font-quote text-[var(--text-primary)]">
+              “Waistline tightened noticeably in the side pose—keep carbs at 220g this week and push toward 73.8 kg.”
+            </p>
+            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
+              — <span class="coach-signature">Coach Arun Kumar</span>
+            </span>
+          </div>
+
+          <!-- Tap-to-Expand Macro Breakdown -->
+          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">145g</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">7h 45m</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 2: Thu · Pull & Back -->
+        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Thu · Pull &amp; Back
+            </h3>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+                6/6 habits
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
+            <span class="font-semibold text-[var(--text-primary)]">74.4 kg · 11,200 steps</span>
+            <span>3 days ago</span>
+          </div>
+
+          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
+            <p class="font-quote text-[var(--text-primary)]">
+              “Zero strength drop on rows despite being 5 kg down from Week 1. Keep water at 3.5L before Sunday weigh-in.”
+            </p>
+            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
+              — <span class="coach-signature">Coach Arun Kumar</span>
+            </span>
+          </div>
+
+          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,140 kcal</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">144g</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">7h 30m</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 3: Tue · Legs & Core -->
+        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Tue · Legs &amp; Core
+            </h3>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+                Reviewed
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
+            <span class="font-semibold text-[var(--text-primary)]">74.5 kg · 10,410 steps</span>
+            <span>5 days ago</span>
+          </div>
+
+          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
+            <p class="font-quote text-[var(--text-primary)]">
+              “Solid squat progression on a calorie deficit—this is the exact consistency that wins Week 8.”
+            </p>
+            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
+              — <span class="coach-signature">Coach Arun Kumar</span>
+            </span>
+          </div>
+
+          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">146g</span>
+              </div>
+              <div class="surface-recessed rounded-lg py-2 px-2">
+                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
+                <span class="text-t-sm font-bold text-[var(--text-primary)]">8h 00m</span>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
-  </main>
 
-  <!-- MOBILE STICKY BOTTOM PRIMARY CTA (< 900px) -->
-  <div class="mobile-only fixed bottom-0 inset-x-0 z-40 bg-studioBg/95 backdrop-blur-md border-t border-studioBorder p-3">
-    <button id="btnRenderMobile" class="w-full py-3.5 px-5 rounded-xl bg-brandIndigo hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-500/30">
-      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-      <span>Render Video Now</span>
-    </button>
   </div>
 
-  <!-- TOAST CONTAINER -->
-  <div id="toastContainer" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- 5. STICKY BOTTOM PRIMARY ACTION BAR (16px CTA Text) -->
+  <div class="sticky-cta-dock fixed bottom-0 left-0 right-0 z-40">
+    <div class="mx-auto w-full max-w-[430px] px-4 py-3">
+      <button
+        id="submitCheckInBtn"
+        type="button"
+        class="olive-cta w-full h-[54px] rounded-[16px] font-display text-t-md font-semibold flex items-center justify-center gap-2 cursor-pointer tabular-nums"
+      >
+        <span id="ctaBtnLabel">Submit check-in · 3/6 habits</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-t-xs font-semibold text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+    style="background-color: #1E2814;"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#94B072]"></span>
+    <span id="toastText">Check-in synced to Coach Arun's dashboard</span>
+  </div>
+
+  <!-- 6. WHITE-LABEL BRANDING CUSTOMIZER MODAL -->
+  <div id="customizerModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-4">
+    <div class="surface-card w-full max-w-[390px] rounded-[24px] p-5 animate-panel">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-t-xs font-semibold text-[var(--text-muted)] block">White-label demo studio</span>
+          <h3 class="font-display text-t-md font-bold text-[var(--text-primary)]">Customize brand preview</h3>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full surface-recessed flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Brand name</label>
+          <input id="inputBrandName" type="text" value="Arun Fitness" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
+        </div>
+
+        <div>
+          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coach name</label>
+          <input id="inputCoachName" type="text" value="Coach Arun Kumar" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
+        </div>
+
+        <div>
+          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Client name</label>
+          <input id="inputClientName" type="text" value="Rohan" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
+        </div>
+
+        <div>
+          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Surface theme</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="themePaperBtn" class="py-2.5 px-3 rounded-xl text-t-sm font-semibold border border-[var(--accent-primary)]" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+              Paper &amp; Olive
+            </button>
+            <button type="button" id="themeDarkBtn" class="py-2.5 px-3 rounded-xl text-t-sm font-semibold surface-recessed text-[var(--text-secondary)]">
+              Dark Athletic
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button id="applyBrandBtn" type="button" class="olive-cta w-full h-[48px] rounded-xl font-display text-t-md font-semibold mt-5">
+        Apply to live screen
+      </button>
+    </div>
+  </div>
 
   <script>
-    /* =========================================================================
-       1. HTML PRESETS
-       ========================================================================= */
-
-    const PRESETS = {
-      clinic: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{business}} — Patient Booking</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0f17; color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding: 24px 18px 44px; min-height: 1120px;
-    }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .icon {
-      width: 42px; height: 42px; border-radius: 14px; background: {{color}};
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
-    }
-    .status {
-      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
-      background: rgba(255,255,255,0.08); color: {{color}}; border: 1px solid rgba(255,255,255,0.12);
-    }
-    .hero {
-      background: linear-gradient(145deg, #131926, #0f172a);
-      border: 1px solid #1f293d; border-radius: 20px; padding: 20px; margin-bottom: 18px;
-    }
-    .pill {
-      display: inline-block; padding: 4px 10px; border-radius: 999px; background: {{color}};
-      color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
-    }
-    h1 { font-size: 22px; line-height: 1.25; font-weight: 800; margin-bottom: 8px; }
-    .sub { font-size: 13px; line-height: 1.5; color: #94a3b8; margin-bottom: 16px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat { background: #0b0f17; border: 1px solid #1f293d; border-radius: 12px; padding: 10px 6px; text-align: center; }
-    .stat-v { font-size: 15px; font-weight: 800; color: {{color}}; }
-    .stat-l { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-    .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin: 18px 0 10px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .card { background: #131926; border: 1px solid #1f293d; border-radius: 14px; padding: 14px; }
-    .card.sel { border: 2px solid {{color}}; }
-    .ct { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-    .cd { font-size: 11px; color: #94a3b8; }
-    .slot {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 14px; border-radius: 14px; background: #131926; border: 1px solid #1f293d; margin-bottom: 8px;
-    }
-    .slot.hot { border-color: {{color}}; }
-    .cta {
-      margin-top: 20px; background: {{color}}; color: #fff; text-align: center;
-      padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 800;
-    }
-  </style>
-</head>
-<body>
-  <div class="top">
-    <div class="brand">
-      <div class="icon">+</div>
-      <div>
-        <div style="font-size:15px;font-weight:800;">{{business}}</div>
-        <div style="font-size:11px;color:#94a3b8;">Lead Specialist: {{owner}}</div>
-      </div>
-    </div>
-    <div class="status">OPEN NOW</div>
-  </div>
-  <div class="hero">
-    <div class="pill">30-Sec Self Assessment</div>
-    <h1>Get Your Personalized Skin &amp; Smile Plan</h1>
-    <p class="sub">Skip slow WhatsApp waiting. Pick your concern and lock a priority slot directly with <strong>{{owner}}</strong>.</p>
-    <div class="stats">
-      <div class="stat"><div class="stat-v">4.9 ★</div><div class="stat-l">500+ Reviews</div></div>
-      <div class="stat"><div class="stat-v">15 min</div><div class="stat-l">Fast Consult</div></div>
-      <div class="stat"><div class="stat-v">FDA</div><div class="stat-l">Safe Tech</div></div>
-    </div>
-  </div>
-  <div class="lbl">Step 1 • Select Primary Concern</div>
-  <div class="grid">
-    <div class="card sel"><div class="ct">Clear Aligners</div><div class="cd">Invisible smile design</div></div>
-    <div class="card"><div class="ct">Laser Glow</div><div class="cd">Pigmentation &amp; toning</div></div>
-    <div class="card"><div class="ct">Hair PRP</div><div class="cd">Density restoration</div></div>
-    <div class="card"><div class="ct">HydraFacial</div><div class="cd">Instant glass skin</div></div>
-  </div>
-  <div class="lbl">Step 2 • Choose Priority Slot</div>
-  <div class="slot hot"><span style="font-size:13px;font-weight:700;">Tomorrow • 11:30 AM</span><span style="font-size:11px;font-weight:700;color:{{color}};">2 Slots Left</span></div>
-  <div class="slot"><span style="font-size:13px;font-weight:600;color:#cbd5e1;">Tomorrow • 5:00 PM</span><span style="font-size:11px;color:#64748b;">Available</span></div>
-  <div class="slot"><span style="font-size:13px;font-weight:600;color:#cbd5e1;">Weekend • 10:30 AM</span><span style="font-size:11px;color:#64748b;">Available</span></div>
-  <div class="cta">Confirm Priority Slot →</div>
-</body>
-</html>`,
-
-      fitness: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{business}} — Client Hub</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0f17; color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding: 24px 18px 44px; min-height: 1120px;
-    }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .badge { padding: 4px 10px; border-radius: 999px; background: {{color}}; color: #fff; font-size: 10px; font-weight: 800; }
-    .card { background: #131926; border: 1px solid #1f293d; border-radius: 18px; padding: 16px; margin-bottom: 16px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .stat { background: #0b0f17; border-radius: 12px; padding: 12px 6px; text-align: center; }
-    .sv { font-size: 17px; font-weight: 800; color: {{color}}; }
-    .sl { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-    .row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 12px; background: #0b0f17; border-radius: 12px; margin-top: 8px; border-left: 3px solid {{color}};
-    }
-    .cta {
-      margin-top: 18px; background: {{color}}; color: #fff; text-align: center;
-      padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 800;
-    }
-  </style>
-</head>
-<body>
-  <div class="top">
-    <div>
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:{{color}};">12-Week Transformation Hub</div>
-      <div style="font-size:20px;font-weight:800;margin-top:2px;">{{business}}</div>
-    </div>
-    <div class="badge">DAY 24 STREAK</div>
-  </div>
-  <div class="card">
-    <div style="font-size:12px;color:#cbd5e1;">Head Coach: <strong style="color:#fff;">{{owner}}</strong></div>
-    <div class="stats">
-      <div class="stat"><div class="sv">74.2</div><div class="sl">Weight (kg)</div></div>
-      <div class="stat"><div class="sv">155g</div><div class="sl">Protein Hit</div></div>
-      <div class="stat"><div class="sv">9.4k</div><div class="sl">Daily Steps</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <div style="font-size:14px;font-weight:800;margin-bottom:6px;">Today: Upper Body Push</div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Incline Dumbbell Press</span><span style="font-size:12px;color:#94a3b8;">4 × 10</span></div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Overhead Shoulder Press</span><span style="font-size:12px;color:#94a3b8;">3 × 12</span></div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Cable Lateral Raises</span><span style="font-size:12px;color:#94a3b8;">4 × 15</span></div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Tricep Rope Pushdowns</span><span style="font-size:12px;color:#94a3b8;">3 × 15</span></div>
-  </div>
-  <div class="card">
-    <div style="font-size:14px;font-weight:800;margin-bottom:6px;">Daily Meal Check-In</div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Meal 1 • High-Protein Oats</span><span style="font-size:11px;font-weight:800;color:{{color}};">LOGGED</span></div>
-    <div class="row"><span style="font-size:12px;font-weight:600;">Meal 2 • Grilled Paneer Bowl</span><span style="font-size:11px;font-weight:800;color:{{color}};">LOGGED</span></div>
-    <div class="row" style="border-left-color:#334155;"><span style="font-size:12px;color:#94a3b8;">Meal 3 • Post-Workout Dinner</span><span style="font-size:11px;color:#64748b;">+ TAP</span></div>
-  </div>
-  <div class="cta">Submit Check-In to {{owner}} →</div>
-</body>
-</html>`,
-
-      landing: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{business}} — Official Portal</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0f17; color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding: 36px 24px 56px; min-height: 1080px;
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 40px; }
-    .hero { max-width: 760px; margin: 0 auto 40px; text-align: center; }
-    h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin-bottom: 14px; }
-    p { font-size: 16px; color: #94a3b8; line-height: 1.6; margin-bottom: 24px; }
-    .btn { display: inline-block; background: {{color}}; color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 800; font-size: 14px; }
-    .grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .box { background: #131926; border: 1px solid #1f293d; border-radius: 16px; padding: 20px; }
-  </style>
-</head>
-<body>
-  <div class="nav">
-    <div style="font-size:18px;font-weight:800;">{{business}}</div>
-    <div class="btn" style="padding:9px 16px;font-size:12px;">Book Now</div>
-  </div>
-  <div class="hero">
-    <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);color:{{color}};font-size:11px;font-weight:700;margin-bottom:14px;">Presented by {{owner}}</div>
-    <h1>Turn Visitors Into Booked Clients Automatically</h1>
-    <p>A fast, custom-branded mobile experience built for {{business}} to qualify leads and confirm bookings in 30 seconds.</p>
-    <div class="btn">Start Interactive Demo →</div>
-  </div>
-  <div class="grid">
-    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">01 / FAST</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">Instant Qualification</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">Filter serious buyers before they hit your WhatsApp desk.</div></div>
-    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">02 / BRANDED</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">100% White-Label</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">Your logo, colors, and brand identity on every screen.</div></div>
-    <div class="box"><div style="font-size:11px;font-weight:800;color:{{color}};margin-bottom:8px;">03 / MOBILE</div><div style="font-size:15px;font-weight:700;margin-bottom:6px;">WhatsApp Native</div><div style="font-size:12px;color:#94a3b8;line-height:1.5;">One-tap booking summaries sent straight to your phone.</div></div>
-  </div>
-</body>
-</html>`
-    };
-
-    const FORMAT_SPECS = {
-      '9:16-fast': { outW: 540, outH: 960, logicalW: 390, logicalH: 720, isMobile: true },
-      '9:16-hd':   { outW: 720, outH: 1280, logicalW: 390, logicalH: 720, isMobile: true },
-      '16:9':      { outW: 1280, outH: 720, logicalW: 1120, logicalH: 630, isMobile: false },
-      '1:1':       { outW: 720, outH: 720, logicalW: 500, logicalH: 500, isMobile: false },
-    };
-
-    /* =========================================================================
-       2. STATE & UTILITIES
-       ========================================================================= */
-
+    // Central Consistent Data Model (Reconciled: W1 79.4 -> W7 74.5 -> W8 74.2 = -0.3 kg vs Wk 7 & -5.2 kg total)
     const state = {
-      mimeInfo: null,
-      isRendering: false,
-      cancelRequested: false,
-      activeRecorder: null,
-      latestVideo: null, // { id, filename, blob, url, ext, mime, sizeBytes, durationSec, business, owner, phone, caption }
-      videoHistory: [],
-      mobileTab: 'setup',
+      brandName: 'Arun Fitness',
+      coachName: 'Coach Arun Kumar',
+      clientName: 'Rohan',
+      startWeight: 79.4,
+      weeklyWeights: [79.4, 78.5, 77.7, 76.9, 76.0, 75.0, 74.5, 74.2],
+      week8Goal: 73.8,
+      weight: 74.2,
+      selectedWorkout: 'Push Strength',
+      selectedAngle: 'front',
+      ghostEnabled: true,
+      anglePhotos: {
+        front: null,
+        side: null,
+        back: null
+      },
+      loggedCount: 3,
+      theme: 'paper'
     };
 
-    // Strict MP4-first MIME priority for WhatsApp compatibility
-    function detectWhatsAppMimeType() {
-      if (typeof MediaRecorder === 'undefined') return null;
-      const priority = [
-        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
-        { mime: 'video/mp4;codecs=avc1',        ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
-        { mime: 'video/mp4;codecs=h264',        ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
-        { mime: 'video/mp4',                    ext: 'mp4', label: 'Native MP4 (WhatsApp Ready)', isMp4: true },
-        { mime: 'video/webm;codecs=vp9',        ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
-        { mime: 'video/webm;codecs=vp8',        ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
-        { mime: 'video/webm',                   ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false },
-      ];
-      for (const item of priority) {
-        try {
-          if (MediaRecorder.isTypeSupported(item.mime)) return item;
-        } catch (_) {}
+    const poseTemplates = {
+      front: {
+        title: 'Upload front relaxed pose',
+        sub: 'Align shoulders and waist with the Week 7 ghost guide for accurate comparison',
+        ghost: `<circle cx="50" cy="18" r="8" /><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" />`,
+        outline: `<circle cx="50" cy="18" r="7.5" /><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
+      },
+      side: {
+        title: 'Upload side profile pose',
+        sub: 'Stand sideways with arms relaxed at your sides to track midsection depth',
+        ghost: `<circle cx="51" cy="18" r="7.5" /><path d="M44 30 C44 27, 58 28, 59 34 L57 57 L58 92 L47 92 L45 60 L43 44 Z" />`,
+        outline: `<circle cx="51" cy="18" r="7" /><path d="M44 30 C44 27, 58 28, 59 34 L57 57 L58 92 L47 92 L45 60 L43 44 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
+      },
+      back: {
+        title: 'Upload back relaxed pose',
+        sub: 'Capture upper back taper and lower-back tightness against the Week 7 guide',
+        ghost: `<circle cx="50" cy="18" r="8" /><path d="M33 32 C33 27, 67 27, 67 32 L71 53 L64 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L36 55 L29 53 Z" />`,
+        outline: `<circle cx="50" cy="18" r="7.5" /><path d="M33 32 C33 27, 67 27, 67 32 L71 53 L64 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L36 55 L29 53 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
       }
-      return { mime: '', ext: 'webm', label: 'WebM Video (Fallback)', isMp4: false };
-    }
+    };
 
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const palette = {
-        info:    'bg-studioCard/95 border-studioBorder text-slate-100',
-        success: 'bg-emerald-950/95 border-waGreen/50 text-emerald-200',
-        warn:    'bg-amber-950/95 border-amber-500/50 text-amber-200',
-        error:   'bg-rose-950/95 border-rose-500/50 text-rose-200',
-      };
-      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl backdrop-blur-md transition-all duration-300 ${palette[type] || palette.info}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-6px)';
-        setTimeout(() => el.remove(), 300);
-      }, 3600);
-    }
+    // DOM References
+    const habitPillsContainer = document.getElementById('habitPills');
+    const habitHeroCount = document.getElementById('habitHeroCount');
+    const habitRingCircle = document.getElementById('habitRingCircle');
+    const habitPercentTag = document.getElementById('habitPercentTag');
+    const habitSubtext = document.getElementById('habitSubtext');
+    const statusBadge = document.getElementById('statusBadge');
+    const submitCheckInBtn = document.getElementById('submitCheckInBtn');
+    const ctaBtnLabel = document.getElementById('ctaBtnLabel');
+    const weightNumberInput = document.getElementById('weightNumberInput');
+    const recentFeedList = document.getElementById('recentFeedList');
+    const sessionCountBadge = document.getElementById('sessionCountBadge');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastText = document.getElementById('toastText');
 
-    // iFrame-safe clipboard copy using document.execCommand('copy')
-    function copyTextSafe(text) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return ok;
-      } catch (_) {
-        return false;
-      }
-    }
+    // 1. Render Interactive SVG Weight Sparkline (Wk 1 to Wk 8)
+    function renderSparkline() {
+      const weights = [...state.weeklyWeights];
+      weights[7] = state.weight;
 
-    function cleanWhatsAppPhone(raw) {
-      let digits = String(raw || '').replace(/\D/g, '');
-      if (digits.length === 10) digits = '91' + digits;
-      return digits;
-    }
+      const minW = Math.min(...weights, state.week8Goal) - 0.5;
+      const maxW = Math.max(...weights) + 0.5;
+      const width = 320;
+      const padX = 18;
+      const topY = 14;
+      const bottomY = 52;
 
-    function slugify(str) {
-      return (str || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'demo';
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function compileTokens(template, data) {
-      return String(template || '')
-        .replace(/\{\{business\}\}/gi, data.business || 'Your Business')
-        .replace(/\{\{owner\}\}/gi, data.owner || 'Team')
-        .replace(/\{\{color\}\}/gi, data.color || '#10b981');
-    }
-
-    function getQuickData() {
-      return {
-        business: document.getElementById('qpBusiness').value.trim() || 'Your Business',
-        owner: document.getElementById('qpOwner').value.trim() || 'Team',
-        phone: document.getElementById('qpPhone').value.trim(),
-        color: document.getElementById('qpColor').value || '#10b981',
-      };
-    }
-
-    function getVideoSettings() {
-      const fmtKey = document.getElementById('selectFormat').value;
-      return {
-        fmtKey,
-        spec: FORMAT_SPECS[fmtKey] || FORMAT_SPECS['9:16-fast'],
-        motion: document.getElementById('selectMotion').value,
-        framing: document.getElementById('selectFraming').value,
-        duration: Number(document.getElementById('rangeDuration').value) || 8,
-        topPill: document.getElementById('inputTopPill').value.trim(),
-      };
-    }
-
-    function triggerBlobDownload(url, filename) {
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    /* =========================================================================
-       3. MOBILE TAB NAVIGATION & LIVE PREVIEW
-       ========================================================================= */
-
-    function switchMobileTab(tab) {
-      state.mobileTab = tab;
-      const paneSetup = document.getElementById('paneSetup');
-      const paneVideo = document.getElementById('paneVideo');
-      const paneBatch = document.getElementById('paneBatch');
-
-      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-mob-tab') === tab;
-        btn.className = active
-          ? 'mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-brandIndigo text-white shadow-sm transition'
-          : 'mob-tab-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+      const coords = weights.map((w, idx) => {
+        const x = padX + (idx / (weights.length - 1)) * (width - padX * 2);
+        const norm = (w - minW) / (maxW - minW || 1);
+        const y = bottomY - norm * (bottomY - topY);
+        return { x: +x.toFixed(1), y: +y.toFixed(1), w, wk: idx + 1 };
       });
 
-      if (window.innerWidth < 900) {
-        paneSetup.classList.toggle('hidden', tab !== 'setup');
-        paneVideo.classList.toggle('hidden', tab === 'setup');
-        // Inside paneVideo, toggle batch vs video elements cleanly on mobile
-        const sharePanel = document.getElementById('shareReadyPanel');
-        const previewCard = document.getElementById('livePreviewWrap').closest('.bg-studioCard');
-        const desktopBtnCard = document.getElementById('btnRenderDesktop').closest('.bg-studioCard');
+      const lineD = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`).join(' ');
+      const areaD = `${lineD} L ${coords[coords.length - 1].x} 60 L ${coords[0].x} 60 Z`;
 
-        if (tab === 'batch') {
-          paneBatch.classList.remove('hidden');
-          paneBatch.classList.add('flex');
-          previewCard.classList.add('hidden');
-          sharePanel.classList.add('hidden');
-          desktopBtnCard.classList.add('hidden');
-        } else if (tab === 'video') {
-          paneBatch.classList.add('hidden');
-          paneBatch.classList.remove('flex');
-          previewCard.classList.remove('hidden');
-          desktopBtnCard.classList.remove('hidden');
-          if (state.latestVideo) sharePanel.classList.remove('hidden');
-        }
-      }
-    }
+      document.getElementById('sparklineLine').setAttribute('d', lineD);
+      document.getElementById('sparklineArea').setAttribute('d', areaD);
 
-    function updatePreview() {
-      const data = getQuickData();
-      const s = getVideoSettings();
-      document.getElementById('qpColorHex').textContent = data.color;
-      document.getElementById('settingsSummary').textContent = `${s.spec.outW}×${s.spec.outH} • ${s.duration}s`;
-      document.getElementById('durationValue').textContent = `${s.duration} seconds`;
+      const pointsGroup = document.getElementById('sparklinePoints');
+      pointsGroup.innerHTML = coords
+        .map((pt, idx) => {
+          const isLast = idx === coords.length - 1;
+          const isFirst = idx === 0;
+          const label = isFirst ? `${pt.w.toFixed(1)}` : isLast ? `${pt.w.toFixed(1)} kg` : '';
+          return `
+            <g>
+              <circle cx="${pt.x}" cy="${pt.y}" r="${isLast ? 4.4 : 2.6}" fill="${isLast ? 'var(--accent-primary)' : 'var(--bg-card)'}" stroke="var(--accent-primary)" stroke-width="${isLast ? 2 : 1.7}" />
+              <text x="${pt.x}" y="71" text-anchor="middle" font-size="10" font-weight="${isLast ? '700' : '600'}" fill="${isLast ? 'var(--accent-dark-text)' : 'var(--text-muted)'}">W${pt.wk}</text>
+              ${label ? `<text x="${isLast ? pt.x - 6 : pt.x + 8}" y="${Math.max(10, pt.y - 7)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">${label}</text>` : ''}
+            </g>
+          `;
+        })
+        .join('');
 
-      const rawHtml = document.getElementById('htmlEditor').value;
-      const compiled = compileTokens(rawHtml, data);
+      // Sync -5.2 kg Hero Numeral & Range Label
+      const diffFromStart = +(state.weight - state.startWeight).toFixed(1);
+      const heroDeltaNumEl = document.getElementById('heroTotalDeltaNum');
+      const heroDeltaUnitEl = document.getElementById('heroTotalDeltaUnit');
 
-      // Update Preview Frame
-      const backdrop = document.getElementById('previewBackdrop');
-      const frame = document.getElementById('previewFrame');
-      const notch = document.getElementById('previewNotch');
-      const pill = document.getElementById('previewTopPill');
-
-      const pillText = compileTokens(s.topPill, data);
-      if (pillText && s.framing === 'mockup') {
-        pill.textContent = pillText;
-        pill.classList.remove('hidden');
+      if (diffFromStart <= 0) {
+        heroDeltaNumEl.textContent = `-${Math.abs(diffFromStart).toFixed(1)}`;
+        heroDeltaUnitEl.textContent = 'kg lost';
       } else {
-        pill.classList.add('hidden');
+        heroDeltaNumEl.textContent = `+${diffFromStart.toFixed(1)}`;
+        heroDeltaUnitEl.textContent = 'kg gained';
       }
 
-      if (s.framing === 'fullscreen') {
-        backdrop.style.background = 'transparent';
-        backdrop.className = 'p-0 rounded-2xl flex flex-col items-center justify-center transition-all duration-300';
-        notch.classList.add('hidden');
-        if (s.fmtKey === '16:9') {
-          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-full max-w-[440px] h-[248px] overflow-hidden';
-        } else if (s.fmtKey === '1:1') {
-          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-[300px] h-[300px] overflow-hidden';
-        } else {
-          frame.className = 'relative bg-black rounded-xl p-0 border border-studioBorder w-[240px] h-[426px] overflow-hidden';
-        }
+      document.getElementById('sparklineRangeText').textContent = `${state.startWeight.toFixed(1)} → ${state.weight.toFixed(1)} kg`;
+      document.getElementById('compareWeightMirror').textContent = state.weight.toFixed(1);
+    }
+
+    // 2. Sync Weight Math, Last Week Comparison (74.5 kg), & Full-Width Weekly Goal
+    function syncWeightUI() {
+      weightNumberInput.value = state.weight.toFixed(1);
+      const lastWeekWeight = state.weeklyWeights[6]; // 74.5 kg
+      const changeFromLastWeek = +(state.weight - lastWeekWeight).toFixed(1);
+
+      const wk7Badge = document.getElementById('weeklyDeltaPill');
+      if (changeFromLastWeek <= 0) {
+        wk7Badge.textContent = `-${Math.abs(changeFromLastWeek).toFixed(1)} kg vs wk 7`;
+        document.getElementById('weightComparisonLine').innerHTML =
+          `Down <strong class="font-semibold" style="color: var(--accent-dark-text);">${Math.abs(changeFromLastWeek).toFixed(1)} kg</strong> from last week (${lastWeekWeight.toFixed(1)} kg)`;
       } else {
-        backdrop.style.background = 'linear-gradient(135deg, #1e1b4b, #312e81, #0b0f17)';
-        backdrop.className = 'p-4 sm:p-5 rounded-3xl flex flex-col items-center justify-center shadow-2xl transition-all duration-300';
-        if (s.fmtKey === '16:9') {
-          notch.classList.add('hidden');
-          frame.className = 'relative bg-slate-900 rounded-2xl p-2 border-2 border-slate-700 shadow-2xl w-full max-w-[420px] h-[236px]';
-        } else if (s.fmtKey === '1:1') {
-          notch.classList.add('hidden');
-          frame.className = 'relative bg-slate-900 rounded-2xl p-2 border-2 border-slate-700 shadow-2xl w-[280px] h-[280px]';
-        } else {
-          notch.classList.remove('hidden');
-          frame.className = 'relative bg-slate-900 rounded-[2.2rem] p-2.5 border-[3px] border-slate-700 shadow-2xl w-[244px] h-[432px]';
-        }
+        wk7Badge.textContent = `+${changeFromLastWeek.toFixed(1)} kg vs wk 7`;
+        document.getElementById('weightComparisonLine').innerHTML =
+          `Up <strong class="font-semibold text-[var(--text-primary)]">${changeFromLastWeek.toFixed(1)} kg</strong> from last week (${lastWeekWeight.toFixed(1)} kg)`;
       }
 
-      document.getElementById('livePreviewIframe').srcdoc =
-        compiled || '<body style="background:#0b0f17;color:#64748b;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:13px;">Paste HTML code to preview</body>';
-    }
-
-    /* =========================================================================
-       4. BULLETPROOF HTML-TO-VIDEO ENGINE
-       ========================================================================= */
-
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    async function mountOffscreenIframe(html, logicalW, logicalH) {
-      const iframe = document.createElement('iframe');
-      iframe.style.position = 'fixed';
-      iframe.style.left = '-10000px';
-      iframe.style.top = '0';
-      iframe.style.width = `${logicalW}px`;
-      iframe.style.height = `${logicalH}px`;
-      iframe.style.border = '0';
-      iframe.style.opacity = '0';
-      iframe.style.pointerEvents = 'none';
-      document.body.appendChild(iframe);
-
-      await new Promise((resolve) => {
-        iframe.onload = () => resolve();
-        iframe.srcdoc = html;
-        setTimeout(resolve, 1800);
-      });
-
-      await new Promise(r => setTimeout(r, 250));
-      return iframe;
-    }
-
-    function createCleanCanvasFallback(data, width, height) {
-      const off = document.createElement('canvas');
-      off.width = width;
-      off.height = height;
-      const ctx = off.getContext('2d');
-
-      const g = ctx.createLinearGradient(0, 0, 0, height);
-      g.addColorStop(0, '#131926');
-      g.addColorStop(1, '#0b0f17');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.fillStyle = data.color || '#10b981';
-      roundRect(ctx, 24, 40, 140, 30, 15);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('INTERACTIVE DEMO', 38, 60);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 28px Inter, sans-serif';
-      ctx.fillText(data.business || 'Custom Web App', 24, 112);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 14px Inter, sans-serif';
-      ctx.fillText(`Prepared for ${data.owner || 'Team'}`, 24, 138);
-
-      const cards = ['Instant Client Self-Assessment', 'Custom Branded Mobile Experience', 'Direct WhatsApp Slot Confirmation'];
-      cards.forEach((title, idx) => {
-        const y = 180 + idx * 130;
-        ctx.fillStyle = '#131926';
-        ctx.strokeStyle = idx === 0 ? (data.color || '#10b981') : '#1f293d';
-        ctx.lineWidth = 2;
-        roundRect(ctx, 24, y, width - 48, 106, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 16px Inter, sans-serif';
-        ctx.fillText(title, 42, y + 46);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '13px Inter, sans-serif';
-        ctx.fillText(`Tailored for ${data.business}`, 42, y + 74);
-      });
-
-      ctx.fillStyle = data.color || '#10b981';
-      roundRect(ctx, 24, height - 110, width - 48, 54, 16);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 16px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`Get Started →`, width / 2, height - 77);
-      ctx.textAlign = 'left';
-
-      return off;
-    }
-
-    async function captureFullPageCanvas(iframe, logicalW, fullH, data) {
-      const doc = iframe.contentDocument;
-      if (typeof window.html2canvas === 'function' && doc && doc.body) {
-        const bg = getComputedStyle(doc.body).backgroundColor || '#0b0f17';
-        try {
-          const snapped = await window.html2canvas(doc.body, {
-            scale: 1.5,
-            useCORS: true,
-            allowTaint: false,
-            logging: false,
-            width: logicalW,
-            windowWidth: logicalW,
-            height: fullH,
-            windowHeight: fullH,
-            backgroundColor: bg === 'rgba(0, 0, 0, 0)' ? '#0b0f17' : bg,
-          });
-          // Verify untainted so MediaRecorder captureStream never fails
-          snapped.getContext('2d').getImageData(0, 0, 1, 1);
-          return snapped;
-        } catch (err1) {
-          console.warn('html2canvas pass 1 failed, retrying without external images:', err1);
-          try {
-            const snapped2 = await window.html2canvas(doc.body, {
-              scale: 1.5,
-              useCORS: false,
-              allowTaint: false,
-              logging: false,
-              width: logicalW,
-              windowWidth: logicalW,
-              height: fullH,
-              windowHeight: fullH,
-              backgroundColor: bg === 'rgba(0, 0, 0, 0)' ? '#0b0f17' : bg,
-              ignoreElements: (el) => el.tagName === 'IMG' && /^https?:\/\//i.test(el.getAttribute('src') || ''),
-            });
-            return snapped2;
-          } catch (err2) {
-            console.warn('html2canvas pass 2 failed, using clean Canvas fallback:', err2);
-          }
-        }
-      }
-      showToast('Used clean fallback renderer for untrusted external assets.', 'warn');
-      return createCleanCanvasFallback(data, logicalW, Math.max(fullH, 900));
-    }
-
-    function drawVideoFrame(ctx, snapshot, settings, data, scrollY) {
-      const { outW, outH, isMobile } = settings.spec;
-      const isMockup = settings.framing === 'mockup';
-
-      ctx.clearRect(0, 0, outW, outH);
-
-      if (!isMockup) {
-        ctx.fillStyle = '#0b0f17';
-        ctx.fillRect(0, 0, outW, outH);
-        const scaleX = outW / snapshot.width;
-        ctx.drawImage(snapshot, 0, -scrollY * scaleX, outW, snapshot.height * scaleX);
-        return;
+      // Full-Width Wrapping Weekly Goal Copy
+      const leftToGoal = +(state.weight - state.week8Goal).toFixed(1);
+      const stakesTextEl = document.getElementById('weeklyStakesText');
+      if (leftToGoal <= 0) {
+        stakesTextEl.textContent = `Week 8 goal of ${state.week8Goal.toFixed(1)} kg unlocked! Ahead by ${Math.abs(leftToGoal).toFixed(1)} kg.`;
+      } else {
+        stakesTextEl.textContent = `${leftToGoal.toFixed(1)} kg left to hit Week 8 goal of ${state.week8Goal.toFixed(1)} kg.`;
       }
 
-      // Studio Gradient Backdrop
-      const grad = ctx.createLinearGradient(0, 0, outW, outH);
-      grad.addColorStop(0, '#1e1b4b');
-      grad.addColorStop(0.55, '#131926');
-      grad.addColorStop(1, '#0b0f17');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, outW, outH);
-
-      const pillText = compileTokens(settings.topPill, data);
-      const hasPill = Boolean(pillText);
-
-      const topPad = hasPill ? (isMobile ? Math.round(outH * 0.115) : 82) : (isMobile ? Math.round(outH * 0.065) : 44);
-      const bottomPad = isMobile ? Math.round(outH * 0.065) : 44;
-      const sidePad = isMobile ? Math.round(outW * 0.10) : 72;
-
-      const frameW = outW - sidePad * 2;
-      const frameH = outH - topPad - bottomPad;
-      const frameX = sidePad;
-      const frameY = topPad;
-      const radius = isMobile ? 34 : 18;
-
-      // Top Caption Pill
-      if (hasPill) {
-        ctx.font = `700 ${isMobile ? 18 : 20}px Inter, sans-serif`;
-        const tw = ctx.measureText(pillText).width;
-        const pw = Math.min(outW - 48, tw + 44);
-        const ph = 38;
-        const px = (outW - pw) / 2;
-        const py = Math.max(16, (topPad - ph) / 2 - 2);
-
-        ctx.fillStyle = 'rgba(11, 15, 23, 0.85)';
-        ctx.strokeStyle = data.color || '#6366f1';
-        ctx.lineWidth = 2;
-        roundRect(ctx, px, py, pw, ph, 19);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(pillText, outW / 2, py + ph / 2 + 1);
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-      }
-
-      // Phone / Desktop Frame
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.65)';
-      ctx.shadowBlur = 36;
-      ctx.shadowOffsetY = 16;
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 4;
-      roundRect(ctx, frameX - 10, frameY - 10, frameW + 20, frameH + 20, radius + 6);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Clipped Page Content
-      ctx.save();
-      roundRect(ctx, frameX, frameY, frameW, frameH, radius);
-      ctx.clip();
-
-      ctx.fillStyle = '#0b0f17';
-      ctx.fillRect(frameX, frameY, frameW, frameH);
-
-      const scaleX = frameW / snapshot.width;
-      ctx.drawImage(snapshot, frameX, frameY - scrollY * scaleX, frameW, snapshot.height * scaleX);
-      ctx.restore();
-
-      // Dynamic Island for mobile portrait
-      if (isMobile) {
-        ctx.fillStyle = '#000000';
-        roundRect(ctx, outW / 2 - 42, frameY + 10, 84, 18, 9);
-        ctx.fill();
-      }
+      renderSparkline();
     }
 
-    async function renderSingleVideo(rawHtml, data, batchPrefix = '') {
-      if (!rawHtml || !rawHtml.trim()) {
-        showToast('Paste or upload HTML code first.', 'warn');
-        return null;
-      }
-      if (!state.mimeInfo) {
-        showToast('MediaRecorder is not supported in this browser.', 'error');
-        return null;
-      }
-
-      const settings = getVideoSettings();
-      const { outW, outH, logicalW, logicalH, isMobile } = settings.spec;
-      const compiledHtml = compileTokens(rawHtml, data);
-
-      const canvas = document.getElementById('recordingCanvas');
-      canvas.width = outW;
-      canvas.height = outH;
-      const ctx = canvas.getContext('2d');
-
-      setProgress(8, `${batchPrefix}Preparing HTML viewport...`, 0);
-      const iframe = await mountOffscreenIframe(compiledHtml, logicalW, logicalH);
-
-      try {
-        const doc = iframe.contentDocument;
-        const fullH = Math.max(
-          doc && doc.body ? doc.body.scrollHeight : logicalH,
-          doc && doc.documentElement ? doc.documentElement.scrollHeight : logicalH,
-          logicalH
-        );
-        iframe.style.height = `${fullH}px`;
-        await new Promise(r => setTimeout(r, 100));
-
-        setProgress(18, `${batchPrefix}Capturing HTML snapshot...`, 0);
-        const snapshot = await captureFullPageCanvas(iframe, logicalW, fullH, data);
-
-        // Compute max scroll in snapshot coordinates
-        const isMockup = settings.framing === 'mockup';
-        const pillText = compileTokens(settings.topPill, data);
-        const topPad = pillText ? (isMobile ? Math.round(outH * 0.115) : 82) : (isMobile ? Math.round(outH * 0.065) : 44);
-        const bottomPad = isMobile ? Math.round(outH * 0.065) : 44;
-        const sidePad = isMobile ? Math.round(outW * 0.10) : 72;
-
-        const visibleW = isMockup ? (outW - sidePad * 2) : outW;
-        const visibleH = isMockup ? (outH - topPad - bottomPad) : outH;
-        const scaleX = visibleW / snapshot.width;
-        const maxScrollPx = Math.max(0, snapshot.height - (visibleH / scaleX));
-
-        const stream = canvas.captureStream(30);
-        const recOpts = state.mimeInfo.mime
-          ? { mimeType: state.mimeInfo.mime, videoBitsPerSecond: 2500000 }
-          : { videoBitsPerSecond: 2500000 };
-        const recorder = new MediaRecorder(stream, recOpts);
-        state.activeRecorder = recorder;
-
-        const chunks = [];
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
-        const donePromise = new Promise((resolve) => {
-          recorder.onstop = () => resolve(new Blob(chunks, { type: state.mimeInfo.mime || 'video/webm' }));
-        });
-
-        recorder.start(150);
-        const durationMs = settings.duration * 1000;
-        const holdMs = Math.min(900, durationMs * 0.16);
-        const startTime = performance.now();
-
-        await new Promise((resolve) => {
-          function tick(now) {
-            if (state.cancelRequested) {
-              resolve();
-              return;
-            }
-            const elapsed = now - startTime;
-            const progress = Math.min(1, elapsed / durationMs);
-
-            let scrollY = 0;
-            if (settings.motion === 'scroll' && maxScrollPx > 0) {
-              if (elapsed <= holdMs) scrollY = 0;
-              else if (elapsed >= durationMs - holdMs) scrollY = maxScrollPx;
-              else {
-                const t = (elapsed - holdMs) / Math.max(1, durationMs - holdMs * 2);
-                scrollY = easeInOutCubic(t) * maxScrollPx;
-              }
-            } else if (settings.motion === 'bounce' && maxScrollPx > 0) {
-              if (elapsed <= holdMs || elapsed >= durationMs - holdMs) scrollY = 0;
-              else {
-                const t = (elapsed - holdMs) / Math.max(1, durationMs - holdMs * 2);
-                const wave = t < 0.5 ? easeInOutCubic(t * 2) : easeInOutCubic((1 - t) * 2);
-                scrollY = wave * maxScrollPx;
-              }
-            }
-
-            drawVideoFrame(ctx, snapshot, settings, data, scrollY);
-            const pct = Math.min(99, Math.round(progress * 100));
-            setProgress(pct, `${batchPrefix}Recording ${data.business}...`, elapsed / 1000);
-
-            if (progress < 1) requestAnimationFrame(tick);
-            else resolve();
-          }
-          requestAnimationFrame(tick);
-        });
-
-        if (recorder.state !== 'inactive') recorder.stop();
-        state.activeRecorder = null;
-
-        const blob = await donePromise;
-        if (state.cancelRequested) return null;
-
-        const filename = `${slugify(data.business)}-demo.${state.mimeInfo.ext}`;
-        const url = URL.createObjectURL(blob);
-        const rawCaption = document.getElementById('waCaptionInput').value;
-        const compiledCaption = compileTokens(rawCaption, data);
-
-        const videoItem = {
-          id: 'vid-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          filename,
-          blob,
-          url,
-          ext: state.mimeInfo.ext,
-          mime: state.mimeInfo.mime || 'video/webm',
-          sizeBytes: blob.size,
-          durationSec: settings.duration,
-          business: data.business,
-          owner: data.owner,
-          phone: data.phone,
-          caption: compiledCaption,
-        };
-
-        state.latestVideo = videoItem;
-        state.videoHistory.unshift(videoItem);
-        renderHistoryTray();
-        showShareReadyPanel(videoItem);
-
-        return videoItem;
-      } finally {
-        iframe.remove();
-      }
-    }
-
-    function setProgress(pct, text, elapsedSec) {
-      document.getElementById('progressBarFill').style.width = `${pct}%`;
-      document.getElementById('progressStatusText').textContent = text;
-      document.getElementById('progressElapsedText').textContent = `${pct}% • ${elapsedSec.toFixed(1)}s`;
-    }
-
-    function setRenderingUI(active) {
-      state.isRendering = active;
-      document.getElementById('btnRenderDesktop').disabled = active;
-      document.getElementById('btnRenderMobile').disabled = active;
-      document.getElementById('btnBatchRenderAll').disabled = active;
-      document.getElementById('renderProgressBox').classList.toggle('hidden', !active);
-      document.getElementById('livePreviewWrap').classList.toggle('hidden', active);
-      document.getElementById('recordingCanvasWrap').classList.toggle('hidden', !active);
-      document.getElementById('stageTitle').textContent = active ? 'Recording Video...' : 'Live HTML Preview';
-      document.getElementById('stageSubtitle').textContent = active ? 'Live Canvas Feed' : 'Real-time compiled view';
-
-      if (active && window.innerWidth < 900) {
-        switchMobileTab('video');
-      }
-    }
-
-    /* =========================================================================
-       5. MOBILE DOWNLOAD & DIRECT WHATSAPP SHARE ACTIONS
-       ========================================================================= */
-
-    function showShareReadyPanel(videoItem) {
-      const panel = document.getElementById('shareReadyPanel');
-      panel.classList.remove('hidden');
-
-      const mb = (videoItem.sizeBytes / (1024 * 1024)).toFixed(2);
-      document.getElementById('readyFileBadge').textContent = `${videoItem.ext.toUpperCase()} • ${mb} MB • ${videoItem.durationSec}s`;
-
-      const player = document.getElementById('readyVideoPlayer');
-      player.src = videoItem.url;
-      player.load();
-
-      document.getElementById('waTargetPhone').value = videoItem.phone || document.getElementById('qpPhone').value;
-
-      if (window.innerWidth < 900) {
-        switchMobileTab('video');
-        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-      }
-    }
-
-    function buildWaLink(phone, caption) {
-      const clean = cleanWhatsAppPhone(phone);
-      const enc = encodeURIComponent(caption || '');
-      return clean ? `https://wa.me/${clean}?text=${enc}` : `https://wa.me/?text=${enc}`;
-    }
-
-    async function shareVideoViaWhatsApp(videoItem, overridePhone = null, overrideCaption = null) {
-      if (!videoItem) return;
-      const phone = overridePhone !== null ? overridePhone : document.getElementById('waTargetPhone').value;
-      const rawCap = overrideCaption !== null ? overrideCaption : document.getElementById('waCaptionInput').value;
-      const caption = compileTokens(rawCap, { business: videoItem.business, owner: videoItem.owner, color: '#10b981' });
-
-      // Copy caption first so user can paste if WhatsApp strips shared text
-      copyTextSafe(caption);
-
-      try {
-        const file = new File([videoItem.blob], videoItem.filename, { type: videoItem.mime });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          showToast('Caption copied! Pick WhatsApp in the share sheet.', 'success');
-          await navigator.share({
-            files: [file],
-            title: videoItem.filename,
-            text: caption,
-          });
-          return;
-        }
-      } catch (err) {
-        if (err && err.name === 'AbortError') {
-          showToast('Share cancelled.', 'info');
-          return;
-        }
-        console.warn('Web Share API file share unavailable, falling back to Desktop flow:', err);
-      }
-
-      // Desktop fallback: download video + open wa.me in new tab
-      triggerBlobDownload(videoItem.url, videoItem.filename);
-      const waUrl = buildWaLink(phone, caption);
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast('Video downloaded! Drag & drop it into the WhatsApp chat that just opened.', 'success');
-    }
-
-    function renderHistoryTray() {
-      const count = state.videoHistory.length;
-      document.getElementById('historyCountBadge').textContent = `${count} ${count === 1 ? 'video' : 'videos'}`;
-      document.getElementById('mobBatchCount').textContent = count;
-
-      const tray = document.getElementById('videoHistoryTray');
-      tray.innerHTML = '';
-
-      if (count === 0) {
-        tray.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Every rendered video will appear here with Play, Download, Direct WhatsApp Share, and wa.me Chat buttons.</p>`;
-        return;
-      }
-
-      state.videoHistory.forEach((v) => {
-        const mb = (v.sizeBytes / (1024 * 1024)).toFixed(2);
-        const card = document.createElement('div');
-        card.className = 'p-3 rounded-xl bg-studioBg border border-studioBorder space-y-2.5';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${escapeHtml(v.business)}</div>
-              <div class="text-[11px] text-slate-400 font-mono">${v.ext.toUpperCase()} • ${mb} MB • ${v.durationSec}s</div>
-            </div>
-            <button data-act="dl" class="px-2.5 py-1.5 rounded-lg bg-brandIndigo hover:bg-indigo-500 text-white text-[11px] font-bold shrink-0 transition">Download</button>
-          </div>
-          <video src="${v.url}" controls playsinline muted class="w-full max-h-[200px] rounded-lg bg-black object-contain"></video>
-          <div class="grid grid-cols-2 gap-2">
-            <button data-act="share" class="py-2 px-2.5 rounded-lg bg-waGreen hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold transition">Direct WhatsApp Share</button>
-            <button data-act="wame" class="py-2 px-2.5 rounded-lg bg-studioCard hover:bg-slate-800 border border-waGreen/40 text-emerald-300 text-[11px] font-bold transition">Open wa.me Chat</button>
-          </div>
-        `;
-
-        card.querySelector('[data-act="dl"]').addEventListener('click', () => {
-          triggerBlobDownload(v.url, v.filename);
-          showToast(`Downloading ${v.filename}`, 'success');
-        });
-        card.querySelector('[data-act="share"]').addEventListener('click', () => {
-          shareVideoViaWhatsApp(v, v.phone, v.caption);
-        });
-        card.querySelector('[data-act="wame"]').addEventListener('click', () => {
-          const url = buildWaLink(v.phone, v.caption);
-          window.open(url, '_blank', 'noopener,noreferrer');
-        });
-
-        tray.appendChild(card);
-      });
-    }
-
-    /* =========================================================================
-       6. EVENT LISTENERS
-       ========================================================================= */
-
-    // Mobile Tabs
-    document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchMobileTab(btn.getAttribute('data-mob-tab')));
+    document.getElementById('weightMinusBtn').addEventListener('click', () => {
+      state.weight = Math.max(35, +(state.weight - 0.1).toFixed(1));
+      syncWeightUI();
     });
 
-    // Quick Personalize & Settings live preview
-    ['qpBusiness', 'qpOwner', 'qpPhone', 'qpColor', 'selectFormat', 'selectMotion', 'selectFraming', 'rangeDuration', 'inputTopPill'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', () => {
-        if (id === 'qpPhone') document.getElementById('waTargetPhone').value = el.value;
-        updatePreview();
+    document.getElementById('weightPlusBtn').addEventListener('click', () => {
+      state.weight = Math.min(220, +(state.weight + 0.1).toFixed(1));
+      syncWeightUI();
+    });
+
+    weightNumberInput.addEventListener('change', () => {
+      const parsed = parseFloat(weightNumberInput.value);
+      if (!isNaN(parsed) && parsed >= 35 && parsed <= 220) {
+        state.weight = +parsed.toFixed(1);
+      }
+      syncWeightUI();
+    });
+
+    // 3. Habit Toggles, 48px Hero Counter, SVG Ring, Status Pill, & Sticky CTA
+    function syncHabitAndCtaState() {
+      const pills = habitPillsContainer.querySelectorAll('.tactile-habit');
+      const total = pills.length;
+      const done = habitPillsContainer.querySelectorAll('.tactile-habit.active').length;
+      const pct = Math.round((done / total) * 100);
+
+      // Update 48px Hero Counter ("3/6")
+      habitHeroCount.textContent = `${done}/${total}`;
+
+      // SVG Ring circumference = 2 * PI * 16 = 100.53
+      const circumference = 100.53;
+      const offset = circumference - (done / total) * circumference;
+      habitRingCircle.style.strokeDashoffset = offset.toFixed(2);
+      habitPercentTag.textContent = `${pct}%`;
+
+      const remaining = total - done;
+      habitSubtext.textContent =
+        remaining === 0 ? 'All 6 habits completed today' : `Tap to check off · ${remaining} left for 100%`;
+
+      // Status Pill (Sole uppercase tier)
+      if (done === total) {
+        statusBadge.textContent = 'On track';
+        statusBadge.style.backgroundColor = 'var(--accent-tint)';
+        statusBadge.style.color = 'var(--accent-dark-text)';
+      } else {
+        statusBadge.textContent = 'In progress';
+        statusBadge.style.backgroundColor = 'var(--amber-tint)';
+        statusBadge.style.color = 'var(--amber-text)';
+      }
+
+      // Sticky Bottom CTA Label
+      ctaBtnLabel.textContent = `Submit check-in · ${done}/${total} habits`;
+    }
+
+    habitPillsContainer.addEventListener('click', (e) => {
+      const pill = e.target.closest('.tactile-habit');
+      if (!pill) return;
+      pill.classList.toggle('active');
+      syncHabitAndCtaState();
+    });
+
+    // 4. Workout Split Single-Select
+    document.getElementById('workoutPills').addEventListener('click', (e) => {
+      const pill = e.target.closest('.workout-pill');
+      if (!pill) return;
+      document.querySelectorAll('#workoutPills .workout-pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      state.selectedWorkout = pill.getAttribute('data-workout');
+    });
+
+    // 5. Guided Physique Photo Upload (Front / Side / Back + Ghost Guide)
+    function renderAngleGuide() {
+      const angle = state.selectedAngle;
+      const tpl = poseTemplates[angle];
+      const existingDataUrl = state.anglePhotos[angle];
+
+      document.querySelectorAll('.angle-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-angle') === angle);
       });
-      el.addEventListener('change', updatePreview);
-    });
 
-    let editorTimer = null;
-    document.getElementById('htmlEditor').addEventListener('input', () => {
-      clearTimeout(editorTimer);
-      editorTimer = setTimeout(updatePreview, 220);
-    });
+      if (existingDataUrl) {
+        document.getElementById('angleUploadedImg').src = existingDataUrl;
+        document.getElementById('angleUploadedView').classList.remove('hidden');
+        document.getElementById('angleGuideView').classList.add('hidden');
+      } else {
+        document.getElementById('angleUploadedView').classList.add('hidden');
+        document.getElementById('angleGuideView').classList.remove('hidden');
+        document.getElementById('ghostOverlaySvg').innerHTML = tpl.ghost;
+        document.getElementById('poseOutlineSvg').innerHTML = tpl.outline;
+        document.getElementById('anglePromptTitle').textContent = tpl.title;
+        document.getElementById('anglePromptSub').textContent = tpl.sub;
+      }
+    }
 
-    // Presets
-    document.querySelectorAll('.preset-btn').forEach(btn => {
+    document.querySelectorAll('.angle-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-preset');
-        const editor = document.getElementById('htmlEditor');
-        if (key === 'clear') {
-          editor.value = '';
-          showToast('Editor cleared — paste your HTML.', 'info');
-        } else if (PRESETS[key]) {
-          editor.value = PRESETS[key];
-          if (key === 'landing') document.getElementById('selectFormat').value = '16:9';
-          else document.getElementById('selectFormat').value = '9:16-fast';
-          showToast(`Loaded ${btn.textContent}`, 'success');
-        }
-        updatePreview();
+        state.selectedAngle = btn.getAttribute('data-angle');
+        renderAngleGuide();
       });
     });
 
-    // Upload .html File
-    document.getElementById('btnUploadHtml').addEventListener('click', () => {
-      document.getElementById('htmlFileInput').click();
+    document.getElementById('toggleGhostBtn').addEventListener('click', () => {
+      state.ghostEnabled = !state.ghostEnabled;
+      const ghostSvg = document.getElementById('ghostOverlaySvg');
+      const toggleText = document.getElementById('ghostToggleText');
+      if (state.ghostEnabled) {
+        ghostSvg.style.opacity = '0.25';
+        toggleText.textContent = 'Week 7 ghost: On';
+      } else {
+        ghostSvg.style.opacity = '0';
+        toggleText.textContent = 'Week 7 ghost: Off';
+      }
     });
-    document.getElementById('htmlFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
+
+    document.getElementById('physiquePhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        document.getElementById('htmlEditor').value = ev.target.result || '';
-        updatePreview();
-        showToast(`Loaded ${file.name}`, 'success');
+        const angle = state.selectedAngle;
+        state.anglePhotos[angle] = ev.target.result;
+        document.getElementById(`angleDot-${angle}`).classList.remove('hidden');
+        renderAngleGuide();
+
+        if (angle === 'front') {
+          const compareImg = document.getElementById('week8CompareImg');
+          compareImg.src = ev.target.result;
+          compareImg.classList.remove('hidden');
+          document.getElementById('week8ComparePlaceholder').classList.add('hidden');
+        }
+        showToast(`${angle.charAt(0).toUpperCase() + angle.slice(1)} pose photo attached`);
       };
-      reader.readAsText(file);
+      reader.readAsDataURL(file);
       e.target.value = '';
     });
 
-    // Paste from Clipboard
-    document.getElementById('btnPasteClipboard').addEventListener('click', async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const txt = await navigator.clipboard.readText();
-          if (txt) {
-            document.getElementById('htmlEditor').value = txt;
-            updatePreview();
-            showToast('Pasted HTML from clipboard!', 'success');
-            return;
-          }
-        }
-        showToast('Tap inside the HTML box and press Paste (Ctrl+V / Long-press).', 'info');
-      } catch (_) {
-        showToast('Clipboard access blocked — long-press inside the HTML box to paste.', 'warn');
-      }
-    });
-
-    // Single Render (Desktop & Mobile buttons)
-    async function handleRenderSingle() {
-      if (state.isRendering) return;
-      state.cancelRequested = false;
-      setRenderingUI(true);
-      try {
-        const res = await renderSingleVideo(document.getElementById('htmlEditor').value, getQuickData());
-        if (res) {
-          showToast(`Video ready: ${res.filename}`, 'success');
-        } else if (state.cancelRequested) {
-          showToast('Recording cancelled.', 'info');
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Render failed. Try "9:16 Mobile Fast" or check HTML.', 'error');
-      } finally {
-        setRenderingUI(false);
-      }
+    // 6. Main Tab Switching & Compare Photos Shortcut
+    function switchMainTab(target) {
+      document.querySelectorAll('[data-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === target);
+      });
+      ['log', 'macros', 'body'].forEach((panelKey) => {
+        const panel = document.getElementById(`panel-${panelKey}`);
+        panel.classList.toggle('hidden', panelKey !== target);
+      });
     }
 
-    document.getElementById('btnRenderDesktop').addEventListener('click', handleRenderSingle);
-    document.getElementById('btnRenderMobile').addEventListener('click', handleRenderSingle);
-
-    // Cancel Render
-    document.getElementById('btnCancelRender').addEventListener('click', () => {
-      state.cancelRequested = true;
-      if (state.activeRecorder && state.activeRecorder.state !== 'inactive') {
-        state.activeRecorder.stop();
-      }
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchMainTab(btn.getAttribute('data-tab')));
     });
 
-    // Share Panel Buttons
-    document.getElementById('btnSaveVideoMobile').addEventListener('click', () => {
-      if (!state.latestVideo) return;
-      triggerBlobDownload(state.latestVideo.url, state.latestVideo.filename);
-      showToast(`Saving ${state.latestVideo.filename}...`, 'success');
+    document.getElementById('jumpBeforeAfterBtn').addEventListener('click', () => {
+      switchMainTab('body');
+      document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    document.getElementById('btnDirectWhatsAppShare').addEventListener('click', () => {
-      shareVideoViaWhatsApp(state.latestVideo);
+    // 7. Tap-to-Expand Recent Check-Ins Cards
+    recentFeedList.addEventListener('click', (e) => {
+      const card = e.target.closest('.checkin-card');
+      if (!card) return;
+      const details = card.querySelector('.expand-details');
+      const chevron = card.querySelector('.chevron-icon');
+      const isExpanded = card.getAttribute('data-expanded') === 'true';
+
+      card.setAttribute('data-expanded', String(!isExpanded));
+      details.classList.toggle('hidden', isExpanded);
+      chevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
-    document.getElementById('btnOpenWaChat').addEventListener('click', () => {
-      const phone = document.getElementById('waTargetPhone').value;
-      const data = state.latestVideo || getQuickData();
-      const caption = compileTokens(document.getElementById('waCaptionInput').value, data);
-      window.open(buildWaLink(phone, caption), '_blank', 'noopener,noreferrer');
+    // 8. Submit Check-In Interaction
+    let toastTimer = null;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastBanner.style.opacity = '1';
+      toastBanner.style.transform = 'translate(-50%, -4px)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.style.opacity = '0';
+        toastBanner.style.transform = 'translate(-50%, 0)';
+      }, 2800);
+    }
+
+    submitCheckInBtn.addEventListener('click', () => {
+      const shortCoach = state.coachName.replace(/^Coach\s+/i, '').split(' ')[0] || 'Arun';
+      const doneCount = habitPillsContainer.querySelectorAll('.tactile-habit.active').length;
+      const diffVsWk7 = +(state.weight - state.weeklyWeights[6]).toFixed(1);
+      const deltaLabel = diffVsWk7 <= 0 ? `-${Math.abs(diffVsWk7).toFixed(1)} kg` : `+${diffVsWk7.toFixed(1)} kg`;
+
+      state.loggedCount += 1;
+      sessionCountBadge.textContent = `${state.loggedCount} logged`;
+
+      submitCheckInBtn.classList.add('submitted');
+      ctaBtnLabel.textContent = `Check-in sent to Coach ${shortCoach}`;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const newCard = document.createElement('article');
+      newCard.className = 'checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none animate-panel border border-[#4B5E35]/30';
+      newCard.setAttribute('data-expanded', 'false');
+      newCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+            Sun · ${state.selectedWorkout}
+          </h3>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+              ${deltaLabel}
+            </span>
+            <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
+          <span class="font-semibold text-[var(--text-primary)]">${state.weight.toFixed(1)} kg · ${doneCount}/6 habits</span>
+          <span>Just now, ${timeStr}</span>
+        </div>
+        <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
+          <p class="font-quote text-[var(--text-primary)]">
+            “Check-in received—reviewing your ${state.weight.toFixed(1)} kg weigh-in and ${state.selectedWorkout.toLowerCase()} log shortly.”
+          </p>
+          <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
+            — ${state.coachName}
+          </span>
+        </div>
+        <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="surface-recessed rounded-lg py-2 px-2">
+              <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
+              <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
+            </div>
+            <div class="surface-recessed rounded-lg py-2 px-2">
+              <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
+              <span class="text-t-sm font-bold text-[var(--text-primary)]">142g</span>
+            </div>
+            <div class="surface-recessed rounded-lg py-2 px-2">
+              <span class="text-t-xs text-[var(--text-muted)] block">Habits</span>
+              <span class="text-t-sm font-bold text-[var(--text-primary)]">${doneCount} / 6</span>
+            </div>
+          </div>
+        </div>
+      `;
+      recentFeedList.prepend(newCard);
+
+      showToast(`Week 8 check-in sent to ${state.coachName}`);
+
+      setTimeout(() => {
+        submitCheckInBtn.classList.remove('submitted');
+        syncHabitAndCtaState();
+      }, 3000);
     });
 
-    // Batch Mode
-    document.getElementById('batchInput').addEventListener('input', (e) => {
-      const rows = e.target.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      document.getElementById('batchCountBadge').textContent = `${rows.length} ${rows.length === 1 ? 'row' : 'rows'}`;
-    });
+    // 9. White-Label Branding Customizer & Query Param Support
+    function applyBrandUI() {
+      document.getElementById('brandWordmarkDisplay').textContent = state.brandName;
+      document.getElementById('coachNameDisplay').textContent = state.coachName;
+      document.getElementById('clientNameDisplay').textContent = state.clientName;
 
-    document.getElementById('btnBatchRenderAll').addEventListener('click', async () => {
-      if (state.isRendering) return;
-      const rawHtml = document.getElementById('htmlEditor').value;
-      if (!rawHtml.trim()) {
-        showToast('Paste HTML code first.', 'warn');
-        return;
-      }
-      const lines = document.getElementById('batchInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      if (lines.length === 0) {
-        showToast('Add at least one row in Batch Mode.', 'warn');
-        return;
-      }
+      document.querySelectorAll('.coach-signature').forEach((el) => {
+        el.textContent = state.coachName;
+      });
 
-      state.cancelRequested = false;
-      setRenderingUI(true);
-      let done = 0;
+      document.getElementById('inputBrandName').value = state.brandName;
+      document.getElementById('inputCoachName').value = state.coachName;
+      document.getElementById('inputClientName').value = state.clientName;
 
-      try {
-        for (let i = 0; i < lines.length; i++) {
-          if (state.cancelRequested) break;
-          const parts = lines[i].split(',').map(p => p.trim());
-          const data = {
-            business: parts[0] || `Business ${i + 1}`,
-            owner: parts[1] || 'Team',
-            phone: parts[2] || '',
-            color: parts[3] || '#10b981',
-          };
-          const res = await renderSingleVideo(rawHtml, data, `[${i + 1}/${lines.length}] `);
-          if (res) done++;
-        }
-        if (state.cancelRequested) {
-          showToast(`Batch cancelled (${done}/${lines.length} rendered).`, 'info');
-        } else {
-          showToast(`Batch complete! ${done} videos ready in History.`, 'success');
-          if (window.innerWidth < 900) switchMobileTab('batch');
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Batch render encountered an error.', 'error');
-      } finally {
-        setRenderingUI(false);
-      }
-    });
-
-    /* =========================================================================
-       7. INITIALIZATION
-       ========================================================================= */
-
-    (function init() {
-      state.mimeInfo = detectWhatsAppMimeType();
-      const badge = document.getElementById('formatDetectorBadge');
-      if (state.mimeInfo) {
-        badge.textContent = state.mimeInfo.label;
-        if (!state.mimeInfo.isMp4) {
-          badge.className = 'px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap';
-        }
+      if (state.theme === 'dark') {
+        document.body.classList.add('theme-dark');
+        document.getElementById('themeDarkBtn').style.border = '1px solid var(--accent-primary)';
+        document.getElementById('themeDarkBtn').style.color = 'var(--text-primary)';
+        document.getElementById('themePaperBtn').style.border = '1px solid transparent';
       } else {
-        badge.textContent = 'Recording Unsupported';
-        badge.className = 'px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap';
+        document.body.classList.remove('theme-dark');
+        document.getElementById('themePaperBtn').style.border = '1px solid var(--accent-primary)';
+        document.getElementById('themeDarkBtn').style.border = '1px solid transparent';
       }
+      syncHabitAndCtaState();
+    }
 
-      document.getElementById('htmlEditor').value = PRESETS.clinic;
-      updatePreview();
-    })();
+    function initApp() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('brand')) state.brandName = params.get('brand');
+        if (params.get('coach')) state.coachName = params.get('coach');
+        if (params.get('client')) state.clientName = params.get('client');
+        if (params.get('theme') === 'dark') state.theme = 'dark';
+      } catch (err) {
+        console.error('Query param parse skipped:', err);
+      }
+      applyBrandUI();
+      syncWeightUI();
+      renderAngleGuide();
+    }
+
+    const customizerModal = document.getElementById('customizerModal');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerModal.classList.remove('hidden');
+      customizerModal.classList.add('flex');
+    });
+
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerModal.classList.add('hidden');
+      customizerModal.classList.remove('flex');
+    });
+
+    document.getElementById('themePaperBtn').addEventListener('click', () => {
+      state.theme = 'paper';
+      applyBrandUI();
+    });
+
+    document.getElementById('themeDarkBtn').addEventListener('click', () => {
+      state.theme = 'dark';
+      applyBrandUI();
+    });
+
+    document.getElementById('applyBrandBtn').addEventListener('click', () => {
+      state.brandName = document.getElementById('inputBrandName').value.trim() || 'Arun Fitness';
+      state.coachName = document.getElementById('inputCoachName').value.trim() || 'Coach Arun Kumar';
+      state.clientName = document.getElementById('inputClientName').value.trim() || 'Rohan';
+      applyBrandUI();
+      customizerModal.classList.add('hidden');
+      customizerModal.classList.remove('flex');
+      showToast(`Updated branding to ${state.brandName}`);
+    });
+
+    initApp();
   </script>
 </body>
 </html>
