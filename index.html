@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Apex Fitness — Client Transformation Portal</title>
+  <title>Coach Fitness — Client Transformation Portal</title>
 
   <!-- Google Fonts: Space Grotesk (600, 700), Inter (400, 600, 700), Newsreader (400 italic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -334,7 +334,7 @@
         <div class="flex items-center gap-2 select-none">
           <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: var(--accent-primary);"></span>
           <span id="brandWordmarkDisplay" class="font-display text-t-lg font-bold tracking-[0.01em] text-[var(--text-primary)]">
-            Apex Fitness
+            Coach Fitness
           </span>
         </div>
 
@@ -360,7 +360,7 @@
             Hi, <span id="clientNameDisplay">Rohan</span>
           </h1>
           <p class="text-t-sm text-[var(--text-secondary)] mt-0.5">
-            Week 8 check-in with <span id="coachNameDisplay" class="font-semibold text-[var(--text-primary)]">Coach Vikram Mehta</span>
+            Week 8 check-in with <span id="coachNameDisplay" class="font-semibold text-[var(--text-primary)]">Coach</span>
           </p>
         </div>
 
@@ -851,7 +851,7 @@
               “Waistline tightened noticeably in the side pose—keep carbs at 220g this week and push toward 73.8 kg.”
             </p>
             <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach Vikram Mehta</span>
+              — <span class="coach-signature">Coach</span>
             </span>
           </div>
 
@@ -900,7 +900,7 @@
               “Zero strength drop on rows despite being 5 kg down from Week 1. Keep water at 3.5L before Sunday weigh-in.”
             </p>
             <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach Vikram Mehta</span>
+              — <span class="coach-signature">Coach</span>
             </span>
           </div>
 
@@ -948,7 +948,7 @@
               “Solid squat progression on a calorie deficit—this is the exact consistency that wins Week 8.”
             </p>
             <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach Vikram Mehta</span>
+              — <span class="coach-signature">Coach</span>
             </span>
           </div>
 
@@ -994,7 +994,7 @@
     style="background-color: #1E2814;"
   >
     <span class="w-2 h-2 rounded-full bg-[#94B072]"></span>
-    <span id="toastText">Check-in synced to Coach Vikram's dashboard</span>
+    <span id="toastText">Check-in synced to Coach's dashboard</span>
   </div>
 
   <!-- 6. WHITE-LABEL BRANDING CUSTOMIZER MODAL -->
@@ -1013,12 +1013,12 @@
       <div class="space-y-3">
         <div>
           <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Brand name</label>
-          <input id="inputBrandName" type="text" value="Apex Fitness" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
+          <input id="inputBrandName" type="text" value="Coach Fitness" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
         </div>
 
         <div>
-          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coach name</label>
-          <input id="inputCoachName" type="text" value="Coach Vikram Mehta" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
+          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coach label</label>
+          <input id="inputCoachName" type="text" value="Coach" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
         </div>
 
         <div>
@@ -1048,8 +1048,8 @@
   <script>
     // Central Consistent Data Model (Reconciled: W1 79.4 -> W7 74.5 -> W8 74.2 = -0.3 kg vs Wk 7 & -5.2 kg total)
     const state = {
-      brandName: 'Apex Fitness',
-      coachName: 'Coach Vikram Mehta',
+      brandName: 'Coach Fitness',
+      coachName: 'Coach',
       clientName: 'Rohan',
       startWeight: 79.4,
       weeklyWeights: [79.4, 78.5, 77.7, 76.9, 76.0, 75.0, 74.5, 74.2],
@@ -1372,7 +1372,8 @@
     }
 
     submitCheckInBtn.addEventListener('click', () => {
-      const shortCoach = state.coachName.replace(/^Coach\s+/i, '').split(' ')[0] || 'Vikram';
+      const rawCoach = state.coachName.trim() || 'Coach';
+      const coachLabel = /^coach\b/i.test(rawCoach) ? rawCoach : `Coach ${rawCoach}`;
       const doneCount = habitPillsContainer.querySelectorAll('.tactile-habit.active').length;
       const diffVsWk7 = +(state.weight - state.weeklyWeights[6]).toFixed(1);
       const deltaLabel = diffVsWk7 <= 0 ? `-${Math.abs(diffVsWk7).toFixed(1)} kg` : `+${diffVsWk7.toFixed(1)} kg`;
@@ -1381,7 +1382,7 @@
       sessionCountBadge.textContent = `${state.loggedCount} logged`;
 
       submitCheckInBtn.classList.add('submitted');
-      ctaBtnLabel.textContent = `Check-in sent to Coach ${shortCoach}`;
+      ctaBtnLabel.textContent = `Check-in sent to ${coachLabel}`;
 
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1412,7 +1413,7 @@
             “Check-in received—reviewing your ${state.weight.toFixed(1)} kg weigh-in and ${state.selectedWorkout.toLowerCase()} log shortly.”
           </p>
           <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-            — ${state.coachName}
+            — ${coachLabel}
           </span>
         </div>
         <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
@@ -1434,7 +1435,7 @@
       `;
       recentFeedList.prepend(newCard);
 
-      showToast(`Week 8 check-in sent to ${state.coachName}`);
+      showToast(`Week 8 check-in sent to ${coachLabel}`);
 
       setTimeout(() => {
         submitCheckInBtn.classList.remove('submitted');
@@ -1444,6 +1445,7 @@
 
     // 9. White-Label Branding Customizer & Query Param Support
     function applyBrandUI() {
+      document.title = `${state.brandName} — Client Transformation Portal`;
       document.getElementById('brandWordmarkDisplay').textContent = state.brandName;
       document.getElementById('coachNameDisplay').textContent = state.coachName;
       document.getElementById('clientNameDisplay').textContent = state.clientName;
@@ -1506,8 +1508,8 @@
     });
 
     document.getElementById('applyBrandBtn').addEventListener('click', () => {
-      state.brandName = document.getElementById('inputBrandName').value.trim() || 'Apex Fitness';
-      state.coachName = document.getElementById('inputCoachName').value.trim() || 'Coach Vikram Mehta';
+      state.brandName = document.getElementById('inputBrandName').value.trim() || 'Coach Fitness';
+      state.coachName = document.getElementById('inputCoachName').value.trim() || 'Coach';
       state.clientName = document.getElementById('inputClientName').value.trim() || 'Rohan';
       applyBrandUI();
       customizerModal.classList.add('hidden');
