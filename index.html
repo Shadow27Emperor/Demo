@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Coach Fitness — Client Transformation Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Fitness — Coach Command Center &amp; Client Onboarding</title>
 
   <!-- Google Fonts: Space Grotesk (600, 700), Inter (400, 600, 700), Newsreader (400 italic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,8 +17,8 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Space Grotesk"', 'ui-sans-serif', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'ui-sans-serif', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             serif: ['Newsreader', 'Georgia', 'serif'],
           },
           fontSize: {
@@ -26,7 +26,7 @@
             't-sm': ['14px', { lineHeight: '1.5' }],
             't-md': ['16px', { lineHeight: '1.35' }],
             't-lg': ['22px', { lineHeight: '1.2' }],
-            't-hero': ['48px', { lineHeight: '1' }],
+            't-hero': ['40px', { lineHeight: '1' }],
           }
         }
       }
@@ -39,7 +39,7 @@
       --bg-card: #FFFFFF;
       --bg-recessed: #F1F0EA;
       --bg-dashed: #FCFBF8;
-      --bg-sticky: rgba(250, 249, 245, 0.94);
+      --bg-sticky: rgba(250, 249, 245, 0.92);
       --border-subtle: rgba(20, 23, 18, 0.08);
       --border-dashed: #B8BBB0;
       --grid-line: rgba(61, 79, 43, 0.042);
@@ -67,7 +67,7 @@
       --bg-card: #151A17;
       --bg-recessed: #1E2520;
       --bg-dashed: #121714;
-      --bg-sticky: rgba(12, 15, 13, 0.94);
+      --bg-sticky: rgba(12, 15, 13, 0.92);
       --border-subtle: rgba(255, 255, 255, 0.09);
       --border-dashed: rgba(255, 255, 255, 0.22);
       --grid-line: rgba(163, 184, 138, 0.045);
@@ -95,7 +95,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
       font-weight: 400;
       background-color: var(--bg-canvas);
@@ -107,9 +107,8 @@
       overflow-x: hidden;
     }
 
-    /* Typography Utility Classes (Strict 5-step scale & 3 weights) */
     .font-display {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Space Grotesk', ui-sans-serif, -apple-system, sans-serif;
     }
 
     .font-quote {
@@ -120,9 +119,9 @@
       line-height: 1.5;
     }
 
-    .hero-numeral {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 48px;
+    .kpi-numeral {
+      font-family: 'Space Grotesk', ui-sans-serif, -apple-system, sans-serif;
+      font-size: 36px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -133,10 +132,10 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Sole Uppercase Tier: Small Status Pills Only (12px, bold, 0.06em) */
+    /* Sole Uppercase Tier: Small Status Pills Only */
     .status-pill {
       font-family: 'Inter', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: 0.06em;
@@ -197,90 +196,17 @@
       border-color: var(--accent-primary);
     }
 
-    /* Tactile Habit Check-Pills (Sentence Case, 14px) */
-    .tactile-habit {
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-card);
-      color: var(--text-secondary);
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-      user-select: none;
-    }
-
-    .tactile-habit:active {
-      transform: scale(0.96);
-    }
-
-    .tactile-habit .check-circle {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      border: 1.5px solid var(--border-dashed);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-      background-color: transparent;
-      color: transparent;
-    }
-
-    .tactile-habit.active {
-      background-color: var(--accent-tint);
-      border-color: rgba(75, 94, 53, 0.35);
-      color: var(--text-primary);
-    }
-
-    .tactile-habit.active .check-circle {
-      background-color: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #FFFFFF;
-      transform: scale(1.06);
-    }
-
-    /* Workout Single-Select Pills */
-    .workout-pill {
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-    }
-
-    .workout-pill:active {
-      transform: scale(0.96);
-    }
-
-    .workout-pill.active {
-      background-color: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(75, 94, 53, 0.24);
-    }
-
-    /* Segmented control tab */
-    .segment-btn {
-      color: var(--text-secondary);
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .segment-btn.active {
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      box-shadow: 0 2px 8px rgba(20, 23, 18, 0.08);
-    }
-
-    /* Sticky Bottom Action Bar & Primary Olive CTA */
-    .sticky-cta-dock {
+    .sticky-header {
       background-color: var(--bg-sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .olive-cta {
       background-color: var(--accent-primary);
       color: #FFFFFF;
-      box-shadow: 0 10px 24px -4px rgba(75, 94, 53, 0.32);
+      box-shadow: 0 8px 20px -4px rgba(75, 94, 53, 0.30);
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -292,17 +218,35 @@
       transform: scale(0.985);
     }
 
-    .olive-cta.submitted {
-      background-color: #263817 !important;
-      box-shadow: 0 8px 20px -4px rgba(38, 56, 23, 0.38);
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
     }
 
-    /* Ring progress animation */
-    #habitRingCircle {
-      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .filter-pill.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
     }
 
-    /* Smooth panel reveal */
+    .segment-btn {
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .segment-btn.active {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(20, 23, 18, 0.08);
+    }
+
+    .client-row:hover {
+      border-color: rgba(75, 94, 53, 0.35);
+      transform: translateY(-1px);
+    }
+
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -324,1200 +268,1162 @@
   <!-- Handmade Cotton Paper Fractal Grain Overlay -->
   <div class="paper-grain-overlay" aria-hidden="true"></div>
 
-  <!-- Centered Mobile Viewport Shell (max-width 430px) -->
-  <div class="relative z-10 mx-auto w-full max-w-[430px] min-h-screen px-4 pt-5 pb-32 flex flex-col">
+  <!-- TOP STICKY COMMAND HEADER -->
+  <header class="sticky-header sticky top-0 z-40">
+    <div class="mx-auto max-w-[1220px] px-4 sm:px-6 h-[64px] flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: var(--accent-primary);"></span>
+        <span id="brandWordmark" class="font-display text-t-lg font-bold tracking-[0.01em] text-[var(--text-primary)] truncate">
+          Coach Fitness
+        </span>
+        <span class="status-pill hidden sm:inline-flex" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+          Coach command center
+        </span>
+      </div>
 
-    <!-- 1. TOP BRAND HEADER -->
-    <header class="w-full pt-1 pb-5">
-      <div class="flex items-center justify-between gap-3">
-        <!-- Refined Space Grotesk Wordmark (22px Bold, 0.01em tracking, olive mark) -->
-        <div class="flex items-center gap-2 select-none">
-          <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: var(--accent-primary);"></span>
-          <span id="brandWordmarkDisplay" class="font-display text-t-lg font-bold tracking-[0.01em] text-[var(--text-primary)]">
-            Coach Fitness
-          </span>
-        </div>
-
-        <!-- White-Label Customizer Trigger -->
+      <!-- Right Controls: Theme Switcher + Brand Customizer -->
+      <div class="flex items-center gap-2 flex-shrink-0">
         <button
-          id="openCustomizerBtn"
+          id="themeToggleBtn"
           type="button"
-          title="Customize White-Label Branding"
-          aria-label="Customize White-Label Branding"
-          class="w-9 h-9 rounded-full surface-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-95 transition flex-shrink-0"
+          class="px-3 py-2 rounded-full surface-card text-t-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition"
+          title="Switch Paper & Dark Theme"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <span id="themeDot" class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+          <span id="themeLabel">Paper &amp; Olive</span>
+        </button>
+
+        <button
+          id="openBrandModalBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-full surface-recessed text-t-xs font-semibold text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition flex items-center gap-1.5"
+          title="Customize White-Label Brand"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
+          <span>Customize brand</span>
         </button>
       </div>
+    </div>
+  </header>
 
-      <!-- Greeting & Active Streak (Zero Truncation) -->
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 class="font-display text-t-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
-            Hi, <span id="clientNameDisplay">Rohan</span>
-          </h1>
-          <p class="text-t-sm text-[var(--text-secondary)] mt-0.5">
-            Week 8 check-in with <span id="coachNameDisplay" class="font-semibold text-[var(--text-primary)]">Coach</span>
-          </p>
-        </div>
+  <!-- MAIN CONTAINER -->
+  <div class="relative z-10 mx-auto max-w-[1220px] px-4 sm:px-6 pt-6 pb-16">
 
-        <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-          14-day streak
-        </span>
-      </div>
-    </header>
-
-    <!-- 2. HERO TRANSFORMATION PROGRESS CARD (-5.2 kg lost + 8-Week Sparkline) -->
-    <section class="surface-card rounded-[24px] p-5 mb-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-            8-week transformation
-          </h2>
-          <p class="text-t-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
-            Started at 79.4 kg on Oct 14
-          </p>
-        </div>
-        <button
-          type="button"
-          id="jumpBeforeAfterBtn"
-          class="px-3 py-1.5 rounded-full text-t-xs font-semibold surface-recessed text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition flex-shrink-0"
-        >
-          Compare photos
-        </button>
-      </div>
-
-      <!-- Oversized 48px Hero Numeral + 14px Baseline Unit -->
-      <div class="mt-4 flex items-baseline gap-2">
-        <span id="heroTotalDeltaNum" class="hero-numeral" style="color: var(--accent-dark-text);">-5.2</span>
-        <span id="heroTotalDeltaUnit" class="text-t-sm font-normal text-[var(--text-secondary)]">kg lost</span>
-      </div>
-
-      <!-- Interactive 8-Week Weight Sparkline -->
-      <div class="mt-4 surface-recessed rounded-[16px] px-3 pt-3 pb-2">
-        <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-1.5 tabular-nums">
-          <span>8-week weight trend</span>
-          <span id="sparklineRangeText" class="font-semibold text-[var(--text-primary)]">79.4 → 74.2 kg</span>
-        </div>
-
-        <svg id="weightSparklineSvg" viewBox="0 0 320 76" class="w-full h-[76px] overflow-visible" aria-label="8-week weight loss trend chart">
-          <defs>
-            <linearGradient id="oliveAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4B5E35" stop-opacity="0.24" />
-              <stop offset="100%" stop-color="#4B5E35" stop-opacity="0.0" />
-            </linearGradient>
-          </defs>
-          <line x1="16" y1="14" x2="304" y2="14" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
-          <line x1="16" y1="48" x2="304" y2="48" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
-          <path id="sparklineArea" d="" fill="url(#oliveAreaGrad)" />
-          <path id="sparklineLine" d="" fill="none" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          <g id="sparklinePoints"></g>
-        </svg>
-      </div>
-
-      <!-- Full-Width Wrapping Weekly Milestone Goal (Zero Truncation) -->
-      <div class="mt-3.5 rounded-[14px] px-3.5 py-2.5 border border-[#4B5E35]/15" style="background-color: var(--accent-tint);">
-        <p id="weeklyStakesText" class="text-t-sm font-semibold leading-snug" style="color: var(--accent-dark-text);">
-          0.4 kg left to hit your Week 8 goal of 73.8 kg.
+    <!-- GREETING & TEAM ACCESS BAR -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div>
+        <h1 class="font-display text-t-lg sm:text-[26px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+          Bird’s-eye roster overview
+        </h1>
+        <p class="text-t-sm text-[var(--text-secondary)] mt-0.5">
+          All client Sunday check-ins, weight trends, side-by-side photos &amp; instant onboarding links in one place.
         </p>
       </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+          3 team logins active
+        </span>
+        <a
+          href="#onboardingGeneratorSection"
+          class="olive-cta px-4 py-2 rounded-full text-t-xs font-semibold inline-flex items-center gap-1.5"
+        >
+          <span>+ New client link</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. BIRD'S-EYE KPI SUMMARY STRIP (4 Cards) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" aria-label="Roster Key Metrics">
+      <!-- KPI 1: Active Roster -->
+      <div class="surface-card rounded-[22px] p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-t-xs font-semibold text-[var(--text-muted)]">Active roster</span>
+          <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">+3 this mo</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpiActiveClients" class="kpi-numeral text-[var(--text-primary)]">24</span>
+          <span class="text-t-xs text-[var(--text-secondary)]">clients</span>
+        </div>
+        <p class="text-t-xs text-[var(--text-muted)] mt-2 tabular-nums">100% passwordless portal access</p>
+      </div>
+
+      <!-- KPI 2: Sunday Check-ins -->
+      <div class="surface-card rounded-[22px] p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-t-xs font-semibold text-[var(--text-muted)]">Sunday check-ins</span>
+          <span id="kpiNeedsReviewBadge" class="status-pill" style="background-color: var(--amber-tint); color: var(--amber-text);">3 to review</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpiSubmittedRatio" class="kpi-numeral text-[var(--text-primary)]">21/24</span>
+          <span class="text-t-xs text-[var(--text-secondary)]">logged</span>
+        </div>
+        <p class="text-t-xs text-[var(--text-muted)] mt-2 tabular-nums">88% submitted before noon</p>
+      </div>
+
+      <!-- KPI 3: Avg Habit Adherence -->
+      <div class="surface-card rounded-[22px] p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-t-xs font-semibold text-[var(--text-muted)]">Weekly habit rate</span>
+          <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">+4.2%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span class="kpi-numeral" style="color: var(--accent-dark-text);">86%</span>
+          <span class="text-t-xs text-[var(--text-secondary)]">avg</span>
+        </div>
+        <p class="text-t-xs text-[var(--text-muted)] mt-2 tabular-nums">Steps, protein, water &amp; sleep</p>
+      </div>
+
+      <!-- KPI 4: Avg 8-Week Transformation -->
+      <div class="surface-card rounded-[22px] p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-t-xs font-semibold text-[var(--text-muted)]">Avg 8-wk change</span>
+          <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">On target</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span class="kpi-numeral" style="color: var(--accent-dark-text);">-4.6</span>
+          <span class="text-t-xs text-[var(--text-secondary)]">kg lost</span>
+        </div>
+        <p class="text-t-xs text-[var(--text-muted)] mt-2 tabular-nums">Across active transformation batch</p>
+      </div>
     </section>
 
-    <!-- 3. MAIN CHECK-IN WORKSPACE -->
-    <main class="surface-card rounded-[24px] p-5 mb-5">
-      <!-- Card Header + Sole Uppercase Status Tier -->
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-          Sunday check-in
-        </h2>
-        <span id="statusBadge" class="status-pill" style="background-color: var(--amber-tint); color: var(--amber-text);">
-          In progress
-        </span>
-      </div>
+    <!-- 2. MAIN TWO-COLUMN GRID: BIRD'S-EYE ROSTER (Left 8 Cols) + UNIQUE ONBOARDING LINK GENERATOR (Right 4 Cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- 3-Tab Segmented Control -->
-      <div class="surface-recessed p-1 rounded-[14px] grid grid-cols-3 gap-1 mb-5" role="tablist">
-        <button type="button" data-tab="log" class="segment-btn active py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
-          Today's log
-        </button>
-        <button type="button" data-tab="macros" class="segment-btn py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
-          Macro targets
-        </button>
-        <button type="button" data-tab="body" class="segment-btn py-2 px-2 rounded-[11px] text-t-sm font-semibold text-center">
-          Body stats
-        </button>
-      </div>
-
-      <!-- TAB 1: TODAY'S LOG -->
-      <div id="panel-log" class="animate-panel space-y-6">
-
-        <!-- A. HERO DAILY HABITS (48px 3/6 Hero Counter + Ring + Tappable Pills) -->
-        <div>
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <div>
-              <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-                Daily habits
-              </h3>
-              <p id="habitSubtext" class="text-t-xs text-[var(--text-muted)] mt-0.5">
-                Tap to check off · 3 left for 100%
-              </p>
-            </div>
-
-            <!-- Oversized 48px Hero Counter + 14px Unit + Ring -->
-            <div class="flex items-center gap-3">
-              <div class="flex items-baseline gap-1.5">
-                <span id="habitHeroCount" class="hero-numeral text-[var(--text-primary)]">3/6</span>
-                <span class="text-t-sm font-normal text-[var(--text-secondary)]">done</span>
-              </div>
-
-              <div class="relative w-11 h-11 flex items-center justify-center flex-shrink-0">
-                <svg class="w-11 h-11 -rotate-90" viewBox="0 0 40 40">
-                  <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="3.5" />
-                  <circle
-                    id="habitRingCircle"
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    fill="none"
-                    stroke="var(--accent-primary)"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                    stroke-dasharray="100.53"
-                    stroke-dashoffset="50.27"
-                  />
-                </svg>
-                <span id="habitPercentTag" class="absolute text-t-xs font-bold tabular-nums text-[var(--text-primary)]">50%</span>
-              </div>
-            </div>
+      <!-- LEFT COLUMN (8 COLS): BIRD'S-EYE CLIENT ROSTER -->
+      <section class="lg:col-span-8 surface-card rounded-[24px] p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Client check-in feed &amp; progress
+            </h2>
+            <p class="text-t-xs text-[var(--text-muted)] mt-0.5">
+              Click any client to inspect side-by-side physique photos, macros, and send coaching feedback
+            </p>
           </div>
 
-          <div id="habitPills" class="grid grid-cols-2 gap-2">
-            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="10,000 steps">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>10,000 steps</span>
-            </button>
-
-            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="2,150 kcal hit">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>2,150 kcal hit</span>
-            </button>
-
-            <button type="button" class="tactile-habit active px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="140g protein">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>140g protein</span>
-            </button>
-
-            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="3.5L water">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>3.5L water</span>
-            </button>
-
-            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="7.5h sleep">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>7.5h sleep</span>
-            </button>
-
-            <button type="button" class="tactile-habit px-3 py-2.5 rounded-[14px] text-t-sm font-semibold flex items-center gap-2 text-left" data-habit="Zero sugar">
-              <span class="check-circle" aria-hidden="true">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-              <span>Zero sugar</span>
-            </button>
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-[220px]">
+            <input
+              id="rosterSearchInput"
+              type="text"
+              placeholder="Search client or goal..."
+              class="w-full pl-8 pr-3 py-2 rounded-xl surface-recessed text-t-xs font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none border border-transparent focus:border-[var(--accent-primary)]"
+            />
+            <svg class="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
           </div>
         </div>
 
-        <!-- B. WORKOUT SPLIT (Sentence Case) -->
-        <div>
-          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)] mb-2.5">
-            Workout split
-          </h3>
-          <div id="workoutPills" class="flex flex-wrap gap-2">
-            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Push Strength">Push strength</button>
-            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Pull & Back">Pull &amp; back</button>
-            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Legs & Core">Legs &amp; core</button>
-            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="45m Cardio">45m cardio</button>
-            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" data-workout="Mobility">Mobility</button>
-          </div>
+        <!-- Status Filter Pills -->
+        <div id="filterPillsBar" class="flex flex-wrap items-center gap-2 mb-5">
+          <button type="button" data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-full text-t-xs font-semibold">
+            All clients (<span id="countAll">6</span>)
+          </button>
+          <button type="button" data-filter="needs_review" class="filter-pill px-3.5 py-1.5 rounded-full text-t-xs font-semibold">
+            Needs review (<span id="countNeedsReview">3</span>)
+          </button>
+          <button type="button" data-filter="reviewed" class="filter-pill px-3.5 py-1.5 rounded-full text-t-xs font-semibold">
+            Reviewed (<span id="countReviewed">2</span>)
+          </button>
+          <button type="button" data-filter="pending" class="filter-pill px-3.5 py-1.5 rounded-full text-t-xs font-semibold">
+            Pending / Invited (<span id="countPending">1</span>)
+          </button>
         </div>
 
-        <!-- C. HERO SUNDAY WEIGHT STEPPER (48px Bold Numeral + 14px Unit + Stepper) -->
-        <div class="surface-recessed rounded-[18px] p-4">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Sunday weight
-            </h3>
-            <span id="weeklyDeltaPill" class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-              -0.3 kg vs wk 7
+        <!-- Client Roster Cards Container -->
+        <div id="clientRosterList" class="space-y-3"></div>
+      </section>
+
+      <!-- RIGHT COLUMN (4 COLS): UNIQUE CLIENT ONBOARDING LINK GENERATOR -->
+      <aside id="onboardingGeneratorSection" class="lg:col-span-4 space-y-5">
+
+        <!-- Generator Card -->
+        <div class="surface-card rounded-[24px] p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
+              Client onboarding link
+            </h2>
+            <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+              Zero password
             </span>
           </div>
+          <p class="text-t-xs text-[var(--text-muted)] mb-4">
+            Generate a personalized magic link for any new client. No app install or password setup required.
+          </p>
 
-          <div class="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              id="weightMinusBtn"
-              aria-label="Decrease weight by 0.1 kg"
-              class="w-11 h-11 rounded-[14px] surface-card flex items-center justify-center text-t-lg font-bold text-[var(--text-primary)] active:scale-95 transition select-none"
-            >
-              −
-            </button>
+          <form id="linkGeneratorForm" class="space-y-3">
+            <div>
+              <label for="genClientName" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                Client name
+              </label>
+              <input
+                id="genClientName"
+                type="text"
+                value="Ananya Verma"
+                placeholder="e.g., Ananya Verma"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]"
+              />
+            </div>
 
-            <div class="flex-1 flex flex-col items-center justify-center">
-              <div class="flex items-baseline justify-center gap-1.5">
+            <div>
+              <label for="genProgram" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                Coaching program
+              </label>
+              <select
+                id="genProgram"
+                class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]"
+              >
+                <option value="12-Week Fat Loss">12-Week Fat Loss</option>
+                <option value="Lean Muscle Gain">Lean Muscle Gain</option>
+                <option value="PCOS Metabolic Reset">PCOS Metabolic Reset</option>
+                <option value="Executive Body Recomp">Executive Body Recomp</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="genStartWeight" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                  Start weight (kg)
+                </label>
                 <input
-                  id="weightNumberInput"
+                  id="genStartWeight"
                   type="number"
                   step="0.1"
-                  min="35"
-                  max="220"
-                  value="74.2"
-                  aria-label="Current weight in kilograms"
-                  class="hero-numeral w-[132px] text-center bg-transparent text-[var(--text-primary)] outline-none border-b border-transparent focus:border-[var(--accent-primary)]"
+                  value="68.5"
+                  class="w-full px-3 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] tabular-nums outline-none border border-transparent focus:border-[var(--accent-primary)]"
                 />
-                <span class="text-t-sm font-normal text-[var(--text-secondary)]">kg</span>
               </div>
-              <span class="text-t-xs text-[var(--text-muted)] mt-1">
-                Tap number to type or step ±0.1 kg
-              </span>
-            </div>
-
-            <button
-              type="button"
-              id="weightPlusBtn"
-              aria-label="Increase weight by 0.1 kg"
-              class="w-11 h-11 rounded-[14px] surface-card flex items-center justify-center text-t-lg font-bold text-[var(--text-primary)] active:scale-95 transition select-none"
-            >
-              +
-            </button>
-          </div>
-
-          <div class="mt-3 pt-2.5 border-t border-[var(--border-subtle)] text-center">
-            <p id="weightComparisonLine" class="text-t-sm text-[var(--text-secondary)] tabular-nums">
-              Down <strong class="font-semibold" style="color: var(--accent-dark-text);">0.3 kg</strong> from last week (74.5 kg)
-            </p>
-          </div>
-        </div>
-
-        <!-- D. GUIDED PHYSIQUE PHOTOS (Front / Side / Back + Ghost Guide) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Physique check-in
-            </h3>
-            <button
-              type="button"
-              id="toggleGhostBtn"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-t-xs font-semibold transition active:scale-95"
-              style="background-color: var(--accent-tint); color: var(--accent-dark-text);"
-            >
-              <span class="w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
-              <span id="ghostToggleText">Week 7 ghost: On</span>
-            </button>
-          </div>
-
-          <!-- Angle Selector Tabs -->
-          <div class="surface-recessed p-1 rounded-[12px] grid grid-cols-3 gap-1 mb-3">
-            <button type="button" data-angle="front" class="angle-tab-btn segment-btn active py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
-              <span>Front</span>
-              <span id="angleDot-front" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
-            </button>
-            <button type="button" data-angle="side" class="angle-tab-btn segment-btn py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
-              <span>Side</span>
-              <span id="angleDot-side" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
-            </button>
-            <button type="button" data-angle="back" class="angle-tab-btn segment-btn py-1.5 px-2 rounded-[9px] text-t-sm font-semibold flex items-center justify-center gap-1.5">
-              <span>Back</span>
-              <span id="angleDot-back" class="hidden w-1.5 h-1.5 rounded-full bg-[#4B5E35]"></span>
-            </button>
-          </div>
-
-          <!-- Guided Pose Frame Upload Box -->
-          <label for="physiquePhotoInput" class="surface-dashed rounded-[18px] p-4 flex flex-col items-center text-center cursor-pointer block relative overflow-hidden">
-            <input id="physiquePhotoInput" type="file" accept="image/*" class="hidden" />
-
-            <!-- Uploaded Photo Preview State -->
-            <div id="angleUploadedView" class="hidden w-full">
-              <div class="relative mx-auto w-32 h-36 rounded-2xl overflow-hidden border border-[var(--border-subtle)] shadow-sm">
-                <img id="angleUploadedImg" src="" alt="Uploaded physique angle" class="w-full h-full object-cover" />
-                <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-t-xs font-semibold bg-black/75 text-white whitespace-nowrap">
-                  Tap to retake
-                </span>
+              <div>
+                <label for="genGoalWeight" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                  8-wk goal (kg)
+                </label>
+                <input
+                  id="genGoalWeight"
+                  type="number"
+                  step="0.1"
+                  value="63.5"
+                  class="w-full px-3 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] tabular-nums outline-none border border-transparent focus:border-[var(--accent-primary)]"
+                />
               </div>
             </div>
 
-            <!-- Anatomical Pose Outline + Week 7 Ghost Overlay -->
-            <div id="angleGuideView" class="w-full flex flex-col items-center">
-              <div class="relative w-28 h-28 rounded-2xl flex items-center justify-center mb-2.5" style="background-color: var(--accent-tint);">
-                <svg id="ghostOverlaySvg" class="absolute inset-0 w-full h-full p-2.5 text-[#4B5E35] opacity-25 transition-opacity duration-200" viewBox="0 0 100 100" fill="currentColor">
-                  <circle cx="50" cy="18" r="8" />
-                  <path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" />
-                </svg>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="genCalories" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                  Daily calories
+                </label>
+                <input
+                  id="genCalories"
+                  type="number"
+                  step="50"
+                  value="1850"
+                  class="w-full px-3 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] tabular-nums outline-none border border-transparent focus:border-[var(--accent-primary)]"
+                />
+              </div>
+              <div>
+                <label for="genProtein" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">
+                  Protein target (g)
+                </label>
+                <input
+                  id="genProtein"
+                  type="number"
+                  step="5"
+                  value="125"
+                  class="w-full px-3 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] tabular-nums outline-none border border-transparent focus:border-[var(--accent-primary)]"
+                />
+              </div>
+            </div>
 
-                <svg id="poseOutlineSvg" class="relative z-10 w-full h-full p-2.5" style="color: var(--accent-primary);" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="50" cy="18" r="7.5" />
-                  <path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" stroke-dasharray="4 3" />
-                  <path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />
-                </svg>
+            <!-- Live Generated Unique Link Output Box -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between text-t-xs mb-1.5">
+                <span class="font-semibold text-[var(--text-secondary)]">Unique client portal URL</span>
+                <span class="font-semibold tabular-nums" style="color: var(--accent-dark-text);">Token: <span id="generatedTokenDisplay">av-84k9</span></span>
               </div>
 
-              <div id="anglePromptTitle" class="text-t-sm font-semibold text-[var(--text-primary)]">
-                Upload front relaxed pose
-              </div>
-              <p id="anglePromptSub" class="text-t-xs text-[var(--text-muted)] mt-1 max-w-[270px]">
-                Align shoulders and waist with the Week 7 ghost guide for accurate comparison
-              </p>
-            </div>
-          </label>
-        </div>
-      </div>
+              <div class="surface-dashed rounded-[14px] p-3">
+                <p id="generatedUrlOutput" class="text-t-xs font-semibold text-[var(--text-primary)] break-all leading-relaxed select-all">
+                  https://portal.coachfitness.app/c/ananya-av-84k9?brand=Coach+Fitness&amp;client=Ananya&amp;goal=63.5
+                </p>
 
-      <!-- TAB 2: MACRO TARGETS -->
-      <div id="panel-macros" class="hidden animate-panel space-y-5">
-        <div class="surface-recessed rounded-[16px] p-4 flex items-center justify-between gap-2">
-          <div>
-            <span class="text-t-xs font-semibold text-[var(--text-muted)] block">Daily calorie target</span>
-            <div class="flex items-baseline gap-1.5 mt-1">
-              <span class="hero-numeral text-[var(--text-primary)]">2,150</span>
-              <span class="text-t-sm font-normal text-[var(--text-secondary)]">kcal</span>
-            </div>
-          </div>
-          <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-            1,980 logged
-          </span>
-        </div>
+                <div class="mt-2.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    id="copyGeneratedLinkBtn"
+                    class="py-2 px-3 rounded-xl surface-recessed text-t-xs font-semibold text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition flex items-center justify-center gap-1.5"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copyLinkBtnText">Copy link</span>
+                  </button>
 
-        <div class="space-y-3.5">
-          <div>
-            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
-              <span class="font-semibold text-[var(--text-primary)]">Protein (whey, chicken, paneer)</span>
-              <span class="font-bold" style="color: var(--accent-dark-text);">142g / 145g</span>
-            </div>
-            <div class="h-2 rounded-full surface-recessed overflow-hidden">
-              <div class="h-full rounded-full" style="width: 96%; background-color: var(--accent-primary);"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
-              <span class="font-semibold text-[var(--text-primary)]">Clean carbs (rice, oats, fruit)</span>
-              <span class="font-semibold text-[var(--text-secondary)]">195g / 220g</span>
-            </div>
-            <div class="h-2 rounded-full surface-recessed overflow-hidden">
-              <div class="h-full rounded-full" style="width: 85%; background-color: var(--accent-primary);"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-t-sm mb-1.5 tabular-nums">
-              <span class="font-semibold text-[var(--text-primary)]">Healthy fats (nuts, ghee, eggs)</span>
-              <span class="font-semibold text-[var(--text-secondary)]">54g / 60g</span>
-            </div>
-            <div class="h-2 rounded-full surface-recessed overflow-hidden">
-              <div class="h-full rounded-full" style="width: 90%; background-color: var(--accent-primary);"></div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)] mb-2.5">
-            Meals completed today
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 1 · Pre-workout</button>
-            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 2 · High-protein lunch</button>
-            <button type="button" class="workout-pill active px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 3 · Evening whey</button>
-            <button type="button" class="workout-pill px-3.5 py-2 rounded-full text-t-sm font-semibold" onclick="this.classList.toggle('active')">Meal 4 · Light dinner</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: BODY STATS & BEFORE/AFTER PHOTO STRIP -->
-      <div id="panel-body" class="hidden animate-panel space-y-5">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Before &amp; after comparison
-            </h3>
-            <span class="text-t-xs font-semibold tabular-nums" style="color: var(--accent-dark-text);">
-              -2.5 in waist
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <!-- Week 1 Baseline -->
-            <div class="surface-recessed rounded-[16px] p-3 flex flex-col items-center text-center">
-              <div class="w-full h-32 rounded-xl overflow-hidden bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center relative border border-[var(--border-subtle)]">
-                <svg class="w-16 h-22 text-[var(--text-secondary)] opacity-65" viewBox="0 0 100 100" fill="currentColor">
-                  <circle cx="50" cy="18" r="8" />
-                  <path d="M32 32 C32 27, 68 27, 68 32 L72 55 L65 56 L62 40 L61 63 L63 92 L54 92 L50 67 L46 92 L37 92 L39 63 L38 40 L35 56 L28 55 Z" />
-                </svg>
-                <span class="status-pill absolute top-2 left-2 bg-black/70 text-white">Week 1</span>
-              </div>
-              <span class="font-display text-t-md font-bold text-[var(--text-primary)] mt-2 tabular-nums">79.4 kg</span>
-              <span class="text-t-xs text-[var(--text-muted)]">Oct 14 · Baseline</span>
-            </div>
-
-            <!-- Week 8 Current -->
-            <div class="rounded-[16px] p-3 flex flex-col items-center text-center border border-[#4B5E35]/20" style="background-color: var(--accent-tint);">
-              <div class="w-full h-32 rounded-xl overflow-hidden bg-white/60 dark:bg-black/20 flex flex-col items-center justify-center relative border border-[#4B5E35]/15">
-                <img id="week8CompareImg" src="" alt="Week 8 Front Progress" class="hidden w-full h-full object-cover" />
-                <div id="week8ComparePlaceholder" class="flex flex-col items-center justify-center">
-                  <svg class="w-16 h-22" style="color: var(--accent-primary);" viewBox="0 0 100 100" fill="currentColor">
-                    <circle cx="50" cy="18" r="7.5" />
-                    <path d="M35 32 C35 28, 65 28, 65 32 L68 54 L63 55 L60 39 L57 62 L60 92 L52 92 L50 66 L48 92 L40 92 L43 62 L40 39 L37 55 L32 54 Z" />
-                  </svg>
+                  <button
+                    type="button"
+                    id="copyWhatsAppInviteBtn"
+                    class="py-2 px-3 rounded-xl text-t-xs font-semibold active:scale-95 transition flex items-center justify-center gap-1.5"
+                    style="background-color: var(--accent-tint); color: var(--accent-dark-text);"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span>Copy WhatsApp msg</span>
+                  </button>
                 </div>
-                <span class="status-pill absolute top-2 left-2 text-white" style="background-color: var(--accent-primary);">Week 8</span>
               </div>
-              <span class="font-display text-t-md font-bold mt-2 tabular-nums" style="color: var(--accent-dark-text);">
-                <span id="compareWeightMirror">74.2</span> kg
-              </span>
-              <span class="text-t-xs font-semibold" style="color: var(--accent-dark-text);">Today · Leaner core</span>
             </div>
-          </div>
+
+            <button
+              type="submit"
+              class="olive-cta w-full h-[46px] rounded-[14px] font-display text-t-sm font-semibold flex items-center justify-center gap-2 cursor-pointer mt-2"
+            >
+              <span>Generate &amp; add to roster</span>
+            </button>
+          </form>
         </div>
 
-        <!-- Measurements Summary -->
-        <div class="surface-recessed rounded-[16px] p-4 space-y-3">
-          <div class="flex items-center justify-between text-t-sm">
-            <span class="text-[var(--text-secondary)]">Waist circumference</span>
-            <span class="font-bold text-[var(--text-primary)] tabular-nums">31.5 in (-2.5 in)</span>
-          </div>
-          <div class="flex items-center justify-between text-t-sm pt-2.5 border-t border-[var(--border-subtle)]">
-            <span class="text-[var(--text-secondary)]">Average daily steps</span>
-            <span class="font-bold text-[var(--text-primary)] tabular-nums">10,420 steps</span>
-          </div>
-          <div class="flex items-center justify-between text-t-sm pt-2.5 border-t border-[var(--border-subtle)]">
-            <span class="text-[var(--text-secondary)]">Check-in adherence</span>
-            <span class="font-bold tabular-nums" style="color: var(--accent-dark-text);">8 of 8 weeks on time</span>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- 4. RECENT CHECK-INS & COACH FEEDBACK (Clean Human Titles, Newsreader Italic Quotes, No Monospace IDs) -->
-    <section>
-      <div class="flex items-center justify-between gap-2 mb-3 px-0.5">
-        <div>
-          <h2 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-            Recent check-ins
-          </h2>
-          <p class="text-t-xs text-[var(--text-muted)] mt-0.5">
-            Tap any entry to view full macros and coach note
-          </p>
-        </div>
-        <span id="sessionCountBadge" class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-          3 logged
-        </span>
-      </div>
-
-      <div id="recentFeedList" class="space-y-3">
-        <!-- Entry 1: Last Sunday (74.5 kg — exact 0.3 kg diff to Today's 74.2 kg) -->
-        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
+        <!-- Active Onboarding Links Log -->
+        <div class="surface-card rounded-[24px] p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
             <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Sun · Sunday Physique
+              Recent magic links
             </h3>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-                -0.5 kg
-              </span>
-              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
-            <span class="font-semibold text-[var(--text-primary)]">74.5 kg · 10,920 steps</span>
-            <span>Last week</span>
-          </div>
-
-          <!-- Coach Feedback Quote in Newsreader Italic -->
-          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
-            <p class="font-quote text-[var(--text-primary)]">
-              “Waistline tightened noticeably in the side pose—keep carbs at 220g this week and push toward 73.8 kg.”
-            </p>
-            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach</span>
+            <span id="magicLinksCountBadge" class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+              3 active
             </span>
           </div>
 
-          <!-- Tap-to-Expand Macro Breakdown -->
-          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">145g</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">7h 45m</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Entry 2: Thu · Pull & Back -->
-        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Thu · Pull &amp; Back
-            </h3>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-                6/6 habits
-              </span>
-              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
-            <span class="font-semibold text-[var(--text-primary)]">74.4 kg · 11,200 steps</span>
-            <span>3 days ago</span>
-          </div>
-
-          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
-            <p class="font-quote text-[var(--text-primary)]">
-              “Zero strength drop on rows despite being 5 kg down from Week 1. Keep water at 3.5L before Sunday weigh-in.”
-            </p>
-            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach</span>
-            </span>
-          </div>
-
-          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,140 kcal</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">144g</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">7h 30m</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Entry 3: Tue · Legs & Core -->
-        <article class="checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none" data-expanded="false">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-              Tue · Legs &amp; Core
-            </h3>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="status-pill" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-                Reviewed
-              </span>
-              <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
-            <span class="font-semibold text-[var(--text-primary)]">74.5 kg · 10,410 steps</span>
-            <span>5 days ago</span>
-          </div>
-
-          <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
-            <p class="font-quote text-[var(--text-primary)]">
-              “Solid squat progression on a calorie deficit—this is the exact consistency that wins Week 8.”
-            </p>
-            <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-              — <span class="coach-signature">Coach</span>
-            </span>
-          </div>
-
-          <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">146g</span>
-              </div>
-              <div class="surface-recessed rounded-lg py-2 px-2">
-                <span class="text-t-xs text-[var(--text-muted)] block">Sleep</span>
-                <span class="text-t-sm font-bold text-[var(--text-primary)]">8h 00m</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- 5. STICKY BOTTOM PRIMARY ACTION BAR (16px CTA Text) -->
-  <div class="sticky-cta-dock fixed bottom-0 left-0 right-0 z-40">
-    <div class="mx-auto w-full max-w-[430px] px-4 py-3">
-      <button
-        id="submitCheckInBtn"
-        type="button"
-        class="olive-cta w-full h-[54px] rounded-[16px] font-display text-t-md font-semibold flex items-center justify-center gap-2 cursor-pointer tabular-nums"
-      >
-        <span id="ctaBtnLabel">Submit check-in · 3/6 habits</span>
-      </button>
+          <div id="recentMagicLinksList" class="space-y-2.5"></div>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <!-- Confirmation Toast -->
-  <div
-    id="toastBanner"
-    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-t-xs font-semibold text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
-    style="background-color: #1E2814;"
-  >
-    <span class="w-2 h-2 rounded-full bg-[#94B072]"></span>
-    <span id="toastText">Check-in synced to Coach's dashboard</span>
+  <!-- 3. CLIENT CHECK-IN REVIEW DRAWER / MODAL (Side-by-Side Photos + Coach Feedback) -->
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-[540px] rounded-[24px] p-5 sm:p-6 animate-panel my-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="modalClientName" class="font-display text-t-lg font-bold text-[var(--text-primary)]">
+              Rohan
+            </h3>
+            <span id="modalStatusPill" class="status-pill" style="background-color: var(--amber-tint); color: var(--amber-text);">
+              Needs review
+            </span>
+          </div>
+          <p id="modalProgramSub" class="text-t-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
+            Week 8 · 12-Week Fat Loss · 14-day streak
+          </p>
+        </div>
+
+        <button id="closeReviewModalBtn" type="button" class="w-8 h-8 rounded-full surface-recessed flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Weight & Habits Snapshot Strip -->
+      <div class="grid grid-cols-3 gap-2.5 mb-4 tabular-nums">
+        <div class="surface-recessed rounded-[14px] p-3">
+          <span class="text-t-xs text-[var(--text-muted)] block">Sunday weight</span>
+          <span id="modalWeightVal" class="font-display text-t-md font-bold text-[var(--text-primary)]">74.2 kg</span>
+          <span id="modalWeightDelta" class="text-t-xs font-semibold block" style="color: var(--accent-dark-text);">-5.2 kg total</span>
+        </div>
+        <div class="surface-recessed rounded-[14px] p-3">
+          <span class="text-t-xs text-[var(--text-muted)] block">Daily habits</span>
+          <span id="modalHabitsVal" class="font-display text-t-md font-bold text-[var(--text-primary)]">5 / 6</span>
+          <span class="text-t-xs text-[var(--text-secondary)] block">83% adherence</span>
+        </div>
+        <div class="surface-recessed rounded-[14px] p-3">
+          <span class="text-t-xs text-[var(--text-muted)] block">Macros &amp; steps</span>
+          <span id="modalCaloriesVal" class="font-display text-t-md font-bold text-[var(--text-primary)]">2,150 kcal</span>
+          <span id="modalStepsVal" class="text-t-xs text-[var(--text-secondary)] block">10,920 steps</span>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Physique Comparison -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-t-xs font-semibold text-[var(--text-secondary)]">Side-by-side physique comparison</span>
+          <div class="surface-recessed p-0.5 rounded-lg inline-flex gap-0.5">
+            <button type="button" data-modal-pose="front" class="modal-pose-btn segment-btn active px-2.5 py-1 rounded-md text-t-xs font-semibold">Front</button>
+            <button type="button" data-modal-pose="side" class="modal-pose-btn segment-btn px-2.5 py-1 rounded-md text-t-xs font-semibold">Side</button>
+            <button type="button" data-modal-pose="back" class="modal-pose-btn segment-btn px-2.5 py-1 rounded-md text-t-xs font-semibold">Back</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Week 1 Baseline -->
+          <div class="surface-recessed rounded-[16px] p-3 flex flex-col items-center text-center">
+            <div class="w-full h-28 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center relative border border-[var(--border-subtle)]">
+              <svg id="modalPoseSvgBefore" class="w-16 h-20 text-[var(--text-secondary)] opacity-65" viewBox="0 0 100 100" fill="currentColor"></svg>
+              <span class="status-pill absolute top-2 left-2 bg-black/70 text-white">Week 1</span>
+            </div>
+            <span id="modalStartWeightLabel" class="text-t-xs font-bold text-[var(--text-primary)] mt-2 tabular-nums">79.4 kg · Baseline</span>
+          </div>
+
+          <!-- Current Week -->
+          <div class="rounded-[16px] p-3 flex flex-col items-center text-center border border-[#4B5E35]/20" style="background-color: var(--accent-tint);">
+            <div class="w-full h-28 rounded-xl bg-white/60 dark:bg-black/20 flex items-center justify-center relative border border-[#4B5E35]/15">
+              <svg id="modalPoseSvgAfter" class="w-16 h-20" style="color: var(--accent-primary);" viewBox="0 0 100 100" fill="currentColor"></svg>
+              <span id="modalCurrentWeekPill" class="status-pill absolute top-2 left-2 text-white" style="background-color: var(--accent-primary);">Week 8</span>
+            </div>
+            <span id="modalCurrentWeightLabel" class="text-t-xs font-bold mt-2 tabular-nums" style="color: var(--accent-dark-text);">74.2 kg · Today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coach Feedback Composer -->
+      <div>
+        <label for="modalCoachNoteInput" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
+          Coach feedback note (appears directly on client’s portal)
+        </label>
+        <textarea
+          id="modalCoachNoteInput"
+          rows="2"
+          class="w-full px-3.5 py-2.5 rounded-xl surface-recessed font-quote text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)] resize-none"
+        ></textarea>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-2.5">
+        <button
+          type="button"
+          id="modalCopyClientLinkBtn"
+          class="px-4 h-[46px] rounded-xl surface-recessed text-t-xs font-semibold text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition"
+        >
+          Copy client link
+        </button>
+        <button
+          type="button"
+          id="modalSaveFeedbackBtn"
+          class="olive-cta flex-1 h-[46px] rounded-xl font-display text-t-sm font-semibold cursor-pointer"
+        >
+          Send feedback &amp; mark reviewed
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- 6. WHITE-LABEL BRANDING CUSTOMIZER MODAL -->
-  <div id="customizerModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-4">
+  <!-- 4. WHITE-LABEL BRAND CUSTOMIZER MODAL -->
+  <div id="brandModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-[2px] p-4">
     <div class="surface-card w-full max-w-[390px] rounded-[24px] p-5 animate-panel">
       <div class="flex items-center justify-between mb-4">
         <div>
           <span class="text-t-xs font-semibold text-[var(--text-muted)] block">White-label demo studio</span>
-          <h3 class="font-display text-t-md font-bold text-[var(--text-primary)]">Customize brand preview</h3>
+          <h3 class="font-display text-t-md font-bold text-[var(--text-primary)]">Customize coach brand</h3>
         </div>
-        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full surface-recessed flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-bold">
+        <button id="closeBrandModalBtn" type="button" class="w-8 h-8 rounded-full surface-recessed flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-bold">
           ✕
         </button>
       </div>
 
       <div class="space-y-3">
         <div>
-          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Brand name</label>
+          <label for="inputBrandName" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coaching brand name</label>
           <input id="inputBrandName" type="text" value="Coach Fitness" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
         </div>
 
         <div>
-          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coach label</label>
-          <input id="inputCoachName" type="text" value="Coach" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
-        </div>
-
-        <div>
-          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Client name</label>
-          <input id="inputClientName" type="text" value="Rohan" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
-        </div>
-
-        <div>
-          <label class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Surface theme</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="themePaperBtn" class="py-2.5 px-3 rounded-xl text-t-sm font-semibold border border-[var(--accent-primary)]" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-              Paper &amp; Olive
-            </button>
-            <button type="button" id="themeDarkBtn" class="py-2.5 px-3 rounded-xl text-t-sm font-semibold surface-recessed text-[var(--text-secondary)]">
-              Dark Athletic
-            </button>
-          </div>
+          <label for="inputCoachRoleTitle" class="text-t-xs font-semibold text-[var(--text-secondary)] block mb-1">Coach signature</label>
+          <input id="inputCoachRoleTitle" type="text" value="Coach" class="w-full px-3.5 py-2.5 rounded-xl surface-recessed text-t-sm font-semibold text-[var(--text-primary)] outline-none border border-transparent focus:border-[var(--accent-primary)]" />
         </div>
       </div>
 
-      <button id="applyBrandBtn" type="button" class="olive-cta w-full h-[48px] rounded-xl font-display text-t-md font-semibold mt-5">
-        Apply to live screen
+      <button id="applyBrandBtn" type="button" class="olive-cta w-full h-[46px] rounded-xl font-display text-t-sm font-semibold mt-5">
+        Apply to live dashboard
       </button>
     </div>
   </div>
 
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-t-xs font-semibold text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+    style="background-color: #1E2814;"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#94B072]"></span>
+    <span id="toastText">Action completed</span>
+  </div>
+
   <script>
-    // Central Consistent Data Model (Reconciled: W1 79.4 -> W7 74.5 -> W8 74.2 = -0.3 kg vs Wk 7 & -5.2 kg total)
-    const state = {
+    // Central Reconciled State
+    const appState = {
       brandName: 'Coach Fitness',
-      coachName: 'Coach',
-      clientName: 'Rohan',
-      startWeight: 79.4,
-      weeklyWeights: [79.4, 78.5, 77.7, 76.9, 76.0, 75.0, 74.5, 74.2],
-      week8Goal: 73.8,
-      weight: 74.2,
-      selectedWorkout: 'Push Strength',
-      selectedAngle: 'front',
-      ghostEnabled: true,
-      anglePhotos: {
-        front: null,
-        side: null,
-        back: null
-      },
-      loggedCount: 3,
-      theme: 'paper'
+      coachSignature: 'Coach',
+      theme: 'paper',
+      activeFilter: 'all',
+      searchQuery: '',
+      selectedClientId: null,
+      modalPose: 'front',
+      clients: [
+        {
+          id: 'rohan-81a',
+          name: 'Rohan',
+          program: '12-Week Fat Loss',
+          week: 8,
+          streak: 14,
+          status: 'needs_review',
+          startWeight: 79.4,
+          currentWeight: 74.2,
+          goalWeight: 73.8,
+          weeklyTrend: [79.4, 78.5, 77.7, 76.9, 76.0, 75.0, 74.5, 74.2],
+          habitsDone: 5,
+          habitsTotal: 6,
+          calories: 2150,
+          steps: '10,920',
+          submittedAt: 'Today, 9:14 AM',
+          token: 'rn-74k2',
+          coachNote: 'Waistline tightened noticeably in the side pose—keep carbs at 220g this week and push toward 73.8 kg.'
+        },
+        {
+          id: 'priya-42b',
+          name: 'Priya Nair',
+          program: 'PCOS Metabolic Reset',
+          week: 6,
+          streak: 19,
+          status: 'needs_review',
+          startWeight: 67.8,
+          currentWeight: 64.1,
+          goalWeight: 62.0,
+          weeklyTrend: [67.8, 67.1, 66.5, 65.8, 65.0, 64.1],
+          habitsDone: 6,
+          habitsTotal: 6,
+          calories: 1750,
+          steps: '11,400',
+          submittedAt: 'Today, 8:42 AM',
+          token: 'pn-64m1',
+          coachNote: '6/6 habits all week and zero sugar cravings—stay steady at 1,750 kcal for Week 7.'
+        },
+        {
+          id: 'kabir-19c',
+          name: 'Kabir Malhotra',
+          program: 'Lean Muscle Gain',
+          week: 5,
+          streak: 11,
+          status: 'needs_review',
+          startWeight: 68.0,
+          currentWeight: 70.4,
+          goalWeight: 72.5,
+          weeklyTrend: [68.0, 68.6, 69.1, 69.8, 70.4],
+          habitsDone: 5,
+          habitsTotal: 6,
+          calories: 2750,
+          steps: '8,600',
+          submittedAt: 'Today, 10:05 AM',
+          token: 'km-70p9',
+          coachNote: 'Clean +0.6 kg lean gain this week without waist spill—bump post-workout carbs by 25g.'
+        },
+        {
+          id: 'meera-55d',
+          name: 'Meera Joshi',
+          program: 'Executive Body Recomp',
+          week: 10,
+          streak: 28,
+          status: 'reviewed',
+          startWeight: 63.5,
+          currentWeight: 58.6,
+          goalWeight: 58.0,
+          weeklyTrend: [63.5, 62.8, 62.1, 61.5, 60.9, 60.2, 59.6, 59.1, 58.8, 58.6],
+          habitsDone: 6,
+          habitsTotal: 6,
+          calories: 1680,
+          steps: '10,850',
+          submittedAt: 'Yesterday, 7:50 PM',
+          token: 'mj-58r4',
+          coachNote: 'Almost at 58.0 kg target—shoulders and upper back definition look sharp.'
+        },
+        {
+          id: 'dev-90e',
+          name: 'Devansh Kulkarni',
+          program: '12-Week Fat Loss',
+          week: 4,
+          streak: 9,
+          status: 'reviewed',
+          startWeight: 86.2,
+          currentWeight: 83.4,
+          goalWeight: 79.0,
+          weeklyTrend: [86.2, 85.3, 84.3, 83.4],
+          habitsDone: 4,
+          habitsTotal: 6,
+          calories: 2250,
+          steps: '9,450',
+          submittedAt: 'Yesterday, 6:15 PM',
+          token: 'dk-83x7',
+          coachNote: 'Down 2.8 kg in 4 weeks—focus on hitting 7.5h sleep this coming week.'
+        },
+        {
+          id: 'sneha-31f',
+          name: 'Sneha Reddy',
+          program: '12-Week Fat Loss',
+          week: 1,
+          streak: 0,
+          status: 'pending',
+          startWeight: 71.0,
+          currentWeight: 71.0,
+          goalWeight: 65.0,
+          weeklyTrend: [71.0],
+          habitsDone: 0,
+          habitsTotal: 6,
+          calories: 1850,
+          steps: '—',
+          submittedAt: 'Invite link sent',
+          token: 'sr-71w3',
+          coachNote: 'Welcome aboard! Complete your first Sunday weigh-in and front/side/back photos.'
+        }
+      ],
+      recentLinks: [
+        { name: 'Rohan', token: 'rn-74k2', program: '12-Week Fat Loss', status: 'Active · Wk 8' },
+        { name: 'Priya Nair', token: 'pn-64m1', program: 'PCOS Metabolic Reset', status: 'Active · Wk 6' },
+        { name: 'Sneha Reddy', token: 'sr-71w3', program: '12-Week Fat Loss', status: 'Invite Sent' }
+      ]
     };
 
-    const poseTemplates = {
+    const poseSilhouettes = {
       front: {
-        title: 'Upload front relaxed pose',
-        sub: 'Align shoulders and waist with the Week 7 ghost guide for accurate comparison',
-        ghost: `<circle cx="50" cy="18" r="8" /><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" />`,
-        outline: `<circle cx="50" cy="18" r="7.5" /><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
+        before: '<circle cx="50" cy="18" r="8" /><path d="M32 32 C32 27, 68 27, 68 32 L72 55 L65 56 L62 40 L61 63 L63 92 L54 92 L50 67 L46 92 L37 92 L39 63 L38 40 L35 56 L28 55 Z" />',
+        after: '<circle cx="50" cy="18" r="7.5" /><path d="M35 32 C35 28, 65 28, 65 32 L68 54 L63 55 L60 39 L57 62 L60 92 L52 92 L50 66 L48 92 L40 92 L43 62 L40 39 L37 55 L32 54 Z" />'
       },
       side: {
-        title: 'Upload side profile pose',
-        sub: 'Stand sideways with arms relaxed at your sides to track midsection depth',
-        ghost: `<circle cx="51" cy="18" r="7.5" /><path d="M44 30 C44 27, 58 28, 59 34 L57 57 L58 92 L47 92 L45 60 L43 44 Z" />`,
-        outline: `<circle cx="51" cy="18" r="7" /><path d="M44 30 C44 27, 58 28, 59 34 L57 57 L58 92 L47 92 L45 60 L43 44 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
+        before: '<circle cx="51" cy="18" r="8" /><path d="M41 30 C41 27, 61 28, 62 34 L60 57 L60 92 L46 92 L44 60 L41 44 Z" />',
+        after: '<circle cx="51" cy="18" r="7.5" /><path d="M44 30 C44 27, 58 28, 59 34 L57 57 L58 92 L47 92 L45 60 L43 44 Z" />'
       },
       back: {
-        title: 'Upload back relaxed pose',
-        sub: 'Capture upper back taper and lower-back tightness against the Week 7 guide',
-        ghost: `<circle cx="50" cy="18" r="8" /><path d="M33 32 C33 27, 67 27, 67 32 L71 53 L64 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L36 55 L29 53 Z" />`,
-        outline: `<circle cx="50" cy="18" r="7.5" /><path d="M33 32 C33 27, 67 27, 67 32 L71 53 L64 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L36 55 L29 53 Z" stroke-dasharray="4 3" /><path d="M14 22 V14 H22 M78 14 H86 V22 M86 78 V86 H78 M22 86 H14 V78" stroke-width="1.6" opacity="0.55" />`
+        before: '<circle cx="50" cy="18" r="8" /><path d="M31 32 C31 27, 69 27, 69 32 L73 53 L65 55 L62 38 L60 62 L62 92 L54 92 L50 66 L46 92 L38 92 L40 62 L38 38 L35 55 L27 53 Z" />',
+        after: '<circle cx="50" cy="18" r="7.5" /><path d="M33 32 C33 27, 67 27, 67 32 L71 53 L64 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L36 55 L29 53 Z" />'
       }
     };
 
-    // DOM References
-    const habitPillsContainer = document.getElementById('habitPills');
-    const habitHeroCount = document.getElementById('habitHeroCount');
-    const habitRingCircle = document.getElementById('habitRingCircle');
-    const habitPercentTag = document.getElementById('habitPercentTag');
-    const habitSubtext = document.getElementById('habitSubtext');
-    const statusBadge = document.getElementById('statusBadge');
-    const submitCheckInBtn = document.getElementById('submitCheckInBtn');
-    const ctaBtnLabel = document.getElementById('ctaBtnLabel');
-    const weightNumberInput = document.getElementById('weightNumberInput');
-    const recentFeedList = document.getElementById('recentFeedList');
-    const sessionCountBadge = document.getElementById('sessionCountBadge');
-    const toastBanner = document.getElementById('toastBanner');
-    const toastText = document.getElementById('toastText');
-
-    // 1. Render Interactive SVG Weight Sparkline (Wk 1 to Wk 8)
-    function renderSparkline() {
-      const weights = [...state.weeklyWeights];
-      weights[7] = state.weight;
-
-      const minW = Math.min(...weights, state.week8Goal) - 0.5;
-      const maxW = Math.max(...weights) + 0.5;
-      const width = 320;
-      const padX = 18;
-      const topY = 14;
-      const bottomY = 52;
-
-      const coords = weights.map((w, idx) => {
-        const x = padX + (idx / (weights.length - 1)) * (width - padX * 2);
-        const norm = (w - minW) / (maxW - minW || 1);
-        const y = bottomY - norm * (bottomY - topY);
-        return { x: +x.toFixed(1), y: +y.toFixed(1), w, wk: idx + 1 };
-      });
-
-      const lineD = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`).join(' ');
-      const areaD = `${lineD} L ${coords[coords.length - 1].x} 60 L ${coords[0].x} 60 Z`;
-
-      document.getElementById('sparklineLine').setAttribute('d', lineD);
-      document.getElementById('sparklineArea').setAttribute('d', areaD);
-
-      const pointsGroup = document.getElementById('sparklinePoints');
-      pointsGroup.innerHTML = coords
-        .map((pt, idx) => {
-          const isLast = idx === coords.length - 1;
-          const isFirst = idx === 0;
-          const label = isFirst ? `${pt.w.toFixed(1)}` : isLast ? `${pt.w.toFixed(1)} kg` : '';
-          return `
-            <g>
-              <circle cx="${pt.x}" cy="${pt.y}" r="${isLast ? 4.4 : 2.6}" fill="${isLast ? 'var(--accent-primary)' : 'var(--bg-card)'}" stroke="var(--accent-primary)" stroke-width="${isLast ? 2 : 1.7}" />
-              <text x="${pt.x}" y="71" text-anchor="middle" font-size="10" font-weight="${isLast ? '700' : '600'}" fill="${isLast ? 'var(--accent-dark-text)' : 'var(--text-muted)'}">W${pt.wk}</text>
-              ${label ? `<text x="${isLast ? pt.x - 6 : pt.x + 8}" y="${Math.max(10, pt.y - 7)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">${label}</text>` : ''}
-            </g>
-          `;
-        })
-        .join('');
-
-      // Sync -5.2 kg Hero Numeral & Range Label
-      const diffFromStart = +(state.weight - state.startWeight).toFixed(1);
-      const heroDeltaNumEl = document.getElementById('heroTotalDeltaNum');
-      const heroDeltaUnitEl = document.getElementById('heroTotalDeltaUnit');
-
-      if (diffFromStart <= 0) {
-        heroDeltaNumEl.textContent = `-${Math.abs(diffFromStart).toFixed(1)}`;
-        heroDeltaUnitEl.textContent = 'kg lost';
-      } else {
-        heroDeltaNumEl.textContent = `+${diffFromStart.toFixed(1)}`;
-        heroDeltaUnitEl.textContent = 'kg gained';
-      }
-
-      document.getElementById('sparklineRangeText').textContent = `${state.startWeight.toFixed(1)} → ${state.weight.toFixed(1)} kg`;
-      document.getElementById('compareWeightMirror').textContent = state.weight.toFixed(1);
-    }
-
-    // 2. Sync Weight Math, Last Week Comparison (74.5 kg), & Full-Width Weekly Goal
-    function syncWeightUI() {
-      weightNumberInput.value = state.weight.toFixed(1);
-      const lastWeekWeight = state.weeklyWeights[6]; // 74.5 kg
-      const changeFromLastWeek = +(state.weight - lastWeekWeight).toFixed(1);
-
-      const wk7Badge = document.getElementById('weeklyDeltaPill');
-      if (changeFromLastWeek <= 0) {
-        wk7Badge.textContent = `-${Math.abs(changeFromLastWeek).toFixed(1)} kg vs wk 7`;
-        document.getElementById('weightComparisonLine').innerHTML =
-          `Down <strong class="font-semibold" style="color: var(--accent-dark-text);">${Math.abs(changeFromLastWeek).toFixed(1)} kg</strong> from last week (${lastWeekWeight.toFixed(1)} kg)`;
-      } else {
-        wk7Badge.textContent = `+${changeFromLastWeek.toFixed(1)} kg vs wk 7`;
-        document.getElementById('weightComparisonLine').innerHTML =
-          `Up <strong class="font-semibold text-[var(--text-primary)]">${changeFromLastWeek.toFixed(1)} kg</strong> from last week (${lastWeekWeight.toFixed(1)} kg)`;
-      }
-
-      // Full-Width Wrapping Weekly Goal Copy
-      const leftToGoal = +(state.weight - state.week8Goal).toFixed(1);
-      const stakesTextEl = document.getElementById('weeklyStakesText');
-      if (leftToGoal <= 0) {
-        stakesTextEl.textContent = `Week 8 goal of ${state.week8Goal.toFixed(1)} kg unlocked! Ahead by ${Math.abs(leftToGoal).toFixed(1)} kg.`;
-      } else {
-        stakesTextEl.textContent = `${leftToGoal.toFixed(1)} kg left to hit Week 8 goal of ${state.week8Goal.toFixed(1)} kg.`;
-      }
-
-      renderSparkline();
-    }
-
-    document.getElementById('weightMinusBtn').addEventListener('click', () => {
-      state.weight = Math.max(35, +(state.weight - 0.1).toFixed(1));
-      syncWeightUI();
-    });
-
-    document.getElementById('weightPlusBtn').addEventListener('click', () => {
-      state.weight = Math.min(220, +(state.weight + 0.1).toFixed(1));
-      syncWeightUI();
-    });
-
-    weightNumberInput.addEventListener('change', () => {
-      const parsed = parseFloat(weightNumberInput.value);
-      if (!isNaN(parsed) && parsed >= 35 && parsed <= 220) {
-        state.weight = +parsed.toFixed(1);
-      }
-      syncWeightUI();
-    });
-
-    // 3. Habit Toggles, 48px Hero Counter, SVG Ring, Status Pill, & Sticky CTA
-    function syncHabitAndCtaState() {
-      const pills = habitPillsContainer.querySelectorAll('.tactile-habit');
-      const total = pills.length;
-      const done = habitPillsContainer.querySelectorAll('.tactile-habit.active').length;
-      const pct = Math.round((done / total) * 100);
-
-      // Update 48px Hero Counter ("3/6")
-      habitHeroCount.textContent = `${done}/${total}`;
-
-      // SVG Ring circumference = 2 * PI * 16 = 100.53
-      const circumference = 100.53;
-      const offset = circumference - (done / total) * circumference;
-      habitRingCircle.style.strokeDashoffset = offset.toFixed(2);
-      habitPercentTag.textContent = `${pct}%`;
-
-      const remaining = total - done;
-      habitSubtext.textContent =
-        remaining === 0 ? 'All 6 habits completed today' : `Tap to check off · ${remaining} left for 100%`;
-
-      // Status Pill (Sole uppercase tier)
-      if (done === total) {
-        statusBadge.textContent = 'On track';
-        statusBadge.style.backgroundColor = 'var(--accent-tint)';
-        statusBadge.style.color = 'var(--accent-dark-text)';
-      } else {
-        statusBadge.textContent = 'In progress';
-        statusBadge.style.backgroundColor = 'var(--amber-tint)';
-        statusBadge.style.color = 'var(--amber-text)';
-      }
-
-      // Sticky Bottom CTA Label
-      ctaBtnLabel.textContent = `Submit check-in · ${done}/${total} habits`;
-    }
-
-    habitPillsContainer.addEventListener('click', (e) => {
-      const pill = e.target.closest('.tactile-habit');
-      if (!pill) return;
-      pill.classList.toggle('active');
-      syncHabitAndCtaState();
-    });
-
-    // 4. Workout Split Single-Select
-    document.getElementById('workoutPills').addEventListener('click', (e) => {
-      const pill = e.target.closest('.workout-pill');
-      if (!pill) return;
-      document.querySelectorAll('#workoutPills .workout-pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      state.selectedWorkout = pill.getAttribute('data-workout');
-    });
-
-    // 5. Guided Physique Photo Upload (Front / Side / Back + Ghost Guide)
-    function renderAngleGuide() {
-      const angle = state.selectedAngle;
-      const tpl = poseTemplates[angle];
-      const existingDataUrl = state.anglePhotos[angle];
-
-      document.querySelectorAll('.angle-tab-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-angle') === angle);
-      });
-
-      if (existingDataUrl) {
-        document.getElementById('angleUploadedImg').src = existingDataUrl;
-        document.getElementById('angleUploadedView').classList.remove('hidden');
-        document.getElementById('angleGuideView').classList.add('hidden');
-      } else {
-        document.getElementById('angleUploadedView').classList.add('hidden');
-        document.getElementById('angleGuideView').classList.remove('hidden');
-        document.getElementById('ghostOverlaySvg').innerHTML = tpl.ghost;
-        document.getElementById('poseOutlineSvg').innerHTML = tpl.outline;
-        document.getElementById('anglePromptTitle').textContent = tpl.title;
-        document.getElementById('anglePromptSub').textContent = tpl.sub;
-      }
-    }
-
-    document.querySelectorAll('.angle-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedAngle = btn.getAttribute('data-angle');
-        renderAngleGuide();
-      });
-    });
-
-    document.getElementById('toggleGhostBtn').addEventListener('click', () => {
-      state.ghostEnabled = !state.ghostEnabled;
-      const ghostSvg = document.getElementById('ghostOverlaySvg');
-      const toggleText = document.getElementById('ghostToggleText');
-      if (state.ghostEnabled) {
-        ghostSvg.style.opacity = '0.25';
-        toggleText.textContent = 'Week 7 ghost: On';
-      } else {
-        ghostSvg.style.opacity = '0';
-        toggleText.textContent = 'Week 7 ghost: Off';
-      }
-    });
-
-    document.getElementById('physiquePhotoInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const angle = state.selectedAngle;
-        state.anglePhotos[angle] = ev.target.result;
-        document.getElementById(`angleDot-${angle}`).classList.remove('hidden');
-        renderAngleGuide();
-
-        if (angle === 'front') {
-          const compareImg = document.getElementById('week8CompareImg');
-          compareImg.src = ev.target.result;
-          compareImg.classList.remove('hidden');
-          document.getElementById('week8ComparePlaceholder').classList.add('hidden');
-        }
-        showToast(`${angle.charAt(0).toUpperCase() + angle.slice(1)} pose photo attached`);
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    // 6. Main Tab Switching & Compare Photos Shortcut
-    function switchMainTab(target) {
-      document.querySelectorAll('[data-tab]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-tab') === target);
-      });
-      ['log', 'macros', 'body'].forEach((panelKey) => {
-        const panel = document.getElementById(`panel-${panelKey}`);
-        panel.classList.toggle('hidden', panelKey !== target);
-      });
-    }
-
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchMainTab(btn.getAttribute('data-tab')));
-    });
-
-    document.getElementById('jumpBeforeAfterBtn').addEventListener('click', () => {
-      switchMainTab('body');
-      document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    // 7. Tap-to-Expand Recent Check-Ins Cards
-    recentFeedList.addEventListener('click', (e) => {
-      const card = e.target.closest('.checkin-card');
-      if (!card) return;
-      const details = card.querySelector('.expand-details');
-      const chevron = card.querySelector('.chevron-icon');
-      const isExpanded = card.getAttribute('data-expanded') === 'true';
-
-      card.setAttribute('data-expanded', String(!isExpanded));
-      details.classList.toggle('hidden', isExpanded);
-      chevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-
-    // 8. Submit Check-In Interaction
+    // Toast Helper
     let toastTimer = null;
     function showToast(msg) {
-      toastText.textContent = msg;
-      toastBanner.style.opacity = '1';
-      toastBanner.style.transform = 'translate(-50%, -4px)';
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.style.opacity = '1';
+      banner.style.transform = 'translate(-50%, -4px)';
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toastBanner.style.opacity = '0';
-        toastBanner.style.transform = 'translate(-50%, 0)';
+        banner.style.opacity = '0';
+        banner.style.transform = 'translate(-50%, 0)';
       }, 2800);
     }
 
-    submitCheckInBtn.addEventListener('click', () => {
-      const rawCoach = state.coachName.trim() || 'Coach';
-      const coachLabel = /^coach\b/i.test(rawCoach) ? rawCoach : `Coach ${rawCoach}`;
-      const doneCount = habitPillsContainer.querySelectorAll('.tactile-habit.active').length;
-      const diffVsWk7 = +(state.weight - state.weeklyWeights[6]).toFixed(1);
-      const deltaLabel = diffVsWk7 <= 0 ? `-${Math.abs(diffVsWk7).toFixed(1)} kg` : `+${diffVsWk7.toFixed(1)} kg`;
-
-      state.loggedCount += 1;
-      sessionCountBadge.textContent = `${state.loggedCount} logged`;
-
-      submitCheckInBtn.classList.add('submitted');
-      ctaBtnLabel.textContent = `Check-in sent to ${coachLabel}`;
-
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const newCard = document.createElement('article');
-      newCard.className = 'checkin-card surface-card rounded-[20px] p-4 cursor-pointer select-none animate-panel border border-[#4B5E35]/30';
-      newCard.setAttribute('data-expanded', 'false');
-      newCard.innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <h3 class="font-display text-t-md font-semibold text-[var(--text-primary)]">
-            Sun · ${state.selectedWorkout}
-          </h3>
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <span class="status-pill tabular-nums" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
-              ${deltaLabel}
-            </span>
-            <svg class="chevron-icon w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-t-xs text-[var(--text-secondary)] mb-3 tabular-nums">
-          <span class="font-semibold text-[var(--text-primary)]">${state.weight.toFixed(1)} kg · ${doneCount}/6 habits</span>
-          <span>Just now, ${timeStr}</span>
-        </div>
-        <div class="surface-recessed rounded-[12px] px-3.5 py-2.5">
-          <p class="font-quote text-[var(--text-primary)]">
-            “Check-in received—reviewing your ${state.weight.toFixed(1)} kg weigh-in and ${state.selectedWorkout.toLowerCase()} log shortly.”
-          </p>
-          <span class="text-t-xs font-semibold text-[var(--text-muted)] block mt-1">
-            — ${coachLabel}
-          </span>
-        </div>
-        <div class="expand-details hidden mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 tabular-nums">
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="surface-recessed rounded-lg py-2 px-2">
-              <span class="text-t-xs text-[var(--text-muted)] block">Calories</span>
-              <span class="text-t-sm font-bold text-[var(--text-primary)]">2,150 kcal</span>
-            </div>
-            <div class="surface-recessed rounded-lg py-2 px-2">
-              <span class="text-t-xs text-[var(--text-muted)] block">Protein</span>
-              <span class="text-t-sm font-bold text-[var(--text-primary)]">142g</span>
-            </div>
-            <div class="surface-recessed rounded-lg py-2 px-2">
-              <span class="text-t-xs text-[var(--text-muted)] block">Habits</span>
-              <span class="text-t-sm font-bold text-[var(--text-primary)]">${doneCount} / 6</span>
-            </div>
-          </div>
-        </div>
+    // Build Mini Sparkline SVG for Roster Row
+    function buildMiniSparkline(points) {
+      if (!points || points.length < 2) {
+        return `<svg viewBox="0 0 84 26" class="w-[84px] h-[26px] overflow-visible"><line x1="6" y1="13" x2="78" y2="13" stroke="var(--border-dashed)" stroke-width="2" stroke-dasharray="3 3" /><circle cx="78" cy="13" r="3" fill="var(--accent-primary)" /></svg>`;
+      }
+      const min = Math.min(...points) - 0.3;
+      const max = Math.max(...points) + 0.3;
+      const coords = points.map((val, idx) => {
+        const x = 6 + (idx / (points.length - 1)) * 72;
+        const norm = (val - min) / (max - min || 1);
+        const y = 22 - norm * 18;
+        return { x: +x.toFixed(1), y: +y.toFixed(1) };
+      });
+      const d = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const last = coords[coords.length - 1];
+      return `
+        <svg viewBox="0 0 84 26" class="w-[84px] h-[26px] overflow-visible">
+          <path d="${d}" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${last.x}" cy="${last.y}" r="3" fill="var(--accent-primary)" />
+        </svg>
       `;
-      recentFeedList.prepend(newCard);
+    }
 
-      showToast(`Week 8 check-in sent to ${coachLabel}`);
+    // Build Unique URL for Any Client
+    function buildClientMagicUrl(name, token, goalWeight) {
+      const slug = (name || 'client')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'client';
+      const brandParam = encodeURIComponent(appState.brandName);
+      const clientParam = encodeURIComponent((name || 'Client').split(' ')[0]);
+      const goalParam = encodeURIComponent(goalWeight || '70.0');
+      return `https://portal.coachfitness.app/c/${slug}-${token}?brand=${brandParam}&client=${clientParam}&goal=${goalParam}`;
+    }
 
-      setTimeout(() => {
-        submitCheckInBtn.classList.remove('submitted');
-        syncHabitAndCtaState();
-      }, 3000);
-    });
+    // Render Roster & Filter Counts
+    function renderRoster() {
+      const listEl = document.getElementById('clientRosterList');
+      const all = appState.clients;
 
-    // 9. White-Label Branding Customizer & Query Param Support
-    function applyBrandUI() {
-      document.title = `${state.brandName} — Client Transformation Portal`;
-      document.getElementById('brandWordmarkDisplay').textContent = state.brandName;
-      document.getElementById('coachNameDisplay').textContent = state.coachName;
-      document.getElementById('clientNameDisplay').textContent = state.clientName;
+      const needsReviewCount = all.filter((c) => c.status === 'needs_review').length;
+      const reviewedCount = all.filter((c) => c.status === 'reviewed').length;
+      const pendingCount = all.filter((c) => c.status === 'pending').length;
 
-      document.querySelectorAll('.coach-signature').forEach((el) => {
-        el.textContent = state.coachName;
+      document.getElementById('countAll').textContent = all.length;
+      document.getElementById('countNeedsReview').textContent = needsReviewCount;
+      document.getElementById('countReviewed').textContent = reviewedCount;
+      document.getElementById('countPending').textContent = pendingCount;
+
+      document.getElementById('kpiNeedsReviewBadge').textContent =
+        needsReviewCount === 0 ? 'All reviewed' : `${needsReviewCount} to review`;
+      document.getElementById('kpiNeedsReviewBadge').style.backgroundColor =
+        needsReviewCount === 0 ? 'var(--accent-tint)' : 'var(--amber-tint)';
+      document.getElementById('kpiNeedsReviewBadge').style.color =
+        needsReviewCount === 0 ? 'var(--accent-dark-text)' : 'var(--amber-text)';
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const filtered = all.filter((client) => {
+        const matchesFilter = appState.activeFilter === 'all' || client.status === appState.activeFilter;
+        const matchesQuery =
+          !q ||
+          client.name.toLowerCase().includes(q) ||
+          client.program.toLowerCase().includes(q);
+        return matchesFilter && matchesQuery;
       });
 
-      document.getElementById('inputBrandName').value = state.brandName;
-      document.getElementById('inputCoachName').value = state.coachName;
-      document.getElementById('inputClientName').value = state.clientName;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="surface-recessed rounded-[18px] p-6 text-center">
+            <p class="text-t-sm font-semibold text-[var(--text-primary)]">No matching clients</p>
+            <p class="text-t-xs text-[var(--text-muted)] mt-1">Clear the search filter or generate a new onboarding link on the right.</p>
+          </div>
+        `;
+        return;
+      }
 
-      if (state.theme === 'dark') {
-        document.body.classList.add('theme-dark');
-        document.getElementById('themeDarkBtn').style.border = '1px solid var(--accent-primary)';
-        document.getElementById('themeDarkBtn').style.color = 'var(--text-primary)';
-        document.getElementById('themePaperBtn').style.border = '1px solid transparent';
+      listEl.innerHTML = filtered
+        .map((c) => {
+          const initials = c.name
+            .split(' ')
+            .map((p) => p[0])
+            .join('')
+            .slice(0, 2)
+            .toUpperCase();
+          const delta = +(c.currentWeight - c.startWeight).toFixed(1);
+          const deltaText =
+            c.status === 'pending'
+              ? 'Awaiting 1st log'
+              : delta <= 0
+              ? `${delta.toFixed(1)} kg total`
+              : `+${delta.toFixed(1)} kg total`;
+
+          let pillStyle = 'background-color: var(--amber-tint); color: var(--amber-text);';
+          let pillLabel = 'Needs review';
+          if (c.status === 'reviewed') {
+            pillStyle = 'background-color: var(--accent-tint); color: var(--accent-dark-text);';
+            pillLabel = 'Reviewed';
+          } else if (c.status === 'pending') {
+            pillStyle = 'background-color: var(--bg-recessed); color: var(--text-secondary);';
+            pillLabel = 'Invite sent';
+          }
+
+          return `
+            <article
+              class="client-row surface-card rounded-[20px] p-4 transition cursor-pointer"
+              data-client-id="${c.id}"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Left: Avatar + Name + Program -->
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full flex items-center justify-center font-display text-t-sm font-bold flex-shrink-0" style="background-color: var(--accent-tint); color: var(--accent-dark-text);">
+                    ${initials}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-display text-t-md font-bold text-[var(--text-primary)] truncate">
+                        ${c.name}
+                      </h3>
+                      <span class="status-pill" style="${pillStyle}">
+                        ${pillLabel}
+                      </span>
+                    </div>
+                    <p class="text-t-xs text-[var(--text-muted)] mt-0.5 tabular-nums truncate">
+                      Week ${c.week} · ${c.program} · ${c.submittedAt}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Middle: Weight + Trend Sparkline + Habits -->
+                <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-subtle)] tabular-nums">
+                  <div class="text-left sm:text-right">
+                    <div class="font-display text-t-sm font-bold text-[var(--text-primary)]">
+                      ${c.currentWeight.toFixed(1)} kg
+                    </div>
+                    <div class="text-t-xs font-semibold" style="color: var(--accent-dark-text);">
+                      ${deltaText}
+                    </div>
+                  </div>
+
+                  <div class="hidden sm:block">
+                    ${buildMiniSparkline(c.weeklyTrend)}
+                  </div>
+
+                  <div class="text-right">
+                    <div class="text-t-xs font-bold text-[var(--text-primary)]">
+                      ${c.habitsDone}/${c.habitsTotal} habits
+                    </div>
+                    <div class="text-t-xs text-[var(--text-muted)]">
+                      ${c.streak}d streak
+                    </div>
+                  </div>
+
+                  <!-- Quick Actions -->
+                  <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button
+                      type="button"
+                      data-action="copy-link"
+                      data-client-id="${c.id}"
+                      title="Copy client's unique portal link"
+                      class="w-9 h-9 rounded-xl surface-recessed flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-95 transition"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-action="review"
+                      data-client-id="${c.id}"
+                      class="px-3.5 h-9 rounded-xl text-t-xs font-semibold transition active:scale-95"
+                      style="${
+                        c.status === 'needs_review'
+                          ? 'background-color: var(--accent-primary); color: #FFFFFF;'
+                          : 'background-color: var(--accent-tint); color: var(--accent-dark-text);'
+                      }"
+                    >
+                      ${c.status === 'needs_review' ? 'Review' : 'View'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Render Recent Magic Links Sidebar List
+    function renderRecentLinks() {
+      const container = document.getElementById('recentMagicLinksList');
+      document.getElementById('magicLinksCountBadge').textContent = `${appState.recentLinks.length} active`;
+
+      container.innerHTML = appState.recentLinks
+        .map(
+          (item) => `
+          <div class="surface-recessed rounded-[14px] p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-t-sm font-bold text-[var(--text-primary)] truncate">${item.name}</span>
+                <span class="text-t-xs font-semibold tabular-nums" style="color: var(--accent-dark-text);">${item.token}</span>
+              </div>
+              <p class="text-t-xs text-[var(--text-muted)] truncate">${item.program} · ${item.status}</p>
+            </div>
+            <button
+              type="button"
+              data-copy-recent-token="${item.token}"
+              data-copy-recent-name="${item.name}"
+              class="px-2.5 py-1.5 rounded-lg surface-card text-t-xs font-semibold text-[var(--text-primary)] hover:opacity-90 active:scale-95 transition flex-shrink-0"
+            >
+              Copy
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Unique Onboarding Link Generator Live Preview
+    let currentGeneratedToken = 'av-84k9';
+    function refreshGeneratorPreview(regenerateToken = false) {
+      const name = document.getElementById('genClientName').value.trim() || 'New Client';
+      const goal = document.getElementById('genGoalWeight').value.trim() || '65.0';
+
+      if (regenerateToken) {
+        const initials = name
+          .split(' ')
+          .map((w) => w[0])
+          .join('')
+          .toLowerCase()
+          .replace(/[^a-z]/g, '')
+          .slice(0, 2) || 'cl';
+        const rand = Math.random().toString(36).substring(2, 6);
+        currentGeneratedToken = `${initials}-${rand}`;
+      }
+
+      document.getElementById('generatedTokenDisplay').textContent = currentGeneratedToken;
+      document.getElementById('generatedUrlOutput').textContent = buildClientMagicUrl(
+        name,
+        currentGeneratedToken,
+        goal
+      );
+    }
+
+    document.getElementById('genClientName').addEventListener('input', () => refreshGeneratorPreview(true));
+    document.getElementById('genGoalWeight').addEventListener('input', () => refreshGeneratorPreview(false));
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast(successMsg);
+    }
+
+    document.getElementById('copyGeneratedLinkBtn').addEventListener('click', () => {
+      const url = document.getElementById('generatedUrlOutput').textContent.trim();
+      copyTextToClipboard(url, 'Unique onboarding link copied');
+      const label = document.getElementById('copyLinkBtnText');
+      label.textContent = 'Copied!';
+      setTimeout(() => {
+        label.textContent = 'Copy link';
+      }, 2000);
+    });
+
+    document.getElementById('copyWhatsAppInviteBtn').addEventListener('click', () => {
+      const name = (document.getElementById('genClientName').value.trim() || 'there').split(' ')[0];
+      const url = document.getElementById('generatedUrlOutput').textContent.trim();
+      const waMessage = `Hi ${name}! Welcome to ${appState.brandName}. Here is your personal client portal link (no password or app download needed — just bookmark it for Sunday check-ins):\n\n${url}`;
+      copyTextToClipboard(waMessage, `WhatsApp onboarding invite copied for ${name}`);
+    });
+
+    document.getElementById('linkGeneratorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('genClientName').value.trim() || 'New Client';
+      const program = document.getElementById('genProgram').value;
+      const startW = parseFloat(document.getElementById('genStartWeight').value) || 70.0;
+      const goalW = parseFloat(document.getElementById('genGoalWeight').value) || 65.0;
+      const calories = parseInt(document.getElementById('genCalories').value, 10) || 1900;
+
+      const newClient = {
+        id: `client-${Date.now()}`,
+        name,
+        program,
+        week: 1,
+        streak: 0,
+        status: 'pending',
+        startWeight: +startW.toFixed(1),
+        currentWeight: +startW.toFixed(1),
+        goalWeight: +goalW.toFixed(1),
+        weeklyTrend: [+startW.toFixed(1)],
+        habitsDone: 0,
+        habitsTotal: 6,
+        calories,
+        steps: '—',
+        submittedAt: 'Just generated',
+        token: currentGeneratedToken,
+        coachNote: `Welcome to ${appState.brandName}! Log your Week 1 starting weight and baseline photos anytime.`
+      };
+
+      appState.clients.unshift(newClient);
+      appState.recentLinks.unshift({
+        name,
+        token: currentGeneratedToken,
+        program,
+        status: 'Invite Sent'
+      });
+
+      const currentActive = parseInt(document.getElementById('kpiActiveClients').textContent, 10) || 24;
+      document.getElementById('kpiActiveClients').textContent = currentActive + 1;
+
+      const url = buildClientMagicUrl(name, currentGeneratedToken, goalW.toFixed(1));
+      copyTextToClipboard(url, `Added ${name} to roster & copied unique link`);
+
+      renderRoster();
+      renderRecentLinks();
+      refreshGeneratorPreview(true);
+    });
+
+    // Recent Magic Links Copy Handler
+    document.getElementById('recentMagicLinksList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy-recent-token]');
+      if (!btn) return;
+      const token = btn.getAttribute('data-copy-recent-token');
+      const name = btn.getAttribute('data-copy-recent-name');
+      const url = buildClientMagicUrl(name, token, '65.0');
+      copyTextToClipboard(url, `Copied ${name}'s unique portal link`);
+    });
+
+    // Filter Pills & Search Handler
+    document.getElementById('filterPillsBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      appState.activeFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('#filterPillsBar .filter-pill').forEach((p) => {
+        p.classList.toggle('active', p === btn);
+      });
+      renderRoster();
+    });
+
+    document.getElementById('rosterSearchInput').addEventListener('input', (e) => {
+      appState.searchQuery = e.target.value;
+      renderRoster();
+    });
+
+    // Review Modal Logic
+    const reviewModal = document.getElementById('reviewModal');
+
+    function renderModalPose() {
+      const pose = poseSilhouettes[appState.modalPose] || poseSilhouettes.front;
+      document.getElementById('modalPoseSvgBefore').innerHTML = pose.before;
+      document.getElementById('modalPoseSvgAfter').innerHTML = pose.after;
+      document.querySelectorAll('.modal-pose-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-modal-pose') === appState.modalPose);
+      });
+    }
+
+    function openClientReviewModal(clientId) {
+      const client = appState.clients.find((c) => c.id === clientId);
+      if (!client) return;
+      appState.selectedClientId = clientId;
+      appState.modalPose = 'front';
+
+      document.getElementById('modalClientName').textContent = client.name;
+      document.getElementById('modalProgramSub').textContent = `Week ${client.week} · ${client.program} · ${client.streak}-day streak`;
+      document.getElementById('modalWeightVal').textContent = `${client.currentWeight.toFixed(1)} kg`;
+
+      const delta = +(client.currentWeight - client.startWeight).toFixed(1);
+      document.getElementById('modalWeightDelta').textContent =
+        delta <= 0 ? `${delta.toFixed(1)} kg total` : `+${delta.toFixed(1)} kg total`;
+
+      document.getElementById('modalHabitsVal').textContent = `${client.habitsDone} / ${client.habitsTotal}`;
+      document.getElementById('modalCaloriesVal').textContent = `${client.calories.toLocaleString()} kcal`;
+      document.getElementById('modalStepsVal').textContent = `${client.steps} steps`;
+
+      document.getElementById('modalStartWeightLabel').textContent = `${client.startWeight.toFixed(1)} kg · Week 1`;
+      document.getElementById('modalCurrentWeightLabel').textContent = `${client.currentWeight.toFixed(1)} kg · Week ${client.week}`;
+      document.getElementById('modalCurrentWeekPill').textContent = `Week ${client.week}`;
+      document.getElementById('modalCoachNoteInput').value = client.coachNote;
+
+      const statusPill = document.getElementById('modalStatusPill');
+      if (client.status === 'reviewed') {
+        statusPill.textContent = 'Reviewed';
+        statusPill.style.backgroundColor = 'var(--accent-tint)';
+        statusPill.style.color = 'var(--accent-dark-text)';
+      } else if (client.status === 'needs_review') {
+        statusPill.textContent = 'Needs review';
+        statusPill.style.backgroundColor = 'var(--amber-tint)';
+        statusPill.style.color = 'var(--amber-text)';
       } else {
-        document.body.classList.remove('theme-dark');
-        document.getElementById('themePaperBtn').style.border = '1px solid var(--accent-primary)';
-        document.getElementById('themeDarkBtn').style.border = '1px solid transparent';
+        statusPill.textContent = 'Invite sent';
+        statusPill.style.backgroundColor = 'var(--bg-recessed)';
+        statusPill.style.color = 'var(--text-secondary)';
       }
-      syncHabitAndCtaState();
+
+      renderModalPose();
+      reviewModal.classList.remove('hidden');
+      reviewModal.classList.add('flex');
     }
 
-    function initApp() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('brand')) state.brandName = params.get('brand');
-        if (params.get('coach')) state.coachName = params.get('coach');
-        if (params.get('client')) state.clientName = params.get('client');
-        if (params.get('theme') === 'dark') state.theme = 'dark';
-      } catch (err) {
-        console.error('Query param parse skipped:', err);
+    document.getElementById('clientRosterList').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-action="copy-link"]');
+      if (copyBtn) {
+        e.stopPropagation();
+        const cid = copyBtn.getAttribute('data-client-id');
+        const c = appState.clients.find((item) => item.id === cid);
+        if (c) {
+          copyTextToClipboard(
+            buildClientMagicUrl(c.name, c.token, c.goalWeight.toFixed(1)),
+            `Copied ${c.name}'s unique check-in link`
+          );
+        }
+        return;
       }
-      applyBrandUI();
-      syncWeightUI();
-      renderAngleGuide();
-    }
 
-    const customizerModal = document.getElementById('customizerModal');
-    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
-      customizerModal.classList.remove('hidden');
-      customizerModal.classList.add('flex');
+      const row = e.target.closest('[data-client-id]');
+      if (row) {
+        openClientReviewModal(row.getAttribute('data-client-id'));
+      }
     });
 
-    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
-      customizerModal.classList.add('hidden');
-      customizerModal.classList.remove('flex');
+    document.querySelectorAll('.modal-pose-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        appState.modalPose = btn.getAttribute('data-modal-pose');
+        renderModalPose();
+      });
     });
 
-    document.getElementById('themePaperBtn').addEventListener('click', () => {
-      state.theme = 'paper';
-      applyBrandUI();
+    document.getElementById('closeReviewModalBtn').addEventListener('click', () => {
+      reviewModal.classList.add('hidden');
+      reviewModal.classList.remove('flex');
     });
 
-    document.getElementById('themeDarkBtn').addEventListener('click', () => {
-      state.theme = 'dark';
-      applyBrandUI();
+    document.getElementById('modalCopyClientLinkBtn').addEventListener('click', () => {
+      const c = appState.clients.find((item) => item.id === appState.selectedClientId);
+      if (!c) return;
+      copyTextToClipboard(
+        buildClientMagicUrl(c.name, c.token, c.goalWeight.toFixed(1)),
+        `Copied ${c.name}'s unique check-in link`
+      );
+    });
+
+    document.getElementById('modalSaveFeedbackBtn').addEventListener('click', () => {
+      const c = appState.clients.find((item) => item.id === appState.selectedClientId);
+      if (!c) return;
+      c.coachNote = document.getElementById('modalCoachNoteInput').value.trim() || c.coachNote;
+      c.status = 'reviewed';
+      renderRoster();
+      reviewModal.classList.add('hidden');
+      reviewModal.classList.remove('flex');
+      showToast(`Feedback sent to ${c.name}'s portal`);
+    });
+
+    // Theme Switcher (Paper & Olive <-> Dark Athletic)
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      appState.theme = appState.theme === 'paper' ? 'dark' : 'paper';
+      document.body.classList.toggle('theme-dark', appState.theme === 'dark');
+      document.getElementById('themeLabel').textContent =
+        appState.theme === 'paper' ? 'Paper & Olive' : 'Dark Athletic';
+    });
+
+    // White-Label Brand Customizer
+    const brandModal = document.getElementById('brandModal');
+    document.getElementById('openBrandModalBtn').addEventListener('click', () => {
+      brandModal.classList.remove('hidden');
+      brandModal.classList.add('flex');
+    });
+
+    document.getElementById('closeBrandModalBtn').addEventListener('click', () => {
+      brandModal.classList.add('hidden');
+      brandModal.classList.remove('flex');
     });
 
     document.getElementById('applyBrandBtn').addEventListener('click', () => {
-      state.brandName = document.getElementById('inputBrandName').value.trim() || 'Coach Fitness';
-      state.coachName = document.getElementById('inputCoachName').value.trim() || 'Coach';
-      state.clientName = document.getElementById('inputClientName').value.trim() || 'Rohan';
-      applyBrandUI();
-      customizerModal.classList.add('hidden');
-      customizerModal.classList.remove('flex');
-      showToast(`Updated branding to ${state.brandName}`);
+      appState.brandName = document.getElementById('inputBrandName').value.trim() || 'Coach Fitness';
+      appState.coachSignature = document.getElementById('inputCoachRoleTitle').value.trim() || 'Coach';
+      document.getElementById('brandWordmark').textContent = appState.brandName;
+      document.title = `${appState.brandName} — Coach Command Center & Client Onboarding`;
+      refreshGeneratorPreview(false);
+      brandModal.classList.add('hidden');
+      brandModal.classList.remove('flex');
+      showToast(`Updated dashboard to ${appState.brandName}`);
     });
 
-    initApp();
+    // Initialize App & Query Param Support
+    function initCoachDashboard() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('brand')) {
+          appState.brandName = params.get('brand');
+          document.getElementById('brandWordmark').textContent = appState.brandName;
+          document.getElementById('inputBrandName').value = appState.brandName;
+        }
+        if (params.get('theme') === 'dark') {
+          appState.theme = 'dark';
+          document.body.classList.add('theme-dark');
+          document.getElementById('themeLabel').textContent = 'Dark Athletic';
+        }
+      } catch (e) {
+        // Ignore query parse issues
+      }
+      renderRoster();
+      renderRecentLinks();
+      refreshGeneratorPreview(false);
+    }
+
+    initCoachDashboard();
   </script>
 </body>
 </html>
