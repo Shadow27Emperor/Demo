@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Coach Fitness — Coaching Command Center & Client Portal</title>
+  <title>Client Transformation Portal</title>
 
-  <!-- Fonts: Plus Jakarta Sans (clean geometric display & crisp '1' glyphs), Inter (quiet UI sans), Newsreader (italic coach voice) -->
+  <!-- Fonts: Plus Jakarta Sans (display & crisp numerals), Inter (UI sans), Newsreader (italic coach notes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      /* Light Theme: Handmade Paper & Olive */
+      /* Master Brand Accent (Overridden dynamically by cfg.color) */
+      --accent: #4a5d2e;
+
+      /* Light Theme: Handmade Paper */
       --bg-canvas: #FAF9F5;
       --bg-card: #FFFFFF;
       --bg-recessed: #F1F0EA;
@@ -21,19 +24,19 @@
       --border-hairline: rgba(20, 23, 18, 0.09);
       --border-strong: rgba(20, 23, 18, 0.16);
       --border-dashed: #9FA496;
-      --grid-line: rgba(61, 79, 43, 0.042);
+      --grid-line: color-mix(in srgb, var(--accent) 5%, transparent);
 
-      /* High-contrast accessible text tokens (>= 5.5:1 on #FAF9F5 and #FFFFFF) */
+      /* High-contrast accessible text tokens */
       --text-primary: #141712;
       --text-secondary: #3E4339;
       --text-muted: #4F554A;
 
-      /* Olive & Semantic Status Tokens */
-      --accent-primary: #4B5E35;
-      --accent-hover: #3B4B29;
-      --sage-tint: #E9EFE0;
-      --sage-border: rgba(75, 94, 53, 0.28);
-      --sage-text: #273618;
+      /* Dynamic Accent & Semantic Status Tokens */
+      --accent-primary: var(--accent);
+      --accent-hover: color-mix(in srgb, var(--accent) 82%, #000000);
+      --sage-tint: color-mix(in srgb, var(--accent) 13%, #FFFFFF);
+      --sage-border: color-mix(in srgb, var(--accent) 30%, transparent);
+      --sage-text: color-mix(in srgb, var(--accent) 80%, #000000);
 
       --amber-tint: #FBF0DC;
       --amber-border: rgba(180, 108, 14, 0.26);
@@ -62,17 +65,17 @@
       --border-hairline: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.18);
       --border-dashed: rgba(255, 255, 255, 0.24);
-      --grid-line: rgba(163, 184, 138, 0.045);
+      --grid-line: color-mix(in srgb, var(--accent) 7%, transparent);
 
       --text-primary: #F4F6F2;
       --text-secondary: #C2C8BE;
       --text-muted: #A4ACA0;
 
-      --accent-primary: #6D874E;
-      --accent-hover: #7D9A5B;
-      --sage-tint: rgba(109, 135, 78, 0.22);
-      --sage-border: rgba(148, 176, 114, 0.32);
-      --sage-text: #CEE7B0;
+      --accent-primary: color-mix(in srgb, var(--accent) 76%, #FFFFFF);
+      --accent-hover: color-mix(in srgb, var(--accent) 66%, #FFFFFF);
+      --sage-tint: color-mix(in srgb, var(--accent) 24%, transparent);
+      --sage-border: color-mix(in srgb, var(--accent) 44%, transparent);
+      --sage-text: color-mix(in srgb, var(--accent) 32%, #FFFFFF);
 
       --amber-tint: rgba(217, 145, 42, 0.2);
       --amber-border: rgba(245, 195, 120, 0.3);
@@ -206,7 +209,7 @@
       padding: 0 16px 104px;
     }
 
-    /* Top Header: Uncluttered, Brand Never Truncates */
+    /* Top Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -282,7 +285,7 @@
       box-shadow: 0 1px 4px rgba(20, 23, 18, 0.1);
     }
 
-    /* Surface Elevation (Strictly 2 levels: Canvas & Surface Card) */
+    /* Surface Elevation */
     .surface {
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
@@ -290,7 +293,7 @@
       box-shadow: var(--card-shadow);
     }
 
-    /* Compact Summary Strip (Replaces 4 bloated stat cards) */
+    /* Compact Summary Strip */
     .summary-strip {
       display: flex;
       align-items: stretch;
@@ -415,7 +418,7 @@
       transform: scale(0.97);
     }
 
-    /* Flat List with Dividers (Zero Card-in-Card-in-Card) */
+    /* Flat List with Dividers */
     .flat-list {
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
@@ -435,7 +438,7 @@
     }
 
     .flat-row:hover {
-      background-color: rgba(75, 94, 53, 0.025);
+      background-color: color-mix(in srgb, var(--accent) 4%, transparent);
     }
 
     /* Review Queue Row */
@@ -490,7 +493,7 @@
       white-space: nowrap;
     }
 
-    /* Single Horizontally Scrolling Filter Chips Row */
+    /* Horizontally Scrolling Filter Chips Row */
     .filter-strip {
       display: flex;
       align-items: center;
@@ -521,7 +524,7 @@
       color: #FFFFFF;
     }
 
-    /* Client Roster Row (Sparkline + Tiny Photo Thumbnail + Semantic Delta + Habit Dots) */
+    /* Client Roster Row */
     .roster-row {
       display: flex;
       flex-direction: column;
@@ -543,7 +546,7 @@
       min-width: 0;
     }
 
-    /* Tiny Side-by-Side Physique Photo Thumbnail */
+    /* Side-by-Side Physique Photo Thumbnail */
     .photo-thumb {
       width: 48px;
       height: 40px;
@@ -773,7 +776,7 @@
       gap: 10px;
     }
 
-    /* Generated Clean Short Link Box (Revealed ONLY after clicking Generate) */
+    /* Generated Clean Short Link Box */
     .generated-link-box {
       margin-top: 16px;
       padding: 14px;
@@ -797,7 +800,7 @@
 
     .short-url-text {
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-primary);
       user-select: all;
@@ -1006,7 +1009,7 @@
       font-size: 15px;
       font-weight: 700;
       font-family: var(--font-display);
-      box-shadow: 0 8px 20px rgba(75, 94, 53, 0.26);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent);
     }
 
     /* Toast */
@@ -1016,7 +1019,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       z-index: 95;
-      background-color: #1A2213;
+      background-color: #141712;
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 600;
@@ -1047,7 +1050,7 @@
 
   <!-- Toast Banner -->
   <div id="toast" class="toast" role="status" aria-live="polite">
-    <span style="width:8px;height:8px;border-radius:50%;background:#9BC170;"></span>
+    <span style="width:8px;height:8px;border-radius:50%;background:var(--accent-primary);"></span>
     <span id="toastMsg">Saved</span>
   </div>
 
@@ -1058,7 +1061,7 @@
     <div class="header-inner">
       <div class="brand-lockup">
         <span class="brand-dot"></span>
-        <span id="headerBrandTitle" class="brand-title">Coach Fitness</span>
+        <span id="brandName" class="brand-title"></span>
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;">
@@ -1090,7 +1093,7 @@
           </button>
         </div>
 
-        <!-- Compact Single-Row Summary Strip (Zero wrapping, tabular numerals) -->
+        <!-- Compact Single-Row Summary Strip -->
         <div class="summary-strip no-scrollbar" aria-label="Weekly summary">
           <div class="summary-cell">
             <span class="summary-label">Checked in</span>
@@ -1126,7 +1129,7 @@
           </div>
         </div>
 
-        <!-- ALL CLIENTS ROSTER (Flat Rows with Hairline Dividers, Sparklines, Thumbnails & Habit Dots) -->
+        <!-- ALL CLIENTS ROSTER -->
         <div>
           <div class="section-head">
             <h2 class="section-title">All clients</h2>
@@ -1134,13 +1137,7 @@
           </div>
 
           <!-- Single Horizontally Scrolling Filter Chips Row -->
-          <div id="rosterFilters" class="filter-strip no-scrollbar" role="tablist">
-            <button type="button" class="filter-chip active" data-filter="all" onclick="setRosterFilter('all')">All (6)</button>
-            <button type="button" class="filter-chip" data-filter="review" onclick="setRosterFilter('review')">Needs review (3)</button>
-            <button type="button" class="filter-chip" data-filter="ontrack" onclick="setRosterFilter('ontrack')">On track (4)</button>
-            <button type="button" class="filter-chip" data-filter="missed" onclick="setRosterFilter('missed')">Missed habit (2)</button>
-            <button type="button" class="filter-chip" data-filter="gain" onclick="setRosterFilter('gain')">Muscle gain (1)</button>
-          </div>
+          <div id="rosterFilters" class="filter-strip no-scrollbar" role="tablist"></div>
 
           <div id="clientRosterList" class="flat-list">
             <!-- Rendered by JS -->
@@ -1183,7 +1180,7 @@
         </div>
       </section>
 
-      <!-- TAB: SETTINGS (Brand Name, Coach Name, Theme Switcher) -->
+      <!-- TAB: SETTINGS (Brand Name, Coach Name, Surface Mode) -->
       <section id="coachTab-settings" class="hidden">
         <div style="margin-bottom:14px;">
           <h1 class="font-display" style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">Brand &amp; workspace</h1>
@@ -1193,19 +1190,19 @@
         <div class="surface" style="padding:18px;margin-bottom:16px;">
           <div class="field-group">
             <label class="field-label" for="settingsBrandInput">Coaching brand name</label>
-            <input id="settingsBrandInput" class="field-input" type="text" value="Coach Fitness" />
+            <input id="settingsBrandInput" class="field-input" type="text" value="" />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="settingsCoachInput">Coach display name</label>
-            <input id="settingsCoachInput" class="field-input" type="text" value="Coach" />
+            <input id="settingsCoachInput" class="field-input" type="text" value="" />
           </div>
 
           <div class="field-group" style="margin-bottom:16px;">
-            <label class="field-label">Surface palette</label>
+            <label class="field-label">Surface mode</label>
             <div class="field-row-2">
               <button type="button" id="themeLightBtn" class="btn-secondary" style="border-color:var(--accent-primary);background:var(--sage-tint);color:var(--sage-text);" onclick="setTheme('light')">
-                Paper &amp; Olive
+                Light Paper
               </button>
               <button type="button" id="themeDarkBtn" class="btn-secondary" onclick="setTheme('dark')">
                 Dark Athletic
@@ -1232,7 +1229,7 @@
          2. CLIENT SIDE VIEW (Mobile Transformation & Check-In Portal)
          ========================================================= -->
     <div id="clientView" class="client-shell hidden">
-      <!-- Subtle Client Preview Switcher Banner (for testing any client or newly generated link) -->
+      <!-- Client Preview Switcher -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:var(--bg-recessed);border:1px solid var(--border-hairline);margin-bottom:14px;">
         <span style="font-size:12px;font-weight:600;color:var(--text-secondary);white-space:nowrap;">Viewing portal as:</span>
         <select id="clientPreviewSelect" class="field-select" style="padding:5px 10px;font-size:13px;width:auto;min-width:155px;" onchange="switchActiveClient(this.value)">
@@ -1247,7 +1244,7 @@
             Hi, <span id="cFirstName">Rohan</span>
           </h1>
           <p style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">
-            <span id="cWeekLabel">Week 8</span> check-in with <strong id="cCoachLabel" style="color:var(--text-primary);font-weight:600;">Coach</strong>
+            <span id="cWeekLabel">Week 8</span> check-in with <strong id="cCoachLabel" style="color:var(--text-primary);font-weight:600;"></strong>
           </p>
         </div>
         <span id="cStreakPill" class="pill pill-sage">14-day streak</span>
@@ -1279,7 +1276,7 @@
           <svg id="clientSparklineSvg" viewBox="0 0 320 74" style="width:100%;height:74px;overflow:visible;"></svg>
         </div>
 
-        <!-- Thin Goal Progress Bar (No Wrapping Banner) -->
+        <!-- Thin Goal Progress Bar -->
         <div style="margin-top:14px;">
           <div class="tabular" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);">
             <span id="cGoalRemainingText">0.4 kg left to goal (73.8 kg)</span>
@@ -1307,7 +1304,6 @@
 
         <!-- CLIENT TAB 1: TODAY'S LOG -->
         <div id="cPanel-log">
-          <!-- Habits Header + 46px Counter + Ring -->
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
             <div>
               <h3 class="font-display" style="font-size:15px;font-weight:700;">Daily habits</h3>
@@ -1508,7 +1504,7 @@
 
   <!-- =========================================================
        BOTTOM SHEET 1: + NEW CLIENT ONBOARDING LINK GENERATOR
-       (Order: 1. Fill Form -> 2. Tap Generate -> 3. Copy Clean Short Link)
+       (Order: 1. Fill Form -> 2. Tap Generate -> 3. Copy Magic Link)
        ========================================================= -->
   <div id="onboardingSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeOnboardingSheet()">
     <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="onboardingSheetTitle">
@@ -1574,17 +1570,17 @@
         </button>
       </form>
 
-      <!-- Step 3: Clean Short Link + Copy (Hidden until Generate is clicked) -->
+      <!-- Step 3: Clean Portal Link + Copy (Hidden until Generate is clicked) -->
       <div id="obGeneratedResult" class="generated-link-box hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <span style="font-size:12px;font-weight:700;color:var(--sage-text);text-transform:uppercase;letter-spacing:0.05em;">
-            Invite link ready · <span id="obBrandBadge">Coach Fitness</span>
+            Invite link ready · <span id="obBrandBadge"></span>
           </span>
           <span style="font-size:11.5px;color:var(--sage-text);font-weight:600;">Private token</span>
         </div>
 
         <div class="short-url-display">
-          <span id="obShortUrlText" class="short-url-text">coach.app/j/ananya</span>
+          <span id="obShortUrlText" class="short-url-text"></span>
           <button type="button" id="obCopyBtn" class="btn-primary" style="padding:7px 12px;min-height:34px;font-size:12.5px;" onclick="copyGeneratedLink()">
             Copy
           </button>
@@ -1668,12 +1664,26 @@
   </div>
 
   <script>
+    const CLIENT = "arun"; // change only this per client
+
+    const CONFIGS = {
+      arun:   { brand: "Arun Fitness",    color: "#4a5d2e", portal: "https://arunfitness.in/c/" },
+      vikram: { brand: "Vikram Coaching", color: "#1e3a8a", portal: "https://vikramcoaching.com/c/" }
+    };
+    const cfg = CONFIGS[CLIENT];
+
+    document.title = cfg.brand;
+    document.getElementById("brandName").textContent = cfg.brand;
+    document.documentElement.style.setProperty("--accent", cfg.color);
+
     // =========================================================
     // SINGLE SOURCE OF TRUTH STATE
     // =========================================================
+    const defaultCoachName = "Coach " + (cfg.brand.split(" ")[0] || "Coach");
+
     const appState = {
-      brandName: 'Coach Fitness',
-      coachName: 'Coach',
+      brandName: cfg.brand,
+      coachName: defaultCoachName,
       theme: 'light',
       mode: 'coach',       // 'coach' | 'client'
       coachTab: 'roster',  // 'roster' | 'reviews' | 'links' | 'settings'
@@ -1685,13 +1695,12 @@
       ghostOn: true,
       lastGeneratedClientId: null,
 
-      // Clients Roster (Meaningful goals: Fat loss vs Muscle gain vs Body recomp)
       clients: [
         {
           id: 'rohan',
           name: 'Rohan',
           slug: 'rohan',
-          inviteToken: 'inv_9f4a2c8e1b',
+          inviteToken: '9f4a2c8e1b',
           goalType: 'Fat loss',
           programWeeks: 8,
           currentWeek: 8,
@@ -1704,7 +1713,7 @@
           weeklyWeights: [79.4, 78.7, 78.1, 77.4, 76.6, 75.8, 74.5, 74.2],
           calories: 2150,
           protein: 145,
-          habitsDone: [true, true, true, false, false, false], // 3/6 in current log, 5/6 on submitted
+          habitsDone: [true, true, true, false, false, false],
           submittedHabitsCount: 5,
           workout: 'Push strength',
           needsReview: true,
@@ -1721,7 +1730,7 @@
           id: 'kabir',
           name: 'Kabir',
           slug: 'kabir',
-          inviteToken: 'inv_3c8e71a90d',
+          inviteToken: '3c8e71a90d',
           goalType: 'Muscle gain',
           programWeeks: 12,
           currentWeek: 6,
@@ -1750,7 +1759,7 @@
           id: 'meera',
           name: 'Meera',
           slug: 'meera',
-          inviteToken: 'inv_7b12e4f09a',
+          inviteToken: '7b12e4f09a',
           goalType: 'Fat loss',
           programWeeks: 12,
           currentWeek: 5,
@@ -1779,7 +1788,7 @@
           id: 'vikram',
           name: 'Vikram',
           slug: 'vikram',
-          inviteToken: 'inv_5e90c3d12f',
+          inviteToken: '5e90c3d12f',
           goalType: 'Fat loss',
           programWeeks: 12,
           currentWeek: 9,
@@ -1797,7 +1806,7 @@
           workout: 'Legs & core',
           needsReview: false,
           timestamp: 'Yesterday, 11:15 AM',
-          takeaway: 'Down -5.4 kg total · Reviewed by Coach',
+          takeaway: 'Down -5.4 kg total · Reviewed',
           photoUrl: null,
           coachNote: 'Textbook 0.6 kg drop this week with zero hunger issues. Keep steps above 10k.',
           history: [
@@ -1808,7 +1817,7 @@
           id: 'priya',
           name: 'Priya',
           slug: 'priya',
-          inviteToken: 'inv_2a67f8c44e',
+          inviteToken: '2a67f8c44e',
           goalType: 'Body recomp',
           programWeeks: 8,
           currentWeek: 4,
@@ -1837,7 +1846,7 @@
           id: 'dev',
           name: 'Dev',
           slug: 'dev',
-          inviteToken: 'inv_8d31b5a97c',
+          inviteToken: '8d31b5a97c',
           goalType: 'Fat loss',
           programWeeks: 12,
           currentWeek: 7,
@@ -1883,10 +1892,10 @@
       'Rest & recovery'
     ];
 
-    // =========================================================
-    // HELPER: SEMANTIC GOAL MOVEMENT COLORING
-    // Green = moving toward target, Amber = missed habits/stalled, Neutral = maintenance
-    // =========================================================
+    function buildMagicLink(clientObj) {
+      return cfg.portal + clientObj.slug + "-" + clientObj.inviteToken;
+    }
+
     function getClientDeltaMeta(client) {
       const totalDiff = +(client.currentWeight - client.startWeight).toFixed(1);
       const sign = totalDiff > 0 ? '+' : '';
@@ -1944,19 +1953,19 @@
     }
 
     // =========================================================
-    // RENDER COACH VIEW (Needs Review Queue + Roster + Links)
+    // RENDER COACH VIEW
     // =========================================================
     function renderCoachView() {
-      // Sync unified brand name everywhere
-      document.getElementById('headerBrandTitle').textContent = appState.brandName;
+      document.title = appState.brandName;
+      document.getElementById('brandName').textContent = appState.brandName;
       document.getElementById('obBrandBadge').textContent = appState.brandName;
-      document.title = `${appState.brandName} — Coaching Command Center`;
+      document.getElementById('settingsBrandInput').value = appState.brandName;
+      document.getElementById('settingsCoachInput').value = appState.coachName;
 
       const pendingClients = appState.clients.filter(c => c.needsReview);
       const reviewedClients = appState.clients.filter(c => !c.needsReview);
       const pendingCount = pendingClients.length;
 
-      // Update Summary Strip & Badges
       document.getElementById('coachSubtitle').textContent = `Dec 10 · ${appState.clients.length} active clients`;
       document.getElementById('statNeedsReview').textContent = pendingCount;
       document.getElementById('needsReviewHeading').textContent = `Needs review (${pendingCount})`;
@@ -1966,13 +1975,12 @@
       badge.textContent = pendingCount;
       badge.classList.toggle('hidden', pendingCount === 0);
 
-      // Avg habit rate calculation
       const totalHabits = appState.clients.reduce((sum, c) => sum + c.submittedHabitsCount, 0);
       const avgPct = Math.round((totalHabits / (appState.clients.length * 6)) * 100);
       document.getElementById('statHabitRate').textContent = `${avgPct}%`;
       document.getElementById('statCheckedIn').textContent = `${18 + appState.clients.length}/24`;
 
-      // 1. Render Needs Review Queue (Action First!)
+      // 1. Needs Review Queue
       const needsReviewEl = document.getElementById('needsReviewList');
       if (pendingCount === 0) {
         needsReviewEl.innerHTML = `
@@ -1997,7 +2005,7 @@
         `).join('');
       }
 
-      // 2. Render Filter Chips Counts
+      // 2. Filter Chips
       const onTrackCount = appState.clients.filter(c => c.submittedHabitsCount >= 5).length;
       const missedCount = appState.clients.filter(c => c.submittedHabitsCount <= 4).length;
       const gainCount = appState.clients.filter(c => c.goalType === 'Muscle gain').length;
@@ -2013,7 +2021,7 @@
         <button type="button" class="filter-chip ${appState.rosterFilter === f.key ? 'active' : ''}" onclick="setRosterFilter('${f.key}')">${f.label}</button>
       `).join('');
 
-      // 3. Render Filtered Client Roster Rows (Flat Rows + Sparkline + Photo Thumbnail + Semantic Delta + Habit Dots)
+      // 3. Roster List
       let filtered = appState.clients;
       if (appState.rosterFilter === 'review') filtered = filtered.filter(c => c.needsReview);
       if (appState.rosterFilter === 'ontrack') filtered = filtered.filter(c => c.submittedHabitsCount >= 5);
@@ -2031,7 +2039,6 @@
           <div class="flat-row roster-row" onclick="openReviewSheet('${c.id}')">
             <div class="roster-top">
               <div class="roster-identity">
-                <!-- Tiny Side-by-Side Physique Photo Thumbnail -->
                 <div class="photo-thumb" title="Week 1 vs Current physique">
                   <div class="photo-half">
                     <svg width="18" height="24" viewBox="0 0 100 100" fill="var(--text-secondary)" style="opacity:0.65;"><circle cx="50" cy="18" r="8"/><path d="M32 32 C32 27, 68 27, 68 32 L72 55 L65 56 L62 40 L61 63 L63 92 L54 92 L50 67 L46 92 L37 92 L39 63 L38 40 L35 56 L28 55 Z"/></svg>
@@ -2045,19 +2052,16 @@
                     <span class="goal-tag">${c.goalType}</span>
                     ${c.needsReview ? '<span class="pill pill-amber" style="font-size:10px;padding:2px 7px;">Review</span>' : ''}
                   </div>
-                  <!-- Timestamp on its own line, never truncated -->
                   <div class="time-line">${c.timestamp} · Wk ${c.currentWeek}/${c.programWeeks}</div>
                 </div>
               </div>
 
-              <!-- Weight + Semantic Goal Delta Pill -->
               <div style="text-align:right;flex-shrink:0;">
                 <div class="font-display tabular" style="font-size:16px;font-weight:700;">${c.currentWeight.toFixed(1)} kg</div>
                 <span class="pill ${delta.pillClass}" style="margin-top:3px;font-size:11px;padding:3px 8px;">${delta.label}</span>
               </div>
             </div>
 
-            <!-- Bottom Row: Mini Weight Sparkline + 6-Dot Habit Visualizer -->
             <div class="roster-metrics">
               <div style="display:flex;align-items:center;gap:8px;">
                 ${sparkSVG}
@@ -2069,7 +2073,7 @@
         `;
       }).join('');
 
-      // 4. Render Reviews Tab Lists
+      // 4. Reviews Tab Lists
       document.getElementById('reviewsTabPendingList').innerHTML = needsReviewEl.innerHTML;
       document.getElementById('reviewsTabDoneList').innerHTML = reviewedClients.map(c => `
         <div class="flat-row review-row">
@@ -2085,25 +2089,28 @@
         </div>
       `).join('');
 
-      // 5. Render Onboarding Links Tab
-      document.getElementById('inviteLinksList').innerHTML = appState.clients.map(c => `
-        <div class="flat-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-          <div style="min-width:0;">
-            <div class="review-name-line">
-              <span class="client-name">${c.name}</span>
-              <span class="goal-tag">${c.goalType} · ${c.targetWeight.toFixed(1)} kg</span>
+      // 5. Onboarding Links Tab (Uses cfg.portal + slug + "-" + token)
+      document.getElementById('inviteLinksList').innerHTML = appState.clients.map(c => {
+        const magicLink = buildMagicLink(c);
+        return `
+          <div class="flat-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="min-width:0;">
+              <div class="review-name-line">
+                <span class="client-name">${c.name}</span>
+                <span class="goal-tag">${c.goalType} · ${c.targetWeight.toFixed(1)} kg</span>
+              </div>
+              <div class="font-display" style="font-size:12.5px;font-weight:700;color:var(--sage-text);margin-top:4px;overflow-x:auto;white-space:nowrap;">
+                ${magicLink}
+              </div>
+              <div class="time-line">Private portal link · Active</div>
             </div>
-            <div class="font-display" style="font-size:13px;font-weight:700;color:var(--sage-text);margin-top:4px;">
-              coach.app/j/${c.slug}
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn-secondary" onclick="copyText('${magicLink}', 'Copied portal link')">Copy</button>
+              <button type="button" class="btn-primary" onclick="launchClientById('${c.id}')">Open</button>
             </div>
-            <div class="time-line">Token ${c.inviteToken.slice(0, 8)}… · Active</div>
           </div>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button type="button" class="btn-secondary" onclick="copyText('https://coach.app/j/${c.slug}', 'Copied coach.app/j/${c.slug}')">Copy</button>
-            <button type="button" class="btn-primary" onclick="launchClientById('${c.id}')">Open</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // =========================================================
@@ -2180,7 +2187,6 @@
 
     // =========================================================
     // ONBOARDING BOTTOM SHEET (+ New client link)
-    // Order: 1. Fill Form -> 2. Tap Generate -> 3. Copy Clean Short Link
     // =========================================================
     function openOnboardingSheet() {
       document.getElementById('onboardingForm').reset();
@@ -2217,13 +2223,13 @@
     }
 
     function makeCryptographicToken() {
-      const arr = new Uint8Array(12);
+      const arr = new Uint8Array(6);
       if (window.crypto && window.crypto.getRandomValues) {
         window.crypto.getRandomValues(arr);
       } else {
         for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
       }
-      return 'inv_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function generateClientInvite() {
@@ -2237,7 +2243,6 @@
       const calories = parseInt(document.getElementById('obCalories').value, 10) || 1850;
       const protein = parseInt(document.getElementById('obProtein').value, 10) || 125;
 
-      // Clean slug without exposing PII in query strings
       const firstSlug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-')[0] || 'client';
       const exists = appState.clients.some(c => c.slug === firstSlug);
       const cleanSlug = exists ? `${firstSlug}-${Math.floor(10 + Math.random() * 89)}` : firstSlug;
@@ -2275,19 +2280,18 @@
       appState.clients.unshift(newClient);
       appState.lastGeneratedClientId = newId;
 
-      // Reveal clean short URL + Copy button AFTER Generate is tapped
-      const shortUrl = `coach.app/j/${cleanSlug}`;
+      const magicLink = buildMagicLink(newClient);
       document.getElementById('obBrandBadge').textContent = appState.brandName;
-      document.getElementById('obShortUrlText').textContent = shortUrl;
+      document.getElementById('obShortUrlText').textContent = magicLink;
       document.getElementById('obGeneratedResult').classList.remove('hidden');
 
       renderCoachView();
-      showToast(`Generated ${shortUrl}`);
+      showToast('Client portal link generated');
     }
 
     function copyGeneratedLink() {
-      const shortUrl = document.getElementById('obShortUrlText').textContent;
-      copyText(`https://${shortUrl}`, `Copied ${shortUrl}`);
+      const magicLink = document.getElementById('obShortUrlText').textContent;
+      copyText(magicLink, 'Copied client portal link');
       document.getElementById('obCopyBtn').textContent = 'Copied ✓';
     }
 
@@ -2409,9 +2413,8 @@
 
     function renderClientView() {
       const c = getActiveClient();
-      document.getElementById('headerBrandTitle').textContent = appState.brandName;
+      document.getElementById('brandName').textContent = appState.brandName;
 
-      // Populate client switcher dropdown
       const selectEl = document.getElementById('clientPreviewSelect');
       selectEl.innerHTML = appState.clients.map(item => `
         <option value="${item.id}" ${item.id === c.id ? 'selected' : ''}>${item.name} (${item.goalType})</option>
@@ -2424,7 +2427,6 @@
       document.getElementById('cProgramTitle').textContent = `${c.programWeeks}-week ${c.goalType.toLowerCase()}`;
       document.getElementById('cStartSubtitle').textContent = `Started at ${c.startWeight.toFixed(1)} kg on ${c.startDate}`;
 
-      // Hero weight delta & Goal progress
       const diff = +(c.currentWeight - c.startWeight).toFixed(1);
       const wantsGain = c.goalType === 'Muscle gain';
       const heroEl = document.getElementById('cHeroDelta');
@@ -2441,13 +2443,11 @@
         unitEl.textContent = 'kg gained';
       }
 
-      // Sparkline
       const weights = [...c.weeklyWeights];
       if (weights.length > 0) weights[weights.length - 1] = c.currentWeight;
       document.getElementById('clientSparklineSvg').innerHTML = buildClientBigSparkline(weights);
       document.getElementById('cRangeLabel').textContent = `${c.startWeight.toFixed(1)} → ${c.currentWeight.toFixed(1)} kg`;
 
-      // Thin Goal Progress Bar
       const totalSpan = Math.abs(c.targetWeight - c.startWeight) || 1;
       const covered = wantsGain
         ? Math.max(0, c.currentWeight - c.startWeight)
@@ -2461,7 +2461,6 @@
       document.getElementById('cGoalPctText').textContent = `${pct}%`;
       document.getElementById('cGoalFill').style.width = `${pct}%`;
 
-      // Habits
       const doneCount = c.habitsDone.filter(Boolean).length;
       document.getElementById('cHabitHero').textContent = `${doneCount}/6`;
       document.getElementById('cHabitSub').textContent = doneCount === 6
@@ -2493,12 +2492,10 @@
         `;
       }).join('');
 
-      // Workouts
       document.getElementById('cWorkoutGrid').innerHTML = WORKOUT_OPTIONS.map(w => `
         <button type="button" class="workout-btn ${c.workout === w ? 'active' : ''}" onclick="selectClientWorkout('${w}')">${w}</button>
       `).join('');
 
-      // Weight Stepper
       document.getElementById('cWeightInput').value = c.currentWeight.toFixed(1);
       const wkDiff = +(c.currentWeight - c.lastWeekWeight).toFixed(1);
       const wkPill = document.getElementById('cWeekDeltaPill');
@@ -2512,7 +2509,6 @@
         document.getElementById('cWeightCompareLine').innerHTML = `Up <strong>${wkDiff.toFixed(1)} kg</strong> from last week (${c.lastWeekWeight.toFixed(1)} kg)`;
       }
 
-      // Macros & Body Stats mirrors
       document.getElementById('cCalTarget').textContent = c.calories.toLocaleString();
       document.getElementById('cProtTarget').textContent = `${Math.round(c.protein * 0.96)}g / ${c.protein}g`;
       document.getElementById('cCompareStartW').textContent = `${c.startWeight.toFixed(1)} kg`;
@@ -2532,10 +2528,8 @@
         document.getElementById('cCompareNowSvg').classList.remove('hidden');
       }
 
-      // Sticky CTA label
       document.getElementById('cSubmitBtn').textContent = `Submit check-in · ${doneCount}/6 habits`;
 
-      // History List
       document.getElementById('cHistoryCount').textContent = `${c.history.length} logged`;
       if (c.history.length === 0) {
         document.getElementById('cHistoryList').innerHTML = `
