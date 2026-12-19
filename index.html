@@ -1,734 +1,1099 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Coaching — Client & Coach Portal</title>
+  <title>Coach Studio · Client Check-In Portal</title>
+  <meta name="description" content="Zero-download weekly check-in, calorie tracking, progress photos, and coach triage dashboard." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Client Check-In & Coach Dashboard" />
+  <meta property="og:description" content="Log daily habits, calories, weight, and progress photos in 30 seconds — no app download required." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
-    :root, html[data-theme="dark"] {
-      --accent: #6D874E;
-      --bg: #0C0F0D; --card: #151A17; --well: #1E2520; --dock: rgba(12,15,13,.88);
-      --bd: color-mix(in srgb, var(--accent) 14%, rgba(255,255,255,.07));
-      --bd-s: rgba(255,255,255,.16); --bd-d: rgba(255,255,255,.22);
-      --grid: color-mix(in srgb, var(--accent) 5%, transparent);
-      --tx: #F4F6F2; --tx2: #B6BDB2;
-      --oli: var(--accent); --oli-h: color-mix(in srgb, var(--accent) 85%, #fff);
-      --sage-bg: color-mix(in srgb, var(--accent) 24%, transparent);
-      --sage-bd: color-mix(in srgb, var(--accent) 44%, transparent);
-      --sage-tx: color-mix(in srgb, var(--accent) 34%, #fff);
-      --amb-bg: rgba(217,145,42,.22); --amb-tx: #FAD089;
-      --step-bg: color-mix(in srgb, var(--accent) 42%, #111); --step-fg: var(--sage-tx);
-      --cta-bg: color-mix(in srgb, var(--accent) 55%, #111); --cta-fill: var(--oli); --cta-tx: #F4F6F2;
-      --grain-op: .034; --grain-bl: screen;
-    }
-    html[data-theme="paper"] {
+    /* ========================================================================
+       DUAL-THEME DESIGN SYSTEM (HANDMADE PAPER + DARK ATHLETIC)
+       ======================================================================== */
+    :root, html[data-theme="paper"] {
       --accent: #4B5E35;
-      --bg: #FAF9F5; --card: #FFFFFF; --well: #F1F0EA; --dock: rgba(250,249,245,.9);
-      --bd: color-mix(in srgb, var(--accent) 11%, rgba(20,23,18,.07));
-      --bd-s: rgba(20,23,18,.16); --bd-d: rgba(20,23,18,.24);
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --well: #F1F0EA;
+      --sticky: rgba(250, 249, 245, 0.92);
+      --bd: color-mix(in srgb, var(--accent) 12%, rgba(20, 23, 18, 0.07));
+      --bd-s: color-mix(in srgb, var(--accent) 22%, rgba(20, 23, 18, 0.14));
+      --bd-d: color-mix(in srgb, var(--accent) 32%, rgba(20, 23, 18, 0.18));
       --grid: color-mix(in srgb, var(--accent) 4.5%, transparent);
-      --tx: #141712; --tx2: #474C42;
-      --oli: var(--accent); --oli-h: color-mix(in srgb, var(--accent) 82%, #000);
-      --sage-bg: color-mix(in srgb, var(--accent) 14%, #fff);
-      --sage-bd: color-mix(in srgb, var(--accent) 30%, transparent);
+
+      --tx: #141712;
+      --tx2: #474C42;
+
+      --oli: var(--accent);
+      --oli-h: color-mix(in srgb, var(--accent) 82%, #000);
+      --sage-bg: color-mix(in srgb, var(--accent) 13%, #fff);
+      --sage-bd: color-mix(in srgb, var(--accent) 32%, transparent);
       --sage-tx: color-mix(in srgb, var(--accent) 78%, #000);
-      --amb-bg: #FBF0DC; --amb-tx: #7A4708;
-      --step-bg: var(--oli-h); --step-fg: #fff;
-      --cta-bg: var(--oli-h); --cta-fill: var(--oli); --cta-tx: #fff;
-      --grain-op: .048; --grain-bl: multiply;
+
+      --amb-bg: #FBF0DC;
+      --amb-bd: rgba(180, 108, 14, 0.28);
+      --amb-tx: #7A4708;
+
+      --step-bg: color-mix(in srgb, var(--accent) 88%, #000);
+      --step-fg: #FFFFFF;
+      --shadow: 0 8px 24px color-mix(in srgb, var(--accent) 8%, rgba(20, 23, 18, 0.04));
+      --grain-op: 0.045;
+      --grain-bl: multiply;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { min-height: 100svh; background: var(--bg); color: var(--tx); font: 400 14px/1.45 'Inter', system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; scrollbar-width: none; }
-    *::-webkit-scrollbar { display: none; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--oli); outline-offset: 2px; }
-    .shell { min-height: 100svh; background: var(--bg) repeating-linear-gradient(90deg, transparent 0 47px, var(--grid) 47px 48px) center top; transition: background-color .24s, color .24s; }
-    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: var(--grain-op); mix-blend-mode: var(--grain-bl); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 124px; }
-    .grid-main { display: grid; gap: 24px; align-items: start; }
-    .rail { display: contents; }
-    .c-tr { order: 1; } .c-wk { order: 2; } .c-rc { order: 3; }
-    .desk-cta { display: none; }
-    @media (min-width: 1024px) {
-      .wrap { padding: 28px 24px 64px; }
-      .grid-main { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-      .rail { grid-column: span 5; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 24px; }
-      .c-wk { grid-column: span 7; }
-      .dock { display: none !important; }
-      .desk-cta { display: block; }
+
+    html[data-theme="dark"] {
+      --bg: #0C0F0D;
+      --card: #151A17;
+      --well: #1E2520;
+      --sticky: rgba(12, 15, 13, 0.9);
+      --bd: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.07));
+      --bd-s: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.14));
+      --bd-d: rgba(255, 255, 255, 0.24);
+      --grid: color-mix(in srgb, var(--accent) 5.5%, transparent);
+
+      --tx: #F4F6F2;
+      --tx2: #B6BDB2;
+
+      --oli: color-mix(in srgb, var(--accent) 78%, #fff);
+      --oli-h: color-mix(in srgb, var(--accent) 68%, #fff);
+      --sage-bg: color-mix(in srgb, var(--accent) 24%, transparent);
+      --sage-bd: color-mix(in srgb, var(--accent) 46%, transparent);
+      --sage-tx: color-mix(in srgb, var(--accent) 30%, #fff);
+
+      --amb-bg: rgba(217, 145, 42, 0.22);
+      --amb-bd: rgba(245, 195, 120, 0.3);
+      --amb-tx: #FAD089;
+
+      --step-bg: color-mix(in srgb, var(--accent) 42%, #111);
+      --step-fg: var(--sage-tx);
+      --shadow: 0 10px 28px color-mix(in srgb, var(--accent) 12%, rgba(0, 0, 0, 0.42));
+      --grain-op: 0.032;
+      --grain-bl: screen;
     }
-    /* Typography & Primitives */
-    .t-disp { font: 700 46px/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums slashed-zero; }
-    .t-h1 { font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.02em; }
-    .t-h2 { font: 600 16px/1.3 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.01em; }
-    .t-pill { display: inline-flex; align-items: center; gap: 5px; font: 700 12px/1.2 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; padding: 4px 10px; border-radius: 12px; font-variant-numeric: tabular-nums; }
-    .p-sage { background: var(--sage-bg); color: var(--sage-tx); }
-    .p-amb { background: var(--amb-bg); color: var(--amb-tx); }
-    .p-neu { background: var(--well); color: var(--tx2); }
-    .t-quote { font: italic 400 14px/1.5 'Newsreader', Georgia, serif; hanging-punctuation: first allow-end last; border-left: 2px solid var(--oli); padding-left: 12px; }
-    .tab { font-variant-numeric: tabular-nums slashed-zero; }
-    .sub { font-size: 12px; font-weight: 500; color: var(--tx2); }
-    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 8%, rgba(0,0,0,.06)); }
-    .well { background: var(--well); border-radius: 12px; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .col { display: flex; flex-direction: column; gap: 14px; }
-    .hide { display: none !important; }
-    /* Buttons & Controls */
-    .btn { min-height: 44px; padding: 0 14px; border-radius: 12px; font: 600 13.5px/1 'Inter', sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; cursor: pointer; border: 1px solid var(--bd); background: var(--well); color: var(--tx); transition: transform .14s, background-color .18s, border-color .18s; }
-    .btn:active { transform: scale(.97); }
-    .btn-p { background: var(--oli); border-color: transparent; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px -4px color-mix(in srgb, var(--accent) 36%, transparent); }
-    .btn-p:hover { background: var(--oli-h); }
-    .btn-ic { width: 44px; padding: 0; background: var(--card); }
-    .cta-btn { position: relative; overflow: hidden; width: 100%; height: 52px; border-radius: 12px; border: none; background: var(--cta-bg); color: var(--cta-tx); font: 600 15px/1 'Inter', sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-    .cta-btn:disabled { cursor: default; }
-    .cta-fill { position: absolute; inset: 0; background: var(--cta-fill); transition: width .26s cubic-bezier(.22,1,.36,1); pointer-events: none; }
-    .cta-btn.breath { animation: breath 2.4s ease-in-out infinite; }
-    /* Header & Mode Switch */
-    .sticky-hd { position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 45; background: var(--dock); backdrop-filter: blur(12px); border-bottom: 1px solid var(--bd); transform: translateY(-100%); opacity: 0; pointer-events: none; transition: transform .24s, opacity .2s; }
-    .sticky-hd.on { transform: translateY(0); opacity: 1; pointer-events: auto; }
-    .mode-sw { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: var(--well); border: 1px solid var(--bd); min-width: 196px; }
-    .glider { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 9px; background: var(--oli); transition: transform .26s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
-    .mode-btn { position: relative; z-index: 1; min-height: 36px; padding: 0 10px; border: none; background: none; font: 600 13px/1 'Inter', sans-serif; color: var(--tx2); cursor: pointer; white-space: nowrap; }
-    .mode-btn[aria-selected="true"] { color: #fff; }
-    /* Habits, Workouts, Tabs */
-    .seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 12px; background: var(--well); margin-bottom: 20px; }
-    .seg .glider { background: var(--card); border: 1px solid var(--bd); width: calc((100% - 8px) / 3); }
-    .seg button { position: relative; z-index: 1; min-height: 40px; border: none; background: none; font: 600 13px/1 'Inter', sans-serif; color: var(--tx2); cursor: pointer; white-space: nowrap; }
-    .seg button[aria-selected="true"] { color: var(--tx); }
-    .habit { position: relative; overflow: hidden; min-height: 48px; border-radius: 12px; border: 1px solid var(--bd); background: var(--well); color: var(--tx); padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; font: 600 13px/1.2 'Inter', sans-serif; transition: border-color .2s, transform .14s; }
-    .habit:active { transform: scale(.98); }
-    .habit[aria-pressed="true"] { border-color: var(--sage-bd); }
-    .h-fill { position: absolute; inset: 0; background: var(--sage-bg); clip-path: circle(0% at var(--txp,50%) var(--typ,50%)); transition: clip-path .26s cubic-bezier(.22,1,.36,1); pointer-events: none; }
-    .habit[aria-pressed="true"] .h-fill { clip-path: circle(150% at var(--txp,50%) var(--typ,50%)); }
-    .h-chk { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: 99px; flex-shrink: 0; display: grid; place-items: center; border: 1.5px dashed var(--bd-d); color: #fff; }
-    .habit[aria-pressed="true"] .h-chk { background: var(--oli); border: 1.5px solid var(--oli); }
-    .w-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .w-btn { position: relative; z-index: 1; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--bd); background: var(--well); color: var(--tx); font: 600 12.5px/1 'Inter', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-    .w-btn.on { background: var(--oli); border-color: var(--oli); color: #fff; }
-    .step-btn { width: 48px; height: 48px; border-radius: 12px; border: none; background: var(--step-bg); color: var(--step-fg); font: 700 22px/1 'Space Grotesk', sans-serif; cursor: pointer; }
-    /* Coach Lists, Strip, Nav, Sheets */
-    .strip { display: flex; overflow-x: auto; background: var(--card); border: 1px solid var(--bd); border-radius: 20px; margin-bottom: 18px; }
-    .cell { flex: 1 0 auto; min-width: 130px; padding: 14px 16px; border-right: 1px solid var(--bd); }
-    .cell:last-child { border-right: none; }
-    .list { background: var(--card); border: 1px solid var(--bd); border-radius: 20px; overflow: hidden; }
-    .lrow { padding: 14px 16px; border-bottom: 1px solid var(--bd); transition: background-color .15s; }
-    .lrow:last-child { border-bottom: none; }
-    .lrow:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
-    .chips { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
-    .chip { min-height: 36px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--bd); background: var(--card); color: var(--tx2); font: 600 13px/1 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
-    .chip.on { background: var(--oli); border-color: var(--oli); color: #fff; }
-    .thumb { width: 48px; height: 40px; border-radius: 10px; border: 1px solid var(--bd); background: var(--well); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; flex-shrink: 0; }
-    .thumb div { display: grid; place-items: center; }
-    .thumb div:first-child { border-right: 1px solid var(--bd); }
-    .thumb div:last-child { background: var(--sage-bg); }
-    .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--bd-s); display: inline-block; }
-    .dot.ok { background: var(--oli); } .dot.ms { background: #D9912A; }
-    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 18px 16px calc(14px + env(safe-area-inset-bottom,0px)); background: linear-gradient(to top, var(--bg) 42%, color-mix(in srgb, var(--bg) 75%, transparent) 72%, transparent 100%); backdrop-filter: blur(10px); }
-    .c-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; background: var(--dock); backdrop-filter: blur(12px); border-top: 1px solid var(--bd); }
-    .c-nav-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px calc(6px + env(safe-area-inset-bottom,0px)); }
-    .c-tab { min-height: 44px; border: none; background: none; color: var(--tx2); font: 600 12px/1 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
-    .c-tab.on { color: var(--sage-tx); }
-    .sheet-bg { position: fixed; inset: 0; z-index: 85; background: rgba(12,15,13,.58); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; isolation: isolate; }
-    .sheet-bg.open { display: flex; }
-    .sheet { width: 100%; max-width: 480px; max-height: 90svh; overflow-y: auto; background: var(--card); border: 1px solid var(--bd); border-radius: 20px 20px 0 0; padding: 20px; box-shadow: 0 -14px 44px rgba(0,0,0,.45); }
-    @media (min-width: 640px) { .sheet-bg { align-items: center; padding: 16px; } .sheet { border-radius: 20px; } }
-    .inp { width: 100%; min-height: 42px; background: var(--well); border: 1px solid var(--bd); border-radius: 12px; padding: 9px 12px; color: var(--tx); font: 500 14px/1.3 'Inter', sans-serif; }
-    .toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; z-index: 95; background: var(--card); color: var(--tx); border: 1px solid var(--bd); border-radius: 99px; padding: 10px 16px; font: 600 13px/1 'Inter', sans-serif; box-shadow: 0 12px 28px rgba(0,0,0,.35); display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: opacity .22s, transform .22s; }
-    .toast.on { opacity: 1; transform: translate(-50%, 0); }
-    .flight { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; background: rgba(12,15,13,.55); backdrop-filter: blur(6px); animation: fadeIn .2s ease; }
-    .plane { width: 64px; height: 64px; color: var(--sage-tx); animation: fly 1.15s cubic-bezier(.22,1,.36,1) forwards; }
-    .reveal { animation: up .34s cubic-bezier(.22,1,.36,1) both; }
-    @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fly { 0% { transform: scale(.7) rotate(-10deg); opacity: 0; } 25% { transform: scale(1.1) rotate(0); opacity: 1; } 100% { transform: translate(160px, -190px) scale(.55) rotate(14deg); opacity: 0; } }
-    @keyframes breath { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
-    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1); } }
-    .pop { animation: pop .38s cubic-bezier(.34,1.56,.64,1); }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: var(--bg);
+      color: var(--tx);
+      font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--oli);
+      outline-offset: 2px;
+    }
+
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .shell {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0 47px,
+        var(--grid) 47px 48px
+      );
+      background-position: center top;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: var(--grain-op);
+      mix-blend-mode: var(--grain-bl);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Typography */
+    .t-disp {
+      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+    .t-h1 {
+      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .t-h2 {
+      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--tx2);
+    }
+    .tab {
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+    .t-quote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.5;
+      hanging-punctuation: first allow-end last;
+      border-left: 2px solid var(--oli);
+      padding-left: 12px;
+    }
+
+    /* Surfaces & Layout */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--sticky);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 110px;
+    }
+    .client-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .well {
+      background-color: var(--well);
+      border-radius: 12px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .g3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .hidden { display: none !important; }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-sage { background: var(--sage-bg); color: var(--sage-tx); border: 1px solid var(--sage-bd); }
+    .pill-amb  { background: var(--amb-bg);  color: var(--amb-tx);  border: 1px solid var(--amb-bd); }
+    .pill-neu  { background: var(--well);    color: var(--tx2);     border: 1px solid var(--bd); }
+
+    /* Buttons & Inputs */
+    .btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      background-color: var(--well);
+      color: var(--tx);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
+    .btn-ic { width: 40px; min-height: 40px; padding: 0; background: var(--card); }
+    .btn-p {
+      background-color: var(--oli);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -4px color-mix(in srgb, var(--accent) 36%, transparent);
+    }
+    .btn-p:hover { background-color: var(--oli-h); }
+
+    .inp {
+      width: 100%;
+      min-height: 42px;
+      background-color: var(--well);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: var(--tx);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Mode Switcher & Cadence Switcher */
+    .mode-sw {
+      display: inline-flex;
+      background: var(--well);
+      border: 1px solid var(--bd);
+      padding: 3px;
+      border-radius: 12px;
+    }
+    .mode-sw button {
+      min-height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--tx2);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .mode-sw button.active {
+      background: var(--oli);
+      color: #FFFFFF;
+    }
+
+    .cadence-sw {
+      display: inline-flex;
+      background: var(--well);
+      border: 1px solid var(--bd);
+      padding: 3px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .cadence-sw button {
+      min-height: 30px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--tx2);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cadence-sw button.active {
+      background: var(--card);
+      color: var(--tx);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Summary Strip & Filter Chips */
+    .strip {
+      display: flex;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .strip-cell {
+      flex: 1 0 auto;
+      min-width: 136px;
+      padding: 12px 16px;
+      border-right: 1px solid var(--bd);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .strip-cell:last-child { border-right: none; }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx2);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .chip.active {
+      background: var(--oli);
+      border-color: var(--oli);
+      color: #FFFFFF;
+    }
+
+    /* 7-day M-S Adherence Dots */
+    .day-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      color: var(--tx2);
+    }
+    .day-dot.ok {
+      background: var(--oli);
+      border-color: var(--oli);
+      color: #FFFFFF;
+    }
+
+    /* Client Habit Pills & Weight Stepper */
+    .habit-pill {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      background: var(--well);
+      color: var(--tx2);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .habit-pill span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .habit-pill.active {
+      background: var(--sage-bg);
+      border-color: var(--sage-bd);
+      color: var(--tx);
+    }
+    .h-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px dashed var(--bd-d);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: transparent;
+    }
+    .habit-pill.active .h-chk {
+      background: var(--oli);
+      border: 1.5px solid var(--oli);
+      color: #FFFFFF;
+    }
+
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: var(--step-bg);
+      color: var(--step-fg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-btn:active { transform: scale(0.95); }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--bd-d);
+      background: var(--well);
+      cursor: pointer;
+    }
+
+    /* Quick Reply Snippets */
+    .snippet-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--bd);
+      background: var(--well);
+      color: var(--tx);
+      font-size: 12.5px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .snippet-btn:hover {
+      border-color: var(--oli);
+      background: var(--sage-bg);
+    }
+
+    /* Sticky Client CTA */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 42;
+      padding: 16px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(
+        to top,
+        var(--bg) 0%,
+        color-mix(in srgb, var(--bg) 95%, transparent) 40%,
+        color-mix(in srgb, var(--bg) 72%, transparent) 70%,
+        transparent 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .sticky-cta-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Bottom Sheet Modals */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(12, 15, 13, 0.54);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      max-height: 90svh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 20px 26px;
+      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.35);
+      animation: rise 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 640px) {
+      .sheet-backdrop { align-items: center; padding: 16px; }
+      .sheet { border-radius: 22px; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .recap-pop { animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      background: color-mix(in srgb, var(--accent) 22%, #111310);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="shell">
-    <div class="grain" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- Sticky Compact Header -->
-    <div id="stickyHd" class="sticky-hd">
-      <div class="row" style="max-width:1040px;height:100%;margin:0 auto;padding:0 16px;">
-        <span id="sGreet" class="t-h2">Hi, Rohan</span>
-        <div class="row" style="gap:8px;">
-          <button id="sMode" class="btn" style="min-height:34px;padding:0 10px;font-size:12px;">Switch to Coach</button>
-          <span id="sStreak" class="t-pill p-sage">14-DAY STREAK</span>
-        </div>
-      </div>
+    <!-- ARIA-Live Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span style="width:8px;height:8px;border-radius:9999px;background:var(--oli);"></span>
+      <span id="toastMsg">Saved</span>
     </div>
 
-    <div class="wrap">
-      <!-- Top Bar -->
-      <header style="margin-bottom:22px;">
-        <div class="row" style="flex-wrap:wrap;margin-bottom:14px;">
-          <div class="row" style="gap:8px;">
-            <span style="width:9px;height:9px;border-radius:99px;background:var(--oli);"></span>
-            <span id="brandLbl" style="font-weight:700;font-size:14px;color:var(--tx2);">Studio Coaching</span>
-          </div>
-          <div class="row" style="gap:8px;">
-            <div class="mode-sw" role="tablist">
-              <div id="modeGlider" class="glider" style="width:calc(50% - 4px);"></div>
-              <button id="bClient" class="mode-btn" role="tab" aria-selected="true">Client site</button>
-              <button id="bCoach" class="mode-btn" role="tab" aria-selected="false">Coach site</button>
-            </div>
-            <button id="bTheme" class="btn btn-ic" aria-label="Toggle theme"></button>
-            <button id="bReplay" class="btn btn-ic" aria-label="Replay animation">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            </button>
+    <!-- Sticky Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <span style="width:10px;height:10px;border-radius:9999px;background:var(--oli);flex-shrink:0;"></span>
+          <div style="min-width:0;">
+            <div id="brandTitle" class="t-h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Coach Studio</div>
+            <div id="coachSubtitle" class="sub" style="line-height:1.1;">Coach</div>
           </div>
         </div>
-        <div id="clientGreet" class="row">
+
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="mode-sw" role="tablist" aria-label="Workspace view">
+            <button id="btnModeCoach" type="button" class="active" onclick="window.setAppMode('coach')">Coach view</button>
+            <button id="btnModeClient" type="button" onclick="window.setAppMode('client')">Client side</button>
+          </div>
+          <button id="btnTheme" type="button" class="btn btn-ic" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Switch Paper / Dark theme"></button>
+          <button type="button" class="btn btn-ic" onclick="window.resetDemo()" aria-label="Reset demo data" title="Reset demo data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-wrap">
+      <!-- ====================================================================
+           1. COACH VIEW
+           ==================================================================== -->
+      <main id="coachView">
+        <div class="row" style="margin-bottom:14px;">
           <div>
-            <h1 id="hGreet" class="t-h1">Hi, Rohan</h1>
-            <p id="hSub" class="sub" style="margin-top:3px;font-size:13.5px;"></p>
+            <h1 class="t-h1">Client triage</h1>
+            <p class="sub">Calories, photo status, and Month 2 credits in one glance</p>
           </div>
-          <span id="hStreak" class="t-pill p-sage">14-DAY STREAK</span>
+          <button type="button" class="btn btn-p btn-sm" onclick="window.openNewClientSheet()">+ New client</button>
         </div>
-      </header>
 
-      <!-- CLIENT VIEW -->
-      <div id="vClient" class="grid-main">
-        <div class="rail">
-          <section id="cTrans" class="card c-tr reveal"></section>
-          <section id="cRec" class="card c-rc reveal" style="animation-delay:.12s;"></section>
-        </div>
-        <main id="cWork" class="card c-wk reveal" style="animation-delay:.06s;"></main>
-      </div>
+        <div id="triageQueueRoot"></div>
+        <div id="flashCardsRoot"></div>
+      </main>
 
-      <!-- COACH VIEW -->
-      <div id="vCoach" class="hide" style="max-width:720px;margin:0 auto;"></div>
+      <!-- ====================================================================
+           2. CLIENT SIDE VIEW
+           ==================================================================== -->
+      <main id="clientView" class="client-wrap hidden">
+        <div id="clientCheckInRoot"></div>
+        <div id="recapCardRoot"></div>
+      </main>
     </div>
 
-    <!-- Mobile Sticky Client Submit Dock -->
-    <div id="mobDock" class="dock">
-      <button id="bMobSub" class="cta-btn"><span id="mobFill" class="cta-fill"></span><span id="mobLbl" style="position:relative;z-index:1;"></span></button>
+    <!-- Client Sticky Submit CTA -->
+    <div id="clientStickyCta" class="sticky-cta hidden">
+      <div class="sticky-cta-inner">
+        <button id="clientSubmitBtn" type="button" class="btn btn-p" style="width:100%;height:50px;font-size:15px;" onclick="window.submitClientCheckIn()">
+          Send check-in now
+        </button>
+      </div>
     </div>
 
-    <!-- Coach Bottom Nav -->
-    <nav id="cNav" class="c-nav hide">
-      <div class="c-nav-in">
-        <button class="c-tab on" data-cn="roster">Roster</button>
-        <button class="c-tab" data-cn="reviews" id="cnRev">Reviews</button>
-        <button class="c-tab" data-cn="links">Links</button>
-        <button class="c-tab" data-cn="settings">Settings</button>
-      </div>
-    </nav>
+    <!-- Coach Review Bottom Sheet -->
+    <div id="reviewSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.RecapRetention.closeReviewSheet()">
+      <div id="reviewSheetBody" class="sheet col" role="dialog" aria-modal="true" aria-label="Review client check-in"></div>
+    </div>
 
-    <!-- Onboarding Link Sheet -->
-    <div id="obSheet" class="sheet-bg">
-      <div class="sheet col">
-        <div class="row"><div><h2 class="t-h2">New client onboarding link</h2><p class="sub">No password or app install needed</p></div><button class="btn" id="obClose" style="min-height:36px;padding:0 10px;">✕</button></div>
-        <form id="obForm" class="col" style="gap:10px;">
-          <input id="obName" class="inp" placeholder="Client full name (e.g. Ananya Sharma)" required />
+    <!-- Add Client + Personalized Link Sheet -->
+    <div id="newClientBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.closeNewClientSheet()">
+      <div class="sheet col" role="dialog" aria-modal="true" aria-label="New client link">
+        <div class="row">
+          <div>
+            <h2 class="t-h2">Add client &amp; invite link</h2>
+            <p class="sub">Client opens link directly — no password or app download</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="window.closeNewClientSheet()">✕</button>
+        </div>
+
+        <form id="newClientForm" class="col" onsubmit="event.preventDefault(); window.createNewClient();">
+          <input id="ncName" class="inp" type="text" placeholder="Client full name (e.g. Ananya Sharma)" required />
           <div class="g2">
-            <select id="obGoal" class="inp"><option>Fat loss</option><option>Muscle gain</option><option>Body recomp</option></select>
-            <select id="obWks" class="inp"><option value="8">8 weeks</option><option value="12" selected>12 weeks</option><option value="16">16 weeks</option></select>
+            <input id="ncWeight" class="inp tab" type="number" step="0.1" value="68.5" placeholder="Current weight (kg)" required />
+            <input id="ncKcal" class="inp tab" type="number" step="10" value="1850" placeholder="Daily kcal target" required />
           </div>
           <div class="g2">
-            <input id="obSw" class="inp tab" type="number" step=".1" value="68.5" placeholder="Start kg" required />
-            <input id="obGw" class="inp tab" type="number" step=".1" value="62.0" placeholder="Goal kg" required />
+            <select id="ncCadence" class="inp">
+              <option value="weekly">Weekly cadence</option>
+              <option value="daily">Daily cadence</option>
+            </select>
+            <input id="ncDeposit" class="inp tab" type="number" step="50" value="500" placeholder="Deposit (₹)" />
           </div>
-          <button class="btn btn-p" type="submit" style="width:100%;">Generate link</button>
+          <button type="submit" class="btn btn-p" style="width:100%;">Create client &amp; generate link</button>
         </form>
-        <div id="obRes" class="well hide" style="padding:12px;border:1px solid var(--sage-bd);">
-          <div class="t-pill p-sage" style="margin-bottom:8px;">Private portal link ready</div>
+
+        <div id="ncResultBox" class="well hidden" style="padding:12px;border:1px solid var(--sage-bd);">
+          <div class="pill pill-sage" style="margin-bottom:8px;">Client check-in link ready</div>
           <div class="row" style="background:var(--card);padding:8px 10px;border-radius:10px;border:1px solid var(--bd);">
-            <span id="obUrl" class="tab" style="font-size:12.5px;font-weight:600;overflow-x:auto;white-space:nowrap;"></span>
-            <button id="obCopy" class="btn btn-p" style="min-height:34px;padding:0 12px;font-size:12px;">Copy</button>
+            <span id="ncUrlText" class="tab" style="font-size:12.5px;font-weight:600;overflow-x:auto;white-space:nowrap;"></span>
+            <button type="button" class="btn btn-p btn-sm" onclick="window.copyNewClientUrl()">Copy</button>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Coach Review Sheet -->
-    <div id="rvSheet" class="sheet-bg"><div id="rvBody" class="sheet col"></div></div>
-
-    <!-- Toast & Submit Flight -->
-    <div id="toast" class="toast"><span style="width:8px;height:8px;border-radius:99px;background:var(--oli);"></span><span id="toastTxt"></span></div>
-    <div id="flightRoot"></div>
   </div>
 
+  <!-- 1. Coach Data & URL Personalization -->
+  <script src="./coaches.js"></script>
+
+  <!-- 2. Feature Modules (Strict Load Order) -->
+  <script src="./features/image-compress.js"></script>
+  <script src="./features/deposit-ledger.js"></script>
+  <script src="./features/triage-queue.js"></script>
+  <script src="./features/flash-card.js"></script>
+  <script src="./features/recap-retention.js"></script>
+
+  <!-- 3. Main Shell Boot & Client View Controller -->
   <script>
-    const CFG = {
-      brand: "Studio Coaching",
-      coach: "Coach Arun",
-      portal: "https://studiocoaching.app/c/",
-      accent: "",
-      client: "Rohan",
-      week: 8,
-      startW: 79.4,
-      startDate: "Oct 14",
-      goalW: 73.8,
-      weights: [79.4, 78.7, 78.1, 77.4, 76.6, 75.8, 74.5, 74.2]
+    window.escapeHtml = function (str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     };
 
-    const WORKOUTS = ["Push strength", "Pull & back", "Legs & core", "45m cardio", "Mobility", "Rest & recovery"];
-    const TABS = ["Today's log", "Macros", "Body stats"];
-    const POSES = ["Front", "Side", "Back"];
-
-    const S = {
-      mode: "client", cTab: "roster", cFilter: "all", theme: "dark",
-      tab: "Today's log", pose: "Front", samplePose: false, wipe: 52,
-      weight: 74.2, workout: "Push strength", streak: 14, submitted: false,
-      meals: [true, true, true, false], openChk: "chk-1", revId: null, ringPop: false,
-      habits: [
-        { id: "steps", l: "10,000 steps", d: true }, { id: "kcal", l: "2,150 kcal hit", d: true },
-        { id: "prot", l: "140g protein", d: true },  { id: "water", l: "3.5L water", d: false },
-        { id: "sleep", l: "7.5h sleep", d: false },  { id: "sugar", l: "Zero sugar", d: false }
-      ],
-      checkIns: [
-        { id: "chk-1", t: "Sun · Sunday Physique", b: "-0.5 KG", s: "74.5 kg · 10,920 steps", w: "Last week", ch: ["2,140 kcal", "145g P", "220g C", "68g F"], q: "Waistline tightened noticeably in the side pose—keep carbs at 220g this week and push toward 73.8 kg." },
-        { id: "chk-2", t: "Thu · Pull & Back", b: "6/6 HABITS", s: "74.4 kg · 11,200 steps", w: "3 days ago", ch: ["2,150 kcal", "148g P", "215g C", "66g F"], q: "Zero strength drop on rows despite being 5 kg down from Week 1. Keep water at 3.5L before Sunday." },
-        { id: "chk-3", t: "Tue · Legs & Core", b: "REVIEWED", s: "74.5 kg · 10,410 steps", w: "5 days ago", ch: ["2,130 kcal", "142g P", "225g C", "67g F"], q: "Squat tempo and lower-body recovery look dialed in. Maintain 10k daily steps into Sunday." }
-      ],
-      roster: [
-        { id: "rohan", n: "Rohan", sl: "rohan", tk: "9f4a2c8e1b", g: "Fat loss", wk: 8, pw: 8, sw: 79.4, cw: 74.2, gw: 73.8, ws: [79.4,78.7,78.1,77.4,76.6,75.8,74.5,74.2], hc: 3, wo: "Push strength", rev: false, tm: "Last week", sum: "Down 0.3 kg (74.2 kg) · Awaiting Sunday check-in", note: "Waistline tightened noticeably in the side pose—keep carbs at 220g this week." },
-        { id: "kabir", n: "Kabir", sl: "kabir", tk: "3c8e71a90d", g: "Muscle gain", wk: 6, pw: 12, sw: 71.0, cw: 73.4, gw: 78.0, ws: [71.0,71.4,71.9,72.4,72.9,73.4], hc: 6, wo: "Pull & back", rev: true, tm: "Today, 8:42 AM", sum: "Up +2.4 kg lean mass (+0.5 kg wk) · 6/6 habits hit", note: "Clean surplus—upper back thickness is up and waist stayed tight." },
-        { id: "meera", n: "Meera", sl: "meera", tk: "7b12e4f09a", g: "Fat loss", wk: 5, pw: 12, sw: 67.2, cw: 64.1, gw: 61.0, ws: [67.2,66.3,65.4,64.6,64.1], hc: 4, wo: "45m cardio", rev: true, tm: "Yesterday, 6:40 PM", sum: "Steady at 64.1 kg · Sleep & sugar missed twice", note: "Weight held steady after travel—lock in 7.5h sleep for 4 nights." },
-        { id: "vikram", n: "Vikram", sl: "vikram", tk: "5e90c3d12f", g: "Fat loss", wk: 9, pw: 12, sw: 88.0, cw: 82.6, gw: 80.0, ws: [88.0,87.2,86.5,85.8,85.1,84.5,83.8,83.2,82.6], hc: 6, wo: "Legs & core", rev: false, tm: "Yesterday, 11:15 AM", sum: "Down -5.4 kg total · Reviewed", note: "Textbook 0.6 kg drop this week with zero hunger issues." },
-        { id: "priya", n: "Priya", sl: "priya", tk: "2a67f8c44e", g: "Body recomp", wk: 4, pw: 8, sw: 59.5, cw: 58.6, gw: 58.0, ws: [59.5,59.2,58.9,58.6], hc: 5, wo: "Push strength", rev: false, tm: "2 days ago", sum: "Down -0.9 kg · Waist down 1.2 in · Reviewed", note: "Strength climbing while scale trends down—ideal recomp pace." }
-      ]
+    let toastTimer = null;
+    window.showToast = function (msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     };
 
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-    const hap = (p = 10) => navigator.vibrate && navigator.vibrate(p);
-    let toastT, holdT, holdI, dragWipe = false;
+    window.APP = window.loadActiveCoach();
+    window.activeFilter = "all";
+    window.appMode = window.APP.initialMode || "coach";
+    window.lastPhotoInfo = "";
 
-    function toast(msg) {
-      $("toastTxt").textContent = msg;
-      $("toast").classList.add("on");
-      clearTimeout(toastT);
-      toastT = setTimeout(() => $("toast").classList.remove("on"), 2600);
+    function applyBrandAndTheme() {
+      document.documentElement.setAttribute("data-theme", window.APP.theme);
+      document.documentElement.style.setProperty("--accent", window.APP.accent);
+      document.title = `${window.APP.brand} · Check-In Portal`;
+      document.getElementById("brandTitle").textContent = window.APP.brand;
+      document.getElementById("coachSubtitle").textContent = window.APP.coachName;
+      document.getElementById("btnTheme").innerHTML = window.APP.theme === "dark"
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
     }
 
-    function metrics() {
-      const done = S.habits.filter(h => h.d).length, tot = S.habits.length;
-      const last = CFG.weights[6], lost = +(CFG.startW - S.weight).toFixed(1);
-      const toGoal = +Math.max(0, S.weight - CFG.goalW).toFixed(1);
-      const goalPct = clamp(Math.round(((CFG.startW - S.weight) / (CFG.startW - CFG.goalW)) * 100), 0, 100);
-      const vs = +(S.weight - last).toFixed(1);
-      return {
-        done, tot, pct: Math.round((done / tot) * 100), last, lost, toGoal, goalPct, vs,
-        pill: `${vs > 0 ? "+" : ""}${vs.toFixed(1)} KG VS WK 7`,
-        ws: [...CFG.weights.slice(0, 7), S.weight]
-      };
+    function getActiveClient() {
+      return window.APP.clients.find((c) => c.id === window.APP.activeClientId) || window.APP.clients[0];
     }
 
-    function poseSvg(pose, dashed, sample) {
-      const d = dashed ? 'stroke-dasharray="4 3"' : "", op = sample ? ".34" : ".14";
-      const body = pose === "Side"
-        ? `<circle cx="51" cy="19" r="7.5" fill="currentColor" fill-opacity="${op}" stroke="currentColor" stroke-width="1.8" ${d}/><path d="M44 31 C44 28,58 29,59 35 L57 57 L58 91 L47 91 L45 60 L43 44 Z" fill="currentColor" fill-opacity="${op}" stroke="currentColor" stroke-width="1.8" ${d}/>`
-        : `<circle cx="50" cy="19" r="7.8" fill="currentColor" fill-opacity="${op}" stroke="currentColor" stroke-width="1.8" ${d}/><path d="M34 32 C34 27,66 27,66 32 L70 54 L63 55 L60 39 L58 62 L61 91 L53 91 L50 66 L47 91 L39 91 L42 62 L40 39 L37 55 L30 54 Z" fill="currentColor" fill-opacity="${op}" stroke="currentColor" stroke-width="1.8" ${d}/>`;
-      return body;
-    }
+    window.renderCoachView = function () {
+      window.TriageQueue.render("triageQueueRoot", window.APP.clients);
+      window.FlashCard.renderList("flashCardsRoot", window.APP.clients, window.activeFilter);
+    };
 
-    function spark(ws, w = 76, h = 26, big = false, col = "var(--oli)") {
-      const min = Math.min(...ws) - .4, max = Math.max(...ws) + .4;
-      const px = big ? 18 : 4, top = big ? 16 : 4, bot = big ? 52 : h - 4;
-      const pts = ws.map((v, i) => ({
-        x: +(px + (i / Math.max(1, ws.length - 1)) * (w - px * 2)).toFixed(1),
-        y: +(bot - ((v - min) / (max - min || 1)) * (bot - top)).toFixed(1), v, wk: i + 1
-      }));
-      const line = pts.map((p, i) => `${i ? "L" : "M"} ${p.x} ${p.y}`).join(" ");
-      const last = pts[pts.length - 1];
-      if (!big) return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible;flex-shrink:0;"><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><circle cx="${last.x}" cy="${last.y}" r="3" fill="${col}"/></svg>`;
-      const area = `${line} L ${last.x} 60 L ${pts[0].x} 60 Z`;
-      return `<svg viewBox="0 0 ${w} 76" style="width:100%;height:76px;overflow:visible;">
-        <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--oli)" stop-opacity=".26"/><stop offset="45%" stop-color="var(--oli)" stop-opacity=".08"/><stop offset="100%" stop-color="var(--oli)" stop-opacity="0"/></linearGradient></defs>
-        <path d="${area}" fill="url(#sg)"/><path d="${line}" fill="none" stroke="var(--oli)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        ${pts.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="${i === pts.length - 1 ? 4.3 : 2.7}" fill="${i === pts.length - 1 ? "var(--oli)" : "var(--card)"}" stroke="var(--oli)" stroke-width="2"/>
-          <text x="${p.x}" y="71" text-anchor="middle" font-size="10" font-weight="${i === pts.length - 1 ? 700 : 600}" fill="${i === pts.length - 1 ? "var(--sage-tx)" : "var(--tx2)"}">W${p.wk}</text>
-          ${i === 0 || i === pts.length - 1 ? `<text x="${i ? p.x - 4 : p.x + 6}" y="${Math.max(10, p.y - 8)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tx)">${p.v.toFixed(1)}</text>` : ""}`).join("")}
-      </svg>`;
-    }
+    window.renderClientView = function () {
+      const c = getActiveClient();
+      const root = document.getElementById("clientCheckInRoot");
+      if (!c || !root) return;
+      const esc = window.escapeHtml;
+      const delta = +(c.weightNow - c.weightPrev).toFixed(1);
+      const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg vs last wk`;
+      const habits = Array.isArray(c.habits) && c.habits.length
+        ? c.habits
+        : [
+            { id: "steps", label: "10,000 steps", done: true },
+            { id: "kcal", label: `${c.kcalTarget} kcal hit`, done: true },
+            { id: "prot", label: "Protein target", done: true },
+            { id: "water", label: "3.5L water", done: false },
+            { id: "sleep", label: "7.5h sleep", done: false },
+            { id: "sugar", label: "Zero sugar", done: false }
+          ];
+      c.habits = habits;
+      c.habitsDone = habits.filter((h) => h.done).length;
+      c.habitsTotal = habits.length;
 
-    function applyThemeAndBrand() {
-      document.documentElement.setAttribute("data-theme", S.theme);
-      if (CFG.accent) document.documentElement.style.setProperty("--accent", CFG.accent);
-      document.title = `${CFG.brand} — Client & Coach Portal`;
-      $("brandLbl").textContent = CFG.brand;
-      $("hGreet").textContent = `Hi, ${CFG.client}`;
-      $("hSub").innerHTML = `Week ${CFG.week} check-in with <strong style="color:var(--tx);">${esc(CFG.coach)}</strong>`;
-      $("hStreak").textContent = $("sStreak").textContent = `${S.streak}-DAY STREAK`;
-      $("sGreet").textContent = S.mode === "client" ? `Hi, ${CFG.client}` : "Coach command center";
-      $("sMode").textContent = S.mode === "client" ? "Switch to Coach" : "Switch to Client";
-      $("bTheme").innerHTML = S.theme === "dark"
-        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>`
-        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
-      const ic = S.mode === "coach";
-      $("modeGlider").style.transform = ic ? "translateX(100%)" : "translateX(0)";
-      $("bClient").setAttribute("aria-selected", !ic); $("bCoach").setAttribute("aria-selected", ic);
-      $("clientGreet").classList.toggle("hide", ic);
-      $("vClient").classList.toggle("hide", ic); $("mobDock").classList.toggle("hide", ic);
-      $("vCoach").classList.toggle("hide", !ic); $("cNav").classList.toggle("hide", !ic);
-    }
+      const circ = 2 * Math.PI * 16;
+      const dashOffset = (circ * (1 - c.habitsDone / c.habitsTotal)).toFixed(1);
 
-    function renderClient() {
-      const m = metrics(), circ = 2 * Math.PI * 16, off = circ * (1 - m.done / m.tot);
-      const ctaTxt = S.submitted ? "Sent to Coach ✓" : (m.done === m.tot ? `Send check-in to ${CFG.coach} ✓` : `Submit check-in · ${m.done}/${m.tot} habits`);
-
-      // Card 1: 8-Week Transformation
-      $("cTrans").innerHTML = `
-        <div class="row" style="align-items:flex-start;">
-          <div><h2 class="t-h2">8-week transformation</h2><p class="sub tab" style="margin-top:2px;">Started at ${CFG.startW.toFixed(1)} kg on ${CFG.startDate}</p></div>
-          <button id="bCmp" class="btn" style="font-size:12px;">Compare photos</button>
+      root.innerHTML = `
+        <div class="row well" style="padding:8px 12px;margin-bottom:14px;border:1px solid var(--bd);">
+          <span class="sub">Viewing as client:</span>
+          <select class="inp" style="width:auto;min-height:34px;padding:4px 10px;font-size:13px;background:var(--card);" onchange="window.switchClient(this.value)">
+            ${window.APP.clients
+              .map((item) => `<option value="${esc(item.id)}" ${item.id === c.id ? "selected" : ""}>${esc(item.name)} (Wk ${item.week})</option>`)
+              .join("")}
+          </select>
         </div>
-        <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;"><span class="t-disp" style="color:var(--sage-tx);">-${m.lost.toFixed(1)}</span><span class="sub" style="font-size:14px;">kg lost</span></div>
-        <div class="well" style="padding:12px;margin-top:14px;">
-          <div class="row sub tab" style="margin-bottom:6px;"><span>8-week weight trend</span><strong style="color:var(--tx);">${CFG.startW.toFixed(1)} → ${S.weight.toFixed(1)} kg</strong></div>
-          ${spark(m.ws, 320, 76, true)}
+
+        <div class="row" style="margin-bottom:14px;">
+          <div>
+            <h1 class="t-h1">Hi, ${esc(c.name.split(" ")[0])}</h1>
+            <p class="sub" style="margin-top:2px;">Week ${c.week} check-in with <strong style="color:var(--tx);">${esc(window.APP.coachName)}</strong></p>
+          </div>
+          <span class="pill pill-sage tab">${c.streakDays}-day streak</span>
         </div>
-        <div style="margin-top:14px;">
-          <div class="row sub tab" style="margin-bottom:6px;"><span><strong style="color:var(--tx);">${m.toGoal.toFixed(1)} kg to goal</strong> (${CFG.goalW.toFixed(1)} kg)</span><strong style="color:var(--sage-tx);">${m.goalPct}%</strong></div>
-          <div class="well" style="height:8px;overflow:hidden;border-radius:99px;"><div style="height:100%;width:${m.goalPct}%;background:var(--oli);transition:width .25s;"></div></div>
-        </div>`;
-      $("bCmp").onclick = () => { hap(); S.tab = "Today's log"; S.samplePose = true; renderClient(); $("poseStage")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
 
-      // Card 2: Sunday Check-In Workspace
-      let body = "";
-      if (S.tab === "Today's log") {
-        body = `<div class="col" style="gap:20px;">
-          <div>
-            <div class="row" style="margin-bottom:12px;">
-              <div>
-                <div class="row" style="justify-content:flex-start;gap:8px;"><h3 class="t-h2">Daily habits</h3>${m.done === m.tot ? `<span class="t-pill p-sage">Perfect day</span>` : ""}</div>
-                <p class="sub">${m.done === m.tot ? "All 6 targets locked in" : `Tap to check off · ${m.tot - m.done} left for 100%`}</p>
-              </div>
-              <div class="row" style="gap:10px;">
-                <span class="t-disp" style="font-size:32px;">${m.done}/${m.tot}</span>
-                <svg width="42" height="42" viewBox="0 0 40 40" class="${S.ringPop ? "pop" : ""}" style="transform:rotate(-90deg);">
-                  <circle cx="20" cy="20" r="16" fill="none" stroke="var(--well)" stroke-width="4"/>
-                  <circle cx="20" cy="20" r="16" fill="none" stroke="var(--oli)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="transition:stroke-dashoffset .25s;"/>
-                </svg>
-              </div>
+        <div style="margin-bottom:14px;">
+          ${window.DepositLedger.renderLedgerBox(c, false)}
+        </div>
+
+        <section class="card col" style="gap:18px;">
+          <div class="row">
+            <div>
+              <h2 class="t-h2">Daily habits</h2>
+              <p class="sub">${c.habitsDone === c.habitsTotal ? "All habits locked in today" : `${c.habitsTotal - c.habitsDone} left for 100%`}</p>
             </div>
-            <div class="g2">${S.habits.map(h => `<button class="habit" data-hid="${h.id}" aria-pressed="${h.d}"><span class="h-fill"></span><span class="h-chk">${h.d ? "✓" : ""}</span><span style="position:relative;z-index:1;">${h.l}</span></button>`).join("")}</div>
-          </div>
-
-          <div>
-            <h3 class="t-h2" style="margin-bottom:10px;">Workout split</h3>
-            <div class="w-grid">${WORKOUTS.map(w => `<button class="w-btn ${S.workout === w ? "on" : ""}" data-wo="${w}">${w}</button>`).join("")}</div>
-          </div>
-
-          <div class="well" style="padding:16px;">
-            <div class="row"><h3 class="t-h2">Sunday weight</h3><span class="t-pill ${m.vs <= 0 ? "p-sage" : "p-amb"}">${m.pill}</span></div>
-            <div class="row" style="margin:12px 0;">
-              <button id="wMin" class="step-btn" aria-label="Decrease weight">−</button>
-              <div style="text-align:center;"><span class="t-disp">${S.weight.toFixed(1)}</span> <span class="sub" style="font-size:15px;">kg</span><div class="sub" style="margin-top:4px;">Hold − / + to step rapidly</div></div>
-              <button id="wPls" class="step-btn" aria-label="Increase weight">+</button>
-            </div>
-            <div class="sub tab" style="text-align:center;padding-top:10px;border-top:1px solid var(--bd);">
-              ${m.vs <= 0 ? `Down <strong style="color:var(--sage-tx);">${Math.abs(m.vs).toFixed(1)} kg</strong>` : `Up <strong style="color:var(--amb-tx);">${m.vs.toFixed(1)} kg</strong>`} from last week (${m.last.toFixed(1)} kg)
+            <div class="row" style="gap:8px;">
+              <strong class="t-h1 tab">${c.habitsDone}/${c.habitsTotal}</strong>
+              <svg width="38" height="38" viewBox="0 0 40 40" style="transform:rotate(-90deg);">
+                <circle cx="20" cy="20" r="16" fill="none" stroke="var(--well)" stroke-width="4"/>
+                <circle cx="20" cy="20" r="16" fill="none" stroke="var(--oli)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 220ms ease;"/>
+              </svg>
             </div>
           </div>
 
-          <div>
-            <div class="row" style="margin-bottom:10px;"><h3 class="t-h2">Physique check-in</h3><span class="t-pill p-sage">• WEEK 7 GHOST: ON</span></div>
-            <div class="g3 well" style="padding:4px;gap:4px;margin-bottom:10px;">
-              ${POSES.map(p => `<button class="btn" data-ps="${p}" style="min-height:38px;border:${S.pose === p ? "1px solid var(--bd)" : "none"};background:${S.pose === p ? "var(--card)" : "transparent"};color:${S.pose === p ? "var(--tx)" : "var(--tx2)"};">${p}</button>`).join("")}
-            </div>
-            <div id="poseStage" class="well col" style="align-items:center;text-align:center;padding:16px;border:1.5px dashed var(--bd-d);gap:10px;user-select:none;touch-action:${S.samplePose ? "none" : "auto"};">
-              <div style="position:relative;width:124px;height:124px;border-radius:12px;background:var(--sage-bg);color:var(--oli);overflow:hidden;">
-                <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;padding:8px;">${poseSvg(S.pose, true, false)}<path d="M14 22V14H22M78 14H86V22M86 78V86H78M22 86H14V78" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                ${S.samplePose ? `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;padding:8px;color:var(--sage-tx);clip-path:inset(0 ${100 - S.wipe}% 0 0);">${poseSvg(S.pose, false, true)}</svg>
-                <div style="position:absolute;top:0;bottom:0;left:${S.wipe}%;width:2px;background:var(--oli);"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:99px;background:var(--oli);color:#fff;font-size:10px;display:grid;place-items:center;">↔</div></div>` : ""}
-              </div>
-              <div style="font-weight:600;">${S.samplePose ? `Week 8 vs Week 7 ${S.pose.toLowerCase()} wipe (${S.wipe}%)` : `Upload ${S.pose.toLowerCase()} relaxed pose`}</div>
-              <p class="sub" style="max-width:270px;">${S.samplePose ? "Drag horizontally across the frame to compare taper vs Week 7" : "Align shoulders and waist with the Week 7 ghost guide"}</p>
-              <button id="bSample" class="btn" style="background:var(--card);">${S.samplePose ? "Clear sample pose" : "Load sample pose"}</button>
-            </div>
-          </div>
-
-          <div class="desk-cta">
-            <button id="bDeskSub" class="cta-btn ${!S.submitted && m.done === m.tot ? "breath" : ""}" ${S.submitted ? "disabled" : ""} style="background:${S.submitted ? "var(--oli)" : "var(--cta-bg)"};">
-              ${S.submitted ? "" : `<span class="cta-fill" style="width:${m.pct}%;"></span>`}<span style="position:relative;z-index:1;">${ctaTxt}</span>
-            </button>
-          </div>
-        </div>`;
-      } else if (S.tab === "Macros") {
-        const bars = [["Protein", "142g / 145g", 98], ["Carbs (Week 8 target)", "212g / 220g", 96], ["Fats", "61g / 65g", 94]];
-        const ms = ["Meal 1 · Pre-workout", "Meal 2 · High-protein lunch", "Meal 3 · Evening whey", "Meal 4 · Light dinner"];
-        body = `<div class="col">
-          <div class="well row" style="padding:14px;"><div><div class="sub">Daily calorie target</div><div class="t-h2 tab">2,150 kcal</div></div><span class="t-pill p-sage">2,040 LOGGED</span></div>
-          ${bars.map(([l, v, p]) => `<div class="well" style="padding:12px;"><div class="row tab" style="margin-bottom:6px;font-weight:600;"><span>${l}</span><span style="color:var(--sage-tx);">${v}</span></div><div style="height:8px;border-radius:99px;background:var(--card);overflow:hidden;"><div style="height:100%;width:${p}%;background:var(--oli);"></div></div></div>`).join("")}
-          <div class="g2">${ms.map((ml, i) => `<button class="btn" data-mi="${i}" style="justify-content:flex-start;font-size:12.5px;background:${S.meals[i] ? "var(--sage-bg)" : "var(--well)"};color:${S.meals[i] ? "var(--sage-tx)" : "var(--tx)"};">${S.meals[i] ? "✓ " : ""}${ml}</button>`).join("")}</div>
-        </div>`;
-      } else {
-        body = `<div class="col">
           <div class="g2">
-            <div class="well" style="padding:14px;"><div class="sub">Start (${CFG.startDate})</div><div class="t-h2 tab" style="margin-top:4px;">${CFG.startW.toFixed(1)} kg</div></div>
-            <div style="padding:14px;border-radius:12px;background:var(--sage-bg);color:var(--sage-tx);"><div style="font-size:12px;">Current Week ${CFG.week}</div><div class="t-h2 tab" style="margin-top:4px;">${S.weight.toFixed(1)} kg (-${m.lost.toFixed(1)})</div></div>
+            ${habits
+              .map(
+                (h, idx) => `
+              <button type="button" class="habit-pill ${h.done ? "active" : ""}" aria-pressed="${h.done}" onclick="window.toggleHabit(${idx})">
+                <span class="h-chk">✓</span>
+                <span>${esc(h.label)}</span>
+              </button>`
+              )
+              .join("")}
           </div>
-          <div class="well col tab" style="padding:14px;gap:10px;">
-            <div class="row"><span class="sub">Remaining to goal</span><strong>${m.toGoal.toFixed(1)} kg</strong></div>
-            <div class="row" style="padding-top:10px;border-top:1px solid var(--bd);"><span class="sub">Waist measurement</span><strong>31.5 in (-2.5 in)</strong></div>
-            <div class="row" style="padding-top:10px;border-top:1px solid var(--bd);"><span class="sub">Check-in streak</span><strong>${S.streak} days</strong></div>
-          </div>
-        </div>`;
-      }
 
-      $("cWork").innerHTML = `
-        <div class="row" style="margin-bottom:14px;"><h2 class="t-h2">Sunday check-in</h2><span class="t-pill ${S.submitted ? "p-sage" : "p-amb"}">${S.submitted ? "SENT" : "IN PROGRESS"}</span></div>
-        <div class="seg" role="tablist"><div class="glider" style="transform:translateX(${TABS.indexOf(S.tab) * 100}%);"></div>${TABS.map(t => `<button data-tab="${t}" aria-selected="${S.tab === t}">${t}</button>`).join("")}</div>
-        ${body}`;
-
-      // Bind Workspace Events
-      $("cWork").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { hap(); S.tab = b.dataset.tab; renderClient(); });
-      $("cWork").querySelectorAll("[data-hid]").forEach(b => b.onclick = e => {
-        const r = b.getBoundingClientRect();
-        const before = S.habits.filter(h => h.d).length;
-        const item = S.habits.find(h => h.id === b.dataset.hid); item.d = !item.d;
-        const after = S.habits.filter(h => h.d).length;
-        S.roster[0].hc = after;
-        if (after === S.habits.length && before < after) { hap([14, 40, 22]); S.ringPop = true; setTimeout(() => { S.ringPop = false; }, 400); } else hap();
-        renderClient();
-        const nb = $("cWork").querySelector(`[data-hid="${item.id}"]`);
-        if (nb) { nb.style.setProperty("--txp", `${clamp(Math.round(((e.clientX - r.left) / r.width) * 100), 10, 90)}%`); nb.style.setProperty("--typ", `${clamp(Math.round(((e.clientY - r.top) / r.height) * 100), 15, 85)}%`); }
-      });
-      $("cWork").querySelectorAll("[data-wo]").forEach(b => b.onclick = () => { hap(); S.workout = S.roster[0].wo = b.dataset.wo; renderClient(); });
-      $("cWork").querySelectorAll("[data-ps]").forEach(b => b.onclick = () => { hap(); S.pose = b.dataset.ps; renderClient(); });
-      $("cWork").querySelectorAll("[data-mi]").forEach(b => b.onclick = () => { hap(); S.meals[+b.dataset.mi] = !S.meals[+b.dataset.mi]; renderClient(); });
-      if ($("wMin")) bindStep($("wMin"), -.1);
-      if ($("wPls")) bindStep($("wPls"), .1);
-      if ($("bSample")) $("bSample").onclick = () => { hap(); S.samplePose = !S.samplePose; renderClient(); };
-      if ($("bDeskSub")) $("bDeskSub").onclick = submitCheckIn;
-      const st = $("poseStage");
-      if (st && S.samplePose) {
-        const move = x => { const r = st.getBoundingClientRect(), p = clamp(Math.round(((x - r.left) / r.width) * 100), 8, 92); if (Math.abs(p - S.wipe) >= 10) hap(6); S.wipe = p; renderClient(); };
-        st.onpointerdown = e => { if (!e.target.closest("button")) { dragWipe = true; move(e.clientX); } };
-        st.onpointermove = e => { if (dragWipe) move(e.clientX); };
-        st.onpointerup = st.onpointerleave = () => { dragWipe = false; };
-      }
-
-      // Card 3: Recent Check-Ins Accordion
-      $("cRec").innerHTML = `
-        <div class="row" style="margin-bottom:14px;"><div><h2 class="t-h2">Recent check-ins</h2><p class="sub">Tap to inspect macros &amp; coach note</p></div><span class="t-pill p-sage">${S.checkIns.length} LOGGED</span></div>
-        <div class="col" style="gap:10px;">${S.checkIns.map(c => {
-          const open = S.openChk === c.id;
-          return `<div class="well" style="padding:12px;border:1px solid var(--bd);">
-            <button data-cid="${c.id}" class="row" style="width:100%;border:none;background:none;color:inherit;text-align:left;cursor:pointer;min-height:40px;">
-              <div><div style="font-weight:600;">${esc(c.t)}</div><div class="sub tab">${esc(c.s)} · ${esc(c.w)}</div></div>
-              <span class="t-pill p-sage">${esc(c.b)}</span>
-            </button>
-            ${open ? `<div style="margin-top:10px;"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${c.ch.map(x => `<span class="sub tab" style="padding:3px 9px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--tx);">${esc(x)}</span>`).join("")}</div><blockquote class="t-quote">“${esc(c.q)}”</blockquote></div>` : ""}
-          </div>`;
-        }).join("")}</div>`;
-      $("cRec").querySelectorAll("[data-cid]").forEach(b => b.onclick = () => { hap(); S.openChk = S.openChk === b.dataset.cid ? "" : b.dataset.cid; renderClient(); });
-
-      // Mobile Dock Sync
-      const mb = $("bMobSub");
-      mb.disabled = S.submitted;
-      mb.style.background = S.submitted ? "var(--oli)" : "var(--cta-bg)";
-      mb.classList.toggle("breath", !S.submitted && m.done === m.tot);
-      $("mobFill").style.display = S.submitted ? "none" : "block";
-      $("mobFill").style.width = `${m.pct}%`;
-      $("mobLbl").textContent = ctaTxt;
-    }
-
-    function bindStep(btn, d) {
-      const go = () => {
-        S.weight = clamp(+(S.weight + d).toFixed(1), 35, 220);
-        S.roster[0].cw = S.weight; S.roster[0].ws[S.roster[0].ws.length - 1] = S.weight;
-        hap(7); renderClient();
-      };
-      const stop = () => { clearTimeout(holdT); clearInterval(holdI); };
-      btn.onpointerdown = () => { go(); holdT = setTimeout(() => { holdI = setInterval(go, 95); }, 360); };
-      btn.onpointerup = btn.onpointerleave = btn.onpointercancel = stop;
-    }
-
-    function submitCheckIn() {
-      if (S.submitted) return;
-      hap([12, 28, 18]);
-      $("flightRoot").innerHTML = `<div class="flight"><svg class="plane" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`;
-      setTimeout(() => {
-        $("flightRoot").innerHTML = "";
-        const m = metrics();
-        S.submitted = true; S.streak += 1;
-        const entry = {
-          id: `chk-${Date.now()}`, t: `Sun · ${S.workout}`, b: `${m.vs > 0 ? "+" : ""}${m.vs.toFixed(1)} KG`,
-          s: `${S.weight.toFixed(1)} kg · ${m.done}/${m.tot} habits`, w: "Just now",
-          ch: ["2,150 kcal", "145g P", "220g C", "65g F"],
-          q: `Check-in received—${CFG.coach} will review your ${S.weight.toFixed(1)} kg log shortly.`
-        };
-        S.checkIns.unshift(entry); S.openChk = entry.id;
-        Object.assign(S.roster[0], { cw: S.weight, hc: m.done, wo: S.workout, rev: true, tm: "Just now", sum: `${m.vs <= 0 ? "Down" : "Up"} ${Math.abs(m.vs).toFixed(1)} kg (${S.weight.toFixed(1)} kg) · ${m.done}/${m.tot} habits` });
-        hap([16, 40, 24]); render(); toast(`Check-in sent to ${CFG.coach}`);
-      }, 1150);
-    }
-
-    function renderCoach() {
-      const pend = S.roster.filter(c => c.rev), done = S.roster.filter(c => !c.rev);
-      const hr = Math.round((S.roster.reduce((a, c) => a + c.hc, 0) / (S.roster.length * 6)) * 100);
-      $("cnRev").textContent = pend.length ? `Reviews (${pend.length})` : "Reviews";
-      document.querySelectorAll(".c-tab").forEach(b => b.classList.toggle("on", b.dataset.cn === S.cTab));
-
-      const revRows = pend.length
-        ? pend.map(c => `<div class="lrow row"><div><div class="row" style="justify-content:flex-start;gap:8px;"><strong>${esc(c.n)}</strong><span class="t-pill p-neu" style="font-size:10px;padding:2px 7px;">${esc(c.g)}</span></div><div class="sub" style="margin-top:3px;color:var(--tx);">${esc(c.sum)}</div><div class="sub" style="margin-top:2px;">${esc(c.tm)}</div></div><button class="btn btn-p" data-rv="${c.id}" style="min-height:38px;">Review</button></div>`).join("")
-        : `<div class="lrow" style="text-align:center;"><strong style="color:var(--sage-tx);">All caught up</strong><div class="sub">Every client check-in has been reviewed.</div></div>`;
-
-      let html = "";
-      if (S.cTab === "roster") {
-        const filters = [["all", `All (${S.roster.length})`], ["rev", `Needs review (${pend.length})`], ["ok", `On track (${S.roster.filter(c => c.hc >= 5).length})`], ["ms", `Missed habit (${S.roster.filter(c => c.hc <= 4).length})`], ["gain", `Muscle gain (${S.roster.filter(c => c.g === "Muscle gain").length})`]];
-        const list = S.roster.filter(c => S.cFilter === "all" || (S.cFilter === "rev" && c.rev) || (S.cFilter === "ok" && c.hc >= 5) || (S.cFilter === "ms" && c.hc <= 4) || (S.cFilter === "gain" && c.g === "Muscle gain"));
-        html = `
-          <div class="row" style="margin-bottom:14px;">
-            <div><h1 class="t-h1">Today's roster</h1><p class="sub">${S.roster.length} active clients · synced live</p></div>
-            <button id="bNewLink" class="btn btn-p">+ New client link</button>
-          </div>
-          <div class="strip">
-            <div class="cell"><div class="sub">Active</div><div class="t-h1 tab">${S.roster.length}</div><div class="sub">${done.length} reviewed</div></div>
-            <div class="cell"><div class="sub">Needs review</div><div class="t-h1 tab" style="color:var(--amb-tx);">${pend.length}</div><div class="sub">Awaiting reply</div></div>
-            <div class="cell"><div class="sub">Habit rate</div><div class="t-h1 tab" style="color:var(--sage-tx);">${hr}%</div><div class="sub">Daily average</div></div>
-          </div>
-          <div style="margin-bottom:20px;"><div class="row" style="margin-bottom:8px;"><h2 class="t-h2">Needs review (${pend.length})</h2><span class="sub">Tap Review to reply</span></div><div class="list">${revRows}</div></div>
-          <div>
-            <div class="row" style="margin-bottom:8px;"><h2 class="t-h2">All clients</h2><span class="sub">Tap row for details</span></div>
-            <div class="chips">${filters.map(([k, l]) => `<button class="chip ${S.cFilter === k ? "on" : ""}" data-cf="${k}">${l}</button>`).join("")}</div>
-            <div class="list">${list.map(c => {
-              const df = +(c.cw - c.sw).toFixed(1), good = c.g === "Muscle gain" ? df > 0 : df < 0;
-              return `<div class="lrow col" data-rv="${c.id}" style="gap:10px;cursor:pointer;">
-                <div class="row" style="align-items:flex-start;">
-                  <div class="row" style="gap:10px;">
-                    <div class="thumb"><div><svg width="16" height="22" viewBox="0 0 100 100" fill="var(--tx2)" opacity=".6">${poseSvg("Front")}</svg></div><div><svg width="16" height="22" viewBox="0 0 100 100" fill="var(--oli)">${poseSvg("Front")}</svg></div></div>
-                    <div><div class="row" style="justify-content:flex-start;gap:6px;"><strong>${esc(c.n)}</strong><span class="sub">${esc(c.g)}</span>${c.rev ? `<span class="t-pill p-amb" style="font-size:10px;padding:2px 6px;">Review</span>` : ""}</div><div class="sub">${esc(c.tm)} · Wk ${c.wk}/${c.pw}</div></div>
-                  </div>
-                  <div style="text-align:right;"><div class="t-h2 tab">${c.cw.toFixed(1)} kg</div><span class="t-pill ${good ? "p-sage" : "p-amb"}" style="font-size:10.5px;padding:2px 7px;">${df > 0 ? "+" : ""}${df.toFixed(1)} kg</span></div>
-                </div>
-                <div class="row">
-                  <div class="row" style="gap:8px;">${spark(c.ws, 74, 24, false, good ? "var(--oli)" : "#D9912A")}<span class="sub tab">Goal ${c.gw.toFixed(1)} kg</span></div>
-                  <div class="row" style="gap:4px;">${Array.from({ length: 6 }, (_, i) => `<span class="dot ${i < c.hc ? "ok" : (c.hc <= 4 ? "ms" : "")}"></span>`).join("")}<span class="sub tab" style="margin-left:4px;">${c.hc}/6</span></div>
-                </div>
-              </div>`;
-            }).join("")}</div>
-          </div>`;
-      } else if (S.cTab === "reviews") {
-        html = `<h1 class="t-h1" style="margin-bottom:14px;">Check-in reviews</h1>
-          <h2 class="t-h2" style="margin-bottom:8px;">Pending (${pend.length})</h2><div class="list" style="margin-bottom:18px;">${revRows}</div>
-          <h2 class="t-h2" style="margin-bottom:8px;">Recently reviewed</h2>
-          <div class="list">${done.map(c => `<div class="lrow row"><div><strong>${esc(c.n)}</strong><blockquote class="t-quote" style="margin-top:6px;">“${esc(c.note)}”</blockquote></div><button class="btn" data-rv="${c.id}" style="min-height:36px;">Edit</button></div>`).join("")}</div>`;
-      } else if (S.cTab === "links") {
-        html = `<div class="row" style="margin-bottom:14px;"><div><h1 class="t-h1">Onboarding links</h1><p class="sub">Zero login for clients</p></div><button id="bNewLink" class="btn btn-p">+ New client link</button></div>
-          <div class="list">${S.roster.map(c => {
-            const url = `${CFG.portal}${c.sl}-${c.tk}`;
-            return `<div class="lrow row">
-              <div style="min-width:0;"><strong>${esc(c.n)}</strong> <span class="sub">· ${esc(c.g)}</span><div class="tab" style="font-size:12.5px;font-weight:600;color:var(--sage-tx);margin-top:3px;overflow-x:auto;white-space:nowrap;">${esc(url)}</div></div>
-              <div class="row" style="gap:6px;flex-shrink:0;"><button class="btn" data-cp="${esc(url)}" style="min-height:36px;padding:0 10px;">Copy</button><button class="btn btn-p" data-go-client="1" style="min-height:36px;padding:0 10px;">Open</button></div>
-            </div>`;
-          }).join("")}</div>`;
-      } else {
-        html = `<h1 class="t-h1" style="margin-bottom:14px;">Brand &amp; workspace</h1>
-          <div class="card col">
-            <label class="sub">Brand name<input id="setBrand" class="inp" style="margin-top:5px;" value="${esc(CFG.brand)}"/></label>
-            <label class="sub">Coach name<input id="setCoach" class="inp" style="margin-top:5px;" value="${esc(CFG.coach)}"/></label>
-            <label class="sub">Accent color<div class="row" style="margin-top:5px;"><input id="setColP" type="color" value="${CFG.accent || (S.theme === "dark" ? "#6D874E" : "#4B5E35")}" style="width:46px;height:42px;border:1px solid var(--bd);border-radius:10px;background:var(--well);"/><input id="setCol" class="inp tab" value="${esc(CFG.accent || (S.theme === "dark" ? "#6D874E" : "#4B5E35"))}"/></div></label>
-            <div class="g2">
-              <button id="tDark" class="btn ${S.theme === "dark" ? "btn-p" : ""}">Dark Athletic</button>
-              <button id="tPaper" class="btn ${S.theme === "paper" ? "btn-p" : ""}">Light Paper</button>
+          <div class="well" style="padding:14px;">
+            <div class="row" style="margin-bottom:10px;">
+              <h3 class="t-h2">Current weight</h3>
+              <span class="pill ${delta <= 0 ? "pill-sage" : "pill-amb"} tab">${deltaStr}</span>
             </div>
-            <button id="bSaveSet" class="btn btn-p" style="width:100%;">Save settings</button>
-          </div>`;
+            <div class="row">
+              <button type="button" class="step-btn" aria-label="Decrease weight" onclick="window.stepWeight(-0.1)">−</button>
+              <div style="text-align:center;">
+                <span class="t-disp">${Number(c.weightNow).toFixed(1)}</span>
+                <span class="sub" style="font-size:15px;"> kg</span>
+              </div>
+              <button type="button" class="step-btn" aria-label="Increase weight" onclick="window.stepWeight(0.1)">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="sub" for="clientKcalInput" style="display:block;margin-bottom:6px;font-weight:600;">
+              Today's calories (target: ${Number(c.kcalTarget).toLocaleString()} kcal)
+            </label>
+            <input
+              id="clientKcalInput"
+              class="inp tab"
+              type="number"
+              step="10"
+              min="500"
+              max="6000"
+              value="${Number(c.kcalToday)}"
+              onchange="window.updateClientKcal(this.value)"
+            />
+          </div>
+
+          <div>
+            <div class="row" style="margin-bottom:8px;">
+              <h3 class="t-h2">Progress photos <span class="sub">(optional)</span></h3>
+              <span class="pill ${c.photosUploaded >= c.photosExpected ? "pill-sage" : "pill-neu"} tab">${c.photosUploaded}/${c.photosExpected}</span>
+            </div>
+
+            <label class="upload-box" for="clientPhotoInput">
+              <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePhotoPick(event)" />
+              <strong style="font-size:13.5px;">Tap to upload front / side / back photo</strong>
+              <span class="sub">Auto-compressed to ~150 KB · skipping won't block check-in</span>
+              ${window.lastPhotoInfo ? `<span class="pill pill-sage" style="margin-top:4px;">${esc(window.lastPhotoInfo)}</span>` : ""}
+            </label>
+
+            ${
+              Array.isArray(c.photoUrls) && c.photoUrls.length
+                ? `<div style="display:flex;gap:8px;margin-top:10px;overflow-x:auto;">
+                    ${c.photoUrls
+                      .map((u) => `<img src="${esc(u)}" alt="Uploaded progress" style="width:66px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);" />`)
+                      .join("")}
+                   </div>`
+                : ""
+            }
+          </div>
+
+          ${
+            c.coachNote
+              ? `<div class="well" style="padding:12px;">
+                  <div class="sub" style="margin-bottom:4px;">Latest note from ${esc(window.APP.coachName)}</div>
+                  <blockquote class="t-quote">“${esc(c.coachNote)}”</blockquote>
+                 </div>`
+              : ""
+          }
+        </section>
+      `;
+
+      const submitBtn = document.getElementById("clientSubmitBtn");
+      if (submitBtn) {
+        submitBtn.textContent =
+          c.habitsDone === c.habitsTotal
+            ? `Send check-in to ${window.APP.coachName} ✓`
+            : `Send check-in · ${c.habitsTotal - c.habitsDone} habit${c.habitsTotal - c.habitsDone === 1 ? "" : "s"} left`;
       }
+    };
 
-      $("vCoach").innerHTML = html;
-      if ($("bNewLink")) $("bNewLink").onclick = () => { $("obForm").reset(); $("obRes").classList.add("hide"); $("obSheet").classList.add("open"); };
-      $("vCoach").querySelectorAll("[data-cf]").forEach(b => b.onclick = () => { S.cFilter = b.dataset.cf; renderCoach(); });
-      $("vCoach").querySelectorAll("[data-rv]").forEach(b => b.onclick = () => openRev(b.dataset.rv));
-      $("vCoach").querySelectorAll("[data-cp]").forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.cp).catch(() => {}); toast("Copied portal link"); });
-      $("vCoach").querySelectorAll("[data-go-client]").forEach(b => b.onclick = () => { S.mode = "client"; render(); });
-      if ($("setColP")) $("setColP").oninput = e => { $("setCol").value = e.target.value; };
-      if ($("tDark")) $("tDark").onclick = () => { S.theme = "dark"; render(); };
-      if ($("tPaper")) $("tPaper").onclick = () => { S.theme = "paper"; render(); };
-      if ($("bSaveSet")) $("bSaveSet").onclick = () => {
-        CFG.brand = $("setBrand").value.trim() || CFG.brand;
-        CFG.coach = $("setCoach").value.trim() || CFG.coach;
-        const c = $("setCol").value.trim(); if (/^#[0-9a-f]{6}$/i.test(c)) CFG.accent = c;
-        render(); toast(`Saved "${CFG.brand}"`);
+    window.renderApp = function () {
+      applyBrandAndTheme();
+      const isCoach = window.appMode === "coach";
+      document.getElementById("btnModeCoach").classList.toggle("active", isCoach);
+      document.getElementById("btnModeClient").classList.toggle("active", !isCoach);
+      document.getElementById("coachView").classList.toggle("hidden", !isCoach);
+      document.getElementById("clientView").classList.toggle("hidden", isCoach);
+      document.getElementById("clientStickyCta").classList.toggle("hidden", isCoach);
+
+      if (isCoach) window.renderCoachView();
+      else window.renderClientView();
+    };
+
+    window.setAppMode = function (mode) {
+      window.appMode = mode;
+      window.renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleTheme = function () {
+      window.APP.theme = window.APP.theme === "dark" ? "paper" : "dark";
+      window.saveAppState();
+      window.renderApp();
+    };
+
+    window.resetDemo = function () {
+      window.resetAppState();
+      window.activeFilter = "all";
+      window.lastPhotoInfo = "";
+      const recap = document.getElementById("recapCardRoot");
+      if (recap) recap.innerHTML = "";
+      window.renderApp();
+      window.showToast("Demo data reset");
+    };
+
+    /* Client Interactions */
+    window.switchClient = function (clientId) {
+      window.APP.activeClientId = clientId;
+      window.lastPhotoInfo = "";
+      document.getElementById("recapCardRoot").innerHTML = "";
+      window.renderClientView();
+    };
+
+    window.toggleHabit = function (idx) {
+      const c = getActiveClient();
+      if (!c || !c.habits[idx]) return;
+      c.habits[idx].done = !c.habits[idx].done;
+      c.habitsDone = c.habits.filter((h) => h.done).length;
+      window.saveAppState();
+      window.renderClientView();
+    };
+
+    window.stepWeight = function (delta) {
+      const c = getActiveClient();
+      if (!c) return;
+      c.weightNow = Math.max(35, Math.min(220, +(Number(c.weightNow) + delta).toFixed(1)));
+      window.saveAppState();
+      window.renderClientView();
+    };
+
+    window.updateClientKcal = function (val) {
+      const c = getActiveClient();
+      const num = Number(val);
+      if (!c || !num || isNaN(num)) return;
+      c.kcalToday = Math.round(num);
+      c.kcalAvg7d = Math.round(((c.kcalAvg7d || num) * 6 + c.kcalToday) / 7);
+      window.saveAppState();
+    };
+
+    window.handlePhotoPick = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      const c = getActiveClient();
+      if (!file || !c) return;
+      try {
+        window.showToast("Compressing photo...");
+        const { dataUrl, sizeKB } = await window.ImageCompress.compress(file, 1080, 0.75);
+        c.photoUrls = c.photoUrls || [];
+        c.photoUrls.unshift(dataUrl);
+        if (c.photoUrls.length > 3) c.photoUrls = c.photoUrls.slice(0, 3);
+        c.photosUploaded = Math.min(c.photosExpected, Number(c.photosUploaded || 0) + 1);
+        window.lastPhotoInfo = `Compressed to ${sizeKB} KB ✓`;
+        window.saveAppState();
+        window.renderClientView();
+        window.showToast(`Photo compressed to ${sizeKB} KB ✓`);
+      } catch (err) {
+        window.showToast(err.message || "Could not process image");
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    window.submitClientCheckIn = function () {
+      const c = getActiveClient();
+      if (!c) return;
+      const kcalEl = document.getElementById("clientKcalInput");
+      if (kcalEl && Number(kcalEl.value)) {
+        c.kcalToday = Math.round(Number(kcalEl.value));
+        c.kcalAvg7d = Math.round(((c.kcalAvg7d || c.kcalToday) * 6 + c.kcalToday) / 7);
+      }
+      c.daysLogged = Math.min(7, Number(c.daysLogged || 0) + 1);
+      if (Array.isArray(c.weekLogDots) && c.weekLogDots.length === 7) {
+        c.weekLogDots[6] = true;
+      }
+      c.streakDays = Number(c.streakDays || 0) + 1;
+      c.reviewed = false;
+      c.lastCheckIn = "Just now";
+      window.saveAppState();
+      window.renderClientView();
+      window.RecapRetention.renderClientRecap("recapCardRoot", c);
+      document.getElementById("recapCardRoot").scrollIntoView({ behavior: "smooth", block: "center" });
+      window.showToast(`Check-in sent to ${window.APP.coachName} ✓`);
+    };
+
+    /* New Client Sheet */
+    window.openNewClientSheet = function () {
+      document.getElementById("newClientForm").reset();
+      document.getElementById("ncDeposit").value = window.APP.depositAmount || 500;
+      document.getElementById("ncResultBox").classList.add("hidden");
+      document.getElementById("newClientBackdrop").classList.add("open");
+    };
+
+    window.closeNewClientSheet = function () {
+      document.getElementById("newClientBackdrop").classList.remove("open");
+    };
+
+    window.createNewClient = function () {
+      const name = document.getElementById("ncName").value.trim();
+      if (!name) return;
+      const w = parseFloat(document.getElementById("ncWeight").value) || 68.5;
+      const kcal = parseInt(document.getElementById("ncKcal").value, 10) || 1850;
+      const cadence = document.getElementById("ncCadence").value;
+      const deposit = parseInt(document.getElementById("ncDeposit").value, 10) || 500;
+      const id = "c_" + Date.now();
+
+      const newClient = {
+        id,
+        name,
+        week: 1,
+        cadence,
+        kcalTarget: kcal,
+        kcalToday: kcal,
+        kcalAvg7d: kcal,
+        daysLogged: 1,
+        weekLogDots: [true, false, false, false, false, false, false],
+        weightStart: w,
+        weightPrev: w,
+        weightNow: w,
+        weightGoal: +(w - 5).toFixed(1),
+        habits: [
+          { id: "steps", label: "10,000 steps", done: true },
+          { id: "kcal", label: `${kcal} kcal hit`, done: false },
+          { id: "prot", label: "Protein target", done: false },
+          { id: "water", label: "3.5L water", done: false },
+          { id: "sleep", label: "7.5h sleep", done: false },
+          { id: "sugar", label: "Zero sugar", done: false }
+        ],
+        habitsDone: 1,
+        habitsTotal: 6,
+        photosUploaded: 0,
+        photosExpected: 3,
+        photoUrls: [],
+        streakDays: 1,
+        reviewed: false,
+        lastCheckIn: "Invited just now",
+        deposit,
+        deductions: [],
+        streakBonus: 0,
+        coachNote: `Welcome to ${window.APP.brand}! Log your starting habits whenever you're ready.`
       };
-    }
 
-    function openRev(id) {
-      const c = S.roster.find(x => x.id === id); if (!c) return;
-      S.revId = id;
-      const df = +(c.cw - c.sw).toFixed(1);
-      $("rvBody").innerHTML = `
-        <div class="row"><div><h2 class="t-h2">${esc(c.n)} <span class="sub">· ${esc(c.g)}</span></h2><p class="sub">${esc(c.tm)} · Wk ${c.wk}/${c.pw}</p></div><button id="rvX" class="btn" style="min-height:36px;padding:0 10px;">✕</button></div>
-        <div class="g3 well" style="padding:12px;text-align:center;">
-          <div><div class="sub">Current</div><strong class="tab">${c.cw.toFixed(1)} kg</strong></div>
-          <div><div class="sub">Delta</div><strong class="tab" style="color:var(--sage-tx);">${df > 0 ? "+" : ""}${df.toFixed(1)} kg</strong></div>
-          <div><div class="sub">Habits</div><strong class="tab">${c.hc}/6</strong></div>
-        </div>
-        <div class="well" style="padding:10px;"><div class="sub" style="margin-bottom:4px;">Weight trend (${c.wo})</div>${spark(c.ws, 260, 46, false)}</div>
-        <textarea id="rvNote" class="inp" rows="3" placeholder="Coach feedback note...">${esc(c.note)}</textarea>
-        <div class="row"><button id="rvOpenC" class="btn">Client portal</button><button id="rvSend" class="btn btn-p" style="flex:1;">Send feedback &amp; mark reviewed</button></div>`;
-      $("rvSheet").classList.add("open");
-      $("rvX").onclick = () => $("rvSheet").classList.remove("open");
-      $("rvOpenC").onclick = () => { $("rvSheet").classList.remove("open"); S.mode = "client"; render(); };
-      $("rvSend").onclick = () => {
-        const note = $("rvNote").value.trim();
-        if (note) { c.note = note; if (c.id === "rohan" && S.checkIns[0]) S.checkIns[0].q = note; }
-        c.rev = false; c.sum = `Reviewed · ${c.cw.toFixed(1)} kg (${c.hc}/6 habits)`;
-        $("rvSheet").classList.remove("open"); render(); toast(`Feedback sent to ${c.n}`);
-      };
-    }
+      window.APP.clients.unshift(newClient);
+      window.saveAppState();
+      window.renderCoachView();
 
-    function render() { applyThemeAndBrand(); S.mode === "client" ? renderClient() : renderCoach(); }
-
-    // Global Listeners
-    $("bClient").onclick = () => { hap(); S.mode = "client"; render(); };
-    $("bCoach").onclick = () => { hap(); S.mode = "coach"; render(); };
-    $("sMode").onclick = () => { hap(); S.mode = S.mode === "client" ? "coach" : "client"; render(); };
-    $("bTheme").onclick = () => {
-      hap();
-      const flip = () => { S.theme = S.theme === "dark" ? "paper" : "dark"; render(); };
-      document.startViewTransition ? document.startViewTransition(flip) : flip();
+      const baseOrigin = window.location.origin === "null" ? "https://demo57.vercel.app" : window.location.origin + window.location.pathname;
+      const url = `${baseOrigin}?c=${encodeURIComponent(window.APP.slug)}&mode=client&client=${encodeURIComponent(name.split(" ")[0])}`;
+      document.getElementById("ncUrlText").textContent = url;
+      document.getElementById("ncResultBox").classList.remove("hidden");
+      window.showToast(`Added ${name} ✓`);
     };
-    $("bReplay").onclick = () => {
-      hap();
-      document.querySelectorAll(".reveal").forEach(el => { el.classList.remove("reveal"); void el.offsetWidth; el.classList.add("reveal"); });
-      toast("Replayed entrance");
-    };
-    $("bMobSub").onclick = submitCheckIn;
-    document.querySelectorAll(".c-tab").forEach(b => b.onclick = () => { hap(); S.cTab = b.dataset.cn; renderCoach(); });
-    $("obClose").onclick = () => $("obSheet").classList.remove("open");
-    $("obSheet").onclick = e => { if (e.target === $("obSheet")) $("obSheet").classList.remove("open"); };
-    $("rvSheet").onclick = e => { if (e.target === $("rvSheet")) $("rvSheet").classList.remove("open"); };
-    $("obForm").onsubmit = e => {
-      e.preventDefault();
-      const n = $("obName").value.trim(), sl = n.toLowerCase().replace(/[^a-z0-9]+/g, "-").split("-")[0] || "client";
-      const tk = Math.random().toString(16).slice(2, 12), sw = +$("obSw").value || 68.5, gw = +$("obGw").value || 62;
-      S.roster.unshift({ id: `c_${Date.now()}`, n, sl, tk, g: $("obGoal").value, wk: 1, pw: +$("obWks").value, sw, cw: sw, gw, ws: [sw], hc: 1, wo: WORKOUTS[0], rev: false, tm: "Invited just now", sum: `Onboarding link sent · Goal ${gw.toFixed(1)} kg`, note: `Welcome to ${CFG.brand}!` });
-      $("obUrl").textContent = `${CFG.portal}${sl}-${tk}`; $("obRes").classList.remove("hide");
-      renderCoach(); toast("Client link generated");
-    };
-    $("obCopy").onclick = () => { navigator.clipboard?.writeText($("obUrl").textContent).catch(() => {}); toast("Copied portal link"); };
-    window.addEventListener("scroll", () => $("stickyHd").classList.toggle("on", window.scrollY > 72), { passive: true });
 
-    // Optional cnbn.txt auto-loader (silently skips if not present)
-    fetch("./cnbn.txt").then(r => r.ok ? r.text() : "").then(txt => {
-      if (!txt) return;
-      txt.split(/\r?\n/).forEach(l => {
-        const m = l.trim().match(/^([A-Z_]+)\s*=\s*(.+)$/); if (!m) return;
-        const [, k, v] = m;
-        if (k === "BRAND_NAME") CFG.brand = v.trim();
-        if (k === "COACH_NAME") CFG.coach = v.trim();
-        if (k === "PORTAL_URL") CFG.portal = v.trim();
-        if (k === "ACCENT_COLOR") CFG.accent = v.trim();
-        if (k === "DEFAULT_THEME") S.theme = v.trim() === "light" ? "paper" : v.trim();
-      });
-      render();
-    }).catch(() => {});
+    window.copyNewClientUrl = function () {
+      const txt = document.getElementById("ncUrlText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      window.showToast("Copied client link ✓");
+    };
 
-    render();
+    /* Boot */
+    window.renderApp();
   </script>
 </body>
 </html>
