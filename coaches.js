@@ -6,7 +6,7 @@
 window.COACHES = {
   default: {
     brand: "Coach Studio",
-    coachName: "",
+    coachName: "Coach Arjun",
     accent: "#6D874E",
     theme: "dark",
     defaultCadence: "weekly",
