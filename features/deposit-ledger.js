@@ -1,6 +1,6 @@
 /* ==========================================================================
    ₹500 ACCOUNTABILITY DEPOSIT & MONTH 2 CREDIT LEDGER (features/deposit-ledger.js)
-   Factual record-only tracker — no payment gateway or automatic clawbacks
+   Warm Gold foggy-card styling — record-only tracker
    ========================================================================== */
 
 window.DepositLedger = {
@@ -28,10 +28,10 @@ window.DepositLedger = {
     client.deductions.push({ amount: actualAmount, reason, date: dateStr });
     window.saveAppState();
     window.renderApp();
-    if (window.RecapRetention && window.RecapRetention.activeSheetClientId === clientId) {
-      window.RecapRetention.openReviewSheet(clientId);
+    if (window.RecapRetention && window.RecapRetention.isDeckOpen()) {
+      window.RecapRetention.renderDeckCard();
     }
-    window.showToast(`Recorded -₹${actualAmount} deduction for ${client.name.split(" ")[0]}`);
+    window.showToast(`Recorded -₹${actualAmount} for ${client.name.split(" ")[0]}`);
   },
 
   undoLastDeduction(clientId) {
@@ -40,10 +40,10 @@ window.DepositLedger = {
     const removed = client.deductions.pop();
     window.saveAppState();
     window.renderApp();
-    if (window.RecapRetention && window.RecapRetention.activeSheetClientId === clientId) {
-      window.RecapRetention.openReviewSheet(clientId);
+    if (window.RecapRetention && window.RecapRetention.isDeckOpen()) {
+      window.RecapRetention.renderDeckCard();
     }
-    window.showToast(`Restored ₹${removed.amount} to ${client.name.split(" ")[0]}'s ledger`);
+    window.showToast(`Restored ₹${removed.amount} to ${client.name.split(" ")[0]}'s credit`);
   },
 
   renderLedgerBox(client, allowEdit = false) {
@@ -53,29 +53,32 @@ window.DepositLedger = {
       ? s.deductions
           .map(
             (d) => `
-          <div class="row sub tab" style="margin-top:4px;">
+          <div class="row sub tab" style="margin-top:5px;">
             <span>• ${esc(d.reason)} (${esc(d.date)})</span>
-            <strong style="color:var(--amb-tx);">-₹${d.amount}</strong>
+            <strong style="color:var(--c-coral);">-₹${d.amount}</strong>
           </div>`
           )
           .join("")
-      : `<div class="sub" style="margin-top:4px;">Zero missed-log deductions so far.</div>`;
+      : `<div class="sub" style="margin-top:5px;">Zero missed-log deductions so far.</div>`;
 
     return `
-      <div class="well" style="padding:14px;border:1px solid var(--bd);">
+      <section class="card card-fog fog-gold">
         <div class="row" style="margin-bottom:8px;">
-          <span style="font-weight:700;font-size:13.5px;">Month 2 Credit Unlocked</span>
-          <span class="pill pill-sage tab">₹${s.netCredit}</span>
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="cat-dot" style="background:var(--c-gold);"></span>
+            <span style="font-weight:700;font-size:14px;">Month 2 Credit Unlocked</span>
+          </div>
+          <span class="pill pill-gold tab">₹${s.netCredit}</span>
         </div>
-        <div class="row sub tab">
-          <span>Deposit held: ₹${s.deposit}</span>
-          <span>Streak bonus: +₹${s.bonus}</span>
+        <div class="inner-well row sub tab" style="padding:9px 11px;">
+          <span>Deposit held: <strong style="color:var(--tx);">₹${s.deposit}</strong></span>
+          <span>Streak bonus: <strong style="color:var(--c-gold);">+₹${s.bonus}</strong></span>
         </div>
         ${deductionItems}
         ${
           allowEdit
             ? `<div class="row" style="margin-top:10px;gap:8px;justify-content:flex-start;">
-                <button type="button" class="btn btn-sm" onclick="window.DepositLedger.addDeduction('${esc(client.id)}', 100, 'Missed check-in log')">- ₹100 missed log</button>
+                <button type="button" class="btn btn-coral btn-sm" onclick="window.DepositLedger.addDeduction('${esc(client.id)}', 100, 'Missed check-in log')">- ₹100 missed log</button>
                 ${
                   s.deductions.length
                     ? `<button type="button" class="btn btn-sm" onclick="window.DepositLedger.undoLastDeduction('${esc(client.id)}')">Undo last</button>`
@@ -84,7 +87,7 @@ window.DepositLedger = {
               </div>`
             : ""
         }
-      </div>
+      </section>
     `;
   }
 };
