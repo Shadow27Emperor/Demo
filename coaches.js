@@ -6,9 +6,9 @@
 window.COACHES = {
   default: {
     brand: "Coach Studio",
-    coachName: "Coach Arjun",
-    accent: "#4B5E35",
-    theme: "paper",
+    coachName: "",
+    accent: "#6D874E",
+    theme: "dark",
     defaultCadence: "weekly",
     depositAmount: 500,
     maxBonus: 500,
@@ -358,7 +358,7 @@ window.COACHES = {
   ankit: {
     brand: "Ankit Transform",
     coachName: "Coach Ankit",
-    accent: "#2E5A6B",
+    accent: "#4B5E35",
     theme: "paper",
     defaultCadence: "weekly",
     depositAmount: 500,
@@ -438,7 +438,7 @@ window.COACHES = {
   }
 };
 
-window.STORAGE_PREFIX = "coach_portal_v1_";
+window.STORAGE_PREFIX = "coach_portal_v2_";
 
 window.loadActiveCoach = function () {
   const params = new URLSearchParams(window.location.search);
@@ -483,12 +483,13 @@ window.loadActiveCoach = function () {
     slug,
     brand: params.get("brand") || (saved && saved.brand) || base.brand,
     coachName: params.get("coachName") || (saved && saved.coachName) || base.coachName,
-    accent: validAccent || (saved && saved.accent) || base.accent || "#4B5E35",
-    theme: validTheme || (saved && saved.theme) || base.theme || "paper",
+    accent: validAccent || (saved && saved.accent) || base.accent || "#6D874E",
+    theme: validTheme || (saved && saved.theme) || base.theme || "dark",
     defaultCadence: validCadence || base.defaultCadence || "weekly",
     depositAmount: base.depositAmount || 500,
     maxBonus: base.maxBonus || 500,
     initialMode: modeParam === "client" || clientParam ? "client" : "coach",
+    lockClient: params.get("lock") === "1",
     activeClientId,
     clients
   };
