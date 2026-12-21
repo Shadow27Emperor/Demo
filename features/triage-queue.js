@@ -1,6 +1,6 @@
 /* ==========================================================================
-   COACH TRIAGE QUEUE & FILTER CHIPS (features/triage-queue.js)
-   Handles All, Needs Review, Missing Photos, and Week 3+ Renewal Risk
+   COACH TRIAGE QUEUE, 4-COL GLANCE BAR & REPORT DECK TRIGGER
+   (features/triage-queue.js)
    ========================================================================== */
 
 window.TriageQueue = {
@@ -34,45 +34,68 @@ window.TriageQueue = {
       : 0;
 
     const chips = [
-      ["all", `All (${counts.all})`],
-      ["needs_review", `Needs Review (${counts.needs_review})`],
-      ["missing_photos", `Missing Photos (${counts.missing_photos})`],
-      ["renewal_risk", `Renewal Risk (${counts.renewal_risk})`]
+      ["all", `All (${counts.all})`, "sage"],
+      ["needs_review", `Review (${counts.needs_review})`, "gold"],
+      ["missing_photos", `Photos (${counts.missing_photos})`, "coral"],
+      ["renewal_risk", `Risk (${counts.renewal_risk})`, "coral"]
     ];
 
+    const deckCount = counts.needs_review > 0 ? counts.needs_review : counts.all;
+    const deckLabel = counts.needs_review > 0
+      ? `Start giving reports · ${counts.needs_review} waiting`
+      : `Review all clients · ${counts.all} cards`;
+    const deckSub = counts.needs_review > 0
+      ? "Opens 1-by-1 flash cards with calories, photos & credit"
+      : "All caught up — tap to flip through roster cards";
+
     root.innerHTML = `
-      <div class="strip no-scrollbar" aria-label="Roster summary">
-        <div class="strip-cell">
-          <span class="sub">Needs review</span>
-          <span class="t-h1 tab" style="color:${counts.needs_review ? "var(--amb-tx)" : "var(--sage-tx)"};">${counts.needs_review}</span>
-          <span class="sub">Awaiting reply</span>
-        </div>
-        <div class="strip-cell">
-          <span class="sub">Missing photos</span>
-          <span class="t-h1 tab">${counts.missing_photos}</span>
-          <span class="sub">Non-blocking flags</span>
-        </div>
-        <div class="strip-cell">
-          <span class="sub">Renewal risk</span>
-          <span class="t-h1 tab" style="color:${counts.renewal_risk ? "var(--amb-tx)" : "var(--tx)"};">${counts.renewal_risk}</span>
-          <span class="sub">Week 3+ check</span>
-        </div>
-        <div class="strip-cell">
-          <span class="sub">Habit rate</span>
-          <span class="t-h1 tab" style="color:var(--sage-tx);">${avgHabits}%</span>
-          <span class="sub">${clients.length} active clients</span>
-        </div>
+      <!-- Compact 4-Column Glance Bar (Zero Horizontal Scroll) -->
+      <div class="stat-bar" aria-label="Roster overview">
+        <button type="button" class="stat-tile fog-gold" onclick="window.activeFilter='needs_review'; window.renderCoachView();">
+          <span class="stat-num tab" style="color:var(--c-gold);">${counts.needs_review}</span>
+          <span class="stat-lbl">Review</span>
+        </button>
+        <button type="button" class="stat-tile fog-coral" onclick="window.activeFilter='missing_photos'; window.renderCoachView();">
+          <span class="stat-num tab" style="color:var(--c-coral);">${counts.missing_photos}</span>
+          <span class="stat-lbl">Photos</span>
+        </button>
+        <button type="button" class="stat-tile fog-coral" onclick="window.activeFilter='renewal_risk'; window.renderCoachView();">
+          <span class="stat-num tab" style="color:var(--c-coral);">${counts.renewal_risk}</span>
+          <span class="stat-lbl">Risk</span>
+        </button>
+        <button type="button" class="stat-tile fog-sage" onclick="window.activeFilter='all'; window.renderCoachView();">
+          <span class="stat-num tab" style="color:var(--c-sage);">${avgHabits}%</span>
+          <span class="stat-lbl">Habits</span>
+        </button>
       </div>
 
+      <!-- LONG COACH BUTTON: Launch 1-by-1 Flash Card Report Deck -->
+      <button
+        type="button"
+        class="report-launch-btn ${counts.needs_review > 0 ? "has-pending" : ""}"
+        onclick="window.RecapRetention.startReportDeck()"
+        ${deckCount === 0 ? "disabled" : ""}
+      >
+        <span class="report-launch-left">
+          <span class="report-play-badge">▶</span>
+          <span style="text-align:left;min-width:0;">
+            <span class="report-launch-title">${deckLabel}</span>
+            <span class="report-launch-sub">${deckSub}</span>
+          </span>
+        </span>
+        <span class="report-launch-arrow">→</span>
+      </button>
+
+      <!-- Filter Chips -->
       <div class="chips no-scrollbar" role="tablist" aria-label="Triage filters">
         ${chips
           .map(
-            ([key, label]) => `
+            ([key, label, tone]) => `
           <button
             type="button"
             role="tab"
             aria-selected="${window.activeFilter === key}"
-            class="chip ${window.activeFilter === key ? "active" : ""}"
+            class="chip chip-${tone} ${window.activeFilter === key ? "active" : ""}"
             onclick="window.activeFilter='${key}'; window.renderCoachView();"
           >${label}</button>`
           )
