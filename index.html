@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coach Studio · Client Check-In Portal</title>
-  <meta name="description" content="Zero-download weekly check-in, calorie tracking, progress photos, and coach triage dashboard." />
+  <meta name="description" content="Zero-download weekly check-in, calorie tracking, progress photos, and 1-by-1 coach flash card reports." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Client Check-In & Coach Dashboard" />
   <meta property="og:description" content="Log daily habits, calories, weight, and progress photos in 30 seconds — no app download required." />
@@ -15,67 +15,60 @@
 
   <style>
     /* ========================================================================
-       DUAL-THEME DESIGN SYSTEM (HANDMADE PAPER + DARK ATHLETIC)
+       4-ACCENT FOGGY CARD DESIGN SYSTEM (DARK ATHLETIC + LIGHT PAPER)
        ======================================================================== */
-    :root, html[data-theme="paper"] {
-      --accent: #4B5E35;
-      --bg: #FAF9F5;
-      --card: #FFFFFF;
-      --well: #F1F0EA;
-      --sticky: rgba(250, 249, 245, 0.92);
-      --bd: color-mix(in srgb, var(--accent) 12%, rgba(20, 23, 18, 0.07));
-      --bd-s: color-mix(in srgb, var(--accent) 22%, rgba(20, 23, 18, 0.14));
-      --bd-d: color-mix(in srgb, var(--accent) 32%, rgba(20, 23, 18, 0.18));
-      --grid: color-mix(in srgb, var(--accent) 4.5%, transparent);
+    :root, html[data-theme="dark"] {
+      --accent: #6D874E;
+      --c-sage: color-mix(in srgb, var(--accent) 82%, #ffffff);
+      --c-blue: #60A5FA;
+      --c-gold: #F2B84B;
+      --c-coral: #F87171;
 
-      --tx: #141712;
-      --tx2: #474C42;
-
-      --oli: var(--accent);
-      --oli-h: color-mix(in srgb, var(--accent) 82%, #000);
-      --sage-bg: color-mix(in srgb, var(--accent) 13%, #fff);
-      --sage-bd: color-mix(in srgb, var(--accent) 32%, transparent);
-      --sage-tx: color-mix(in srgb, var(--accent) 78%, #000);
-
-      --amb-bg: #FBF0DC;
-      --amb-bd: rgba(180, 108, 14, 0.28);
-      --amb-tx: #7A4708;
-
-      --step-bg: color-mix(in srgb, var(--accent) 88%, #000);
-      --step-fg: #FFFFFF;
-      --shadow: 0 8px 24px color-mix(in srgb, var(--accent) 8%, rgba(20, 23, 18, 0.04));
-      --grain-op: 0.045;
-      --grain-bl: multiply;
-    }
-
-    html[data-theme="dark"] {
-      --bg: #0C0F0D;
-      --card: #151A17;
-      --well: #1E2520;
-      --sticky: rgba(12, 15, 13, 0.9);
-      --bd: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.07));
-      --bd-s: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.14));
-      --bd-d: rgba(255, 255, 255, 0.24);
-      --grid: color-mix(in srgb, var(--accent) 5.5%, transparent);
+      --bg: #0B0E0C;
+      --card: #131815;
+      --well: rgba(255, 255, 255, 0.045);
+      --sticky: rgba(11, 14, 12, 0.88);
+      --bd: rgba(255, 255, 255, 0.09);
+      --bd-d: rgba(255, 255, 255, 0.22);
+      --grid: rgba(125, 155, 88, 0.045);
 
       --tx: #F4F6F2;
-      --tx2: #B6BDB2;
+      --tx2: #A9B2A5;
 
-      --oli: color-mix(in srgb, var(--accent) 78%, #fff);
-      --oli-h: color-mix(in srgb, var(--accent) 68%, #fff);
-      --sage-bg: color-mix(in srgb, var(--accent) 24%, transparent);
-      --sage-bd: color-mix(in srgb, var(--accent) 46%, transparent);
-      --sage-tx: color-mix(in srgb, var(--accent) 30%, #fff);
+      --fog-glow-1: 18%;
+      --fog-glow-2: 11%;
+      --fog-base: 5%;
+      --fog-bd: 42%;
 
-      --amb-bg: rgba(217, 145, 42, 0.22);
-      --amb-bd: rgba(245, 195, 120, 0.3);
-      --amb-tx: #FAD089;
-
-      --step-bg: color-mix(in srgb, var(--accent) 42%, #111);
-      --step-fg: var(--sage-tx);
-      --shadow: 0 10px 28px color-mix(in srgb, var(--accent) 12%, rgba(0, 0, 0, 0.42));
       --grain-op: 0.032;
       --grain-bl: screen;
+    }
+
+    html[data-theme="paper"] {
+      --accent: #4B5E35;
+      --c-sage: color-mix(in srgb, var(--accent) 92%, #000000);
+      --c-blue: #2563EB;
+      --c-gold: #B45309;
+      --c-coral: #DC2626;
+
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --well: rgba(20, 23, 18, 0.04);
+      --sticky: rgba(250, 249, 245, 0.9);
+      --bd: rgba(20, 23, 18, 0.09);
+      --bd-d: rgba(20, 23, 18, 0.22);
+      --grid: rgba(75, 94, 53, 0.04);
+
+      --tx: #141712;
+      --tx2: #4A5045;
+
+      --fog-glow-1: 13%;
+      --fog-glow-2: 8%;
+      --fog-base: 3.5%;
+      --fog-bd: 34%;
+
+      --grain-op: 0.045;
+      --grain-bl: multiply;
     }
 
     *, *::before, *::after {
@@ -98,7 +91,7 @@
     }
 
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--oli);
+      outline: 2px solid var(--c-sage);
       outline-offset: 2px;
     }
 
@@ -109,11 +102,7 @@
       min-height: 100vh;
       min-height: 100svh;
       background-color: var(--bg);
-      background-image: repeating-linear-gradient(
-        90deg,
-        transparent 0 47px,
-        var(--grid) 47px 48px
-      );
+      background-image: repeating-linear-gradient(90deg, transparent 0 47px, var(--grid) 47px 48px);
       background-position: center top;
       transition: background-color 220ms ease, color 220ms ease;
     }
@@ -129,115 +118,102 @@
     }
 
     /* Typography */
-    .t-disp {
-      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
-      font-size: 42px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums slashed-zero;
-    }
-    .t-h1 {
-      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-    .t-h2 {
-      font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-    .sub {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--tx2);
-    }
-    .tab {
-      font-variant-numeric: tabular-nums slashed-zero;
-    }
+    .t-disp { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums slashed-zero; }
+    .t-h1   { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    .t-h2   { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .sub    { font-size: 12px; font-weight: 500; color: var(--tx2); }
+    .tab    { font-variant-numeric: tabular-nums slashed-zero; }
     .t-quote {
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
       font-size: 14px;
       line-height: 1.5;
       hanging-punctuation: first allow-end last;
-      border-left: 2px solid var(--oli);
+      border-left: 2px solid var(--c-sage);
       padding-left: 12px;
     }
 
-    /* Surfaces & Layout */
+    /* Slim Single-Row Header (48px) */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 40;
+      height: 52px;
       background-color: var(--sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--bd);
-      padding: 12px 16px;
+      padding: 0 16px;
     }
     .header-inner {
-      max-width: 720px;
+      max-width: 680px;
+      height: 100%;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
+
     .app-wrap {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 18px 16px 110px;
+      padding: 14px 16px 104px;
     }
     .client-wrap {
       max-width: 480px;
       margin: 0 auto;
     }
+
+    /* ========================================================================
+       FOGGY COLORED CARDS (Colored Border + Misty Atmospheric Tint Inside)
+       ======================================================================== */
     .card {
       background-color: var(--card);
       border: 1px solid var(--bd);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 15px;
     }
-    .well {
+
+    .card-fog {
+      --fog: var(--c-sage);
+      border: 1px solid color-mix(in srgb, var(--fog) var(--fog-bd), var(--bd));
+      background:
+        radial-gradient(115% 95% at 0% 0%, color-mix(in srgb, var(--fog) var(--fog-glow-1), transparent) 0%, transparent 62%),
+        radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--fog) var(--fog-glow-2), transparent) 0%, transparent 65%),
+        color-mix(in srgb, var(--fog) var(--fog-base), var(--card));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--fog) 20%, rgba(255, 255, 255, 0.06)),
+        0 8px 22px -6px color-mix(in srgb, var(--fog) 14%, rgba(0, 0, 0, 0.16));
+    }
+    .fog-sage  { --fog: var(--c-sage); }
+    .fog-blue  { --fog: var(--c-blue); }
+    .fog-gold  { --fog: var(--c-gold); }
+    .fog-coral { --fog: var(--c-coral); }
+
+    /* Inner surfaces stay neutral & misty — never harsh solid color fills */
+    .inner-well {
       background-color: var(--well);
+      border: 1px solid var(--bd);
       border-radius: 12px;
     }
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .g2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .g3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .cat-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; }
+
+    /* Layout Helpers */
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .col { display: flex; flex-direction: column; gap: 12px; }
+    .g2  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .g3  { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .hidden { display: none !important; }
 
-    /* Pills */
+    /* Pills & Micro Badges */
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -246,14 +222,30 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .pill-sage { background: var(--sage-bg); color: var(--sage-tx); border: 1px solid var(--sage-bd); }
-    .pill-amb  { background: var(--amb-bg);  color: var(--amb-tx);  border: 1px solid var(--amb-bd); }
-    .pill-neu  { background: var(--well);    color: var(--tx2);     border: 1px solid var(--bd); }
+    .pill-sage  { background: color-mix(in srgb, var(--c-sage) 18%, transparent);  color: var(--c-sage);  border: 1px solid color-mix(in srgb, var(--c-sage) 38%, transparent); }
+    .pill-blue  { background: color-mix(in srgb, var(--c-blue) 18%, transparent);  color: var(--c-blue);  border: 1px solid color-mix(in srgb, var(--c-blue) 38%, transparent); }
+    .pill-gold  { background: color-mix(in srgb, var(--c-gold) 18%, transparent);  color: var(--c-gold);  border: 1px solid color-mix(in srgb, var(--c-gold) 38%, transparent); }
+    .pill-coral { background: color-mix(in srgb, var(--c-coral) 18%, transparent); color: var(--c-coral); border: 1px solid color-mix(in srgb, var(--c-coral) 38%, transparent); }
+    .pill-neu   { background: var(--well); color: var(--tx2); border: 1px solid var(--bd); }
+
+    .mini-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    .mp-sage  { background: color-mix(in srgb, var(--c-sage) 18%, transparent);  color: var(--c-sage); }
+    .mp-gold  { background: color-mix(in srgb, var(--c-gold) 18%, transparent);  color: var(--c-gold); }
+    .mp-coral { background: color-mix(in srgb, var(--c-coral) 18%, transparent); color: var(--c-coral); }
+    .mp-neu   { background: var(--well); color: var(--tx2); }
 
     /* Buttons & Inputs */
     .btn {
-      min-height: 42px;
-      padding: 0 14px;
+      min-height: 40px;
+      padding: 0 13px;
       border-radius: 12px;
       border: 1px solid var(--bd);
       background-color: var(--well);
@@ -267,276 +259,303 @@
       gap: 6px;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+      transition: transform 120ms ease, background-color 160ms ease, border-color 160ms ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-sm { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
-    .btn-ic { width: 40px; min-height: 40px; padding: 0; background: var(--card); }
+    .btn-sm { min-height: 34px; padding: 0 10px; font-size: 12px; }
+    .btn-ic { width: 36px; min-height: 36px; padding: 0; background: var(--well); border-radius: 10px; }
     .btn-p {
-      background-color: var(--oli);
+      background-color: var(--c-sage);
       border-color: transparent;
       color: #FFFFFF;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -4px color-mix(in srgb, var(--accent) 36%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -4px color-mix(in srgb, var(--c-sage) 40%, transparent);
     }
-    .btn-p:hover { background-color: var(--oli-h); }
+    .btn-blue  { background-color: var(--c-blue);  border-color: transparent; color: #FFFFFF; }
+    .btn-coral { background-color: color-mix(in srgb, var(--c-coral) 18%, transparent); border-color: color-mix(in srgb, var(--c-coral) 40%, transparent); color: var(--c-coral); }
+
+    .tiny-link {
+      border: none;
+      background: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
 
     .inp {
       width: 100%;
-      min-height: 42px;
+      min-height: 40px;
       background-color: var(--well);
       border: 1px solid var(--bd);
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 11px;
+      padding: 8px 11px;
       color: var(--tx);
       font-family: 'Inter', sans-serif;
       font-size: 14px;
       font-weight: 500;
     }
 
-    /* Mode Switcher & Cadence Switcher */
-    .mode-sw {
-      display: inline-flex;
-      background: var(--well);
-      border: 1px solid var(--bd);
-      padding: 3px;
-      border-radius: 12px;
+    /* ========================================================================
+       COACH VIEW: 4-COL GLANCE BAR + LONG REPORT BUTTON + COMPACT ROWS
+       ======================================================================== */
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .mode-sw button {
-      min-height: 34px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--tx2);
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-    .mode-sw button.active {
-      background: var(--oli);
-      color: #FFFFFF;
-    }
-
-    .cadence-sw {
-      display: inline-flex;
-      background: var(--well);
-      border: 1px solid var(--bd);
-      padding: 3px;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-    .cadence-sw button {
-      min-height: 30px;
-      padding: 0 9px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--tx2);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .cadence-sw button.active {
-      background: var(--card);
-      color: var(--tx);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    }
-
-    /* Summary Strip & Filter Chips */
-    .strip {
-      display: flex;
-      overflow-x: auto;
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .strip-cell {
-      flex: 1 0 auto;
-      min-width: 136px;
-      padding: 12px 16px;
-      border-right: 1px solid var(--bd);
+    .stat-tile {
+      --fog: var(--c-sage);
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--fog) 34%, var(--bd));
+      background:
+        radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--fog) 16%, transparent), transparent 70%),
+        var(--card);
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 2px;
+      cursor: pointer;
+      transition: transform 120ms ease;
     }
-    .strip-cell:last-child { border-right: none; }
+    .stat-tile:active { transform: scale(0.96); }
+    .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .stat-lbl { font-size: 11px; font-weight: 600; color: var(--tx2); }
 
-    .chips {
+    /* LONG BUTTON: Start Giving Reports (1-by-1 Flash Card Deck) */
+    .report-launch-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--c-sage) 55%, transparent);
+      background:
+        radial-gradient(100% 140% at 0% 50%, color-mix(in srgb, var(--c-sage) 34%, transparent), transparent 65%),
+        linear-gradient(90deg, color-mix(in srgb, var(--c-sage) 24%, var(--card)), color-mix(in srgb, var(--c-gold) 14%, var(--card)));
+      color: var(--tx);
       display: flex;
       align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 14px;
-      padding-bottom: 2px;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 24px -8px color-mix(in srgb, var(--c-sage) 38%, transparent);
+      transition: transform 140ms ease, border-color 180ms ease;
     }
+    .report-launch-btn:active { transform: scale(0.985); }
+    .report-launch-btn.has-pending {
+      border-color: color-mix(in srgb, var(--c-gold) 52%, var(--c-sage));
+    }
+    .report-launch-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .report-play-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--c-sage);
+      color: #FFFFFF;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .report-launch-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+    .report-launch-sub   { display: block; font-size: 11.5px; color: var(--tx2); margin-top: 2px; }
+    .report-launch-arrow { font-size: 18px; font-weight: 700; color: var(--c-sage); flex-shrink: 0; }
+
+    /* Filter Chips */
+    .chips { display: flex; align-items: center; gap: 7px; overflow-x: auto; margin-bottom: 12px; }
     .chip {
-      min-height: 38px;
-      padding: 0 14px;
+      min-height: 34px;
+      padding: 0 12px;
       border-radius: 9999px;
       border: 1px solid var(--bd);
       background: var(--card);
       color: var(--tx2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     }
-    .chip.active {
-      background: var(--oli);
-      border-color: var(--oli);
-      color: #FFFFFF;
-    }
+    .chip.active.chip-sage  { background: var(--c-sage);  border-color: var(--c-sage);  color: #FFFFFF; }
+    .chip.active.chip-gold  { background: var(--c-gold);  border-color: var(--c-gold);  color: #141712; }
+    .chip.active.chip-coral { background: var(--c-coral); border-color: var(--c-coral); color: #FFFFFF; }
 
-    /* 7-day M-S Adherence Dots */
-    .day-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 700;
+    /* Compact 2-Line Roster Row (~78px tall) */
+    .roster-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      color: var(--tx);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      border-left-width: 3px;
+      transition: transform 120ms ease;
+    }
+    .roster-card:active { transform: scale(0.985); }
+    .row-chev { font-size: 18px; color: var(--tx2); line-height: 1; }
+    .roster-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .metric-tag {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: var(--card);
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--well);
       border: 1px solid var(--bd);
-      color: var(--tx2);
+      white-space: nowrap;
     }
-    .day-dot.ok {
-      background: var(--oli);
-      border-color: var(--oli);
-      color: #FFFFFF;
-    }
+    .m-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; }
+    .mt-blue  { color: var(--c-blue); }  .mt-blue  .m-dot { background: var(--c-blue); }
+    .mt-coral { color: var(--c-coral); } .mt-coral .m-dot { background: var(--c-coral); }
+    .mt-sage  { color: var(--c-sage); }  .mt-sage  .m-dot { background: var(--c-sage); }
+    .mt-gold  { color: var(--c-gold); }  .mt-gold  .m-dot { background: var(--c-gold); }
 
-    /* Client Habit Pills & Weight Stepper */
+    /* ========================================================================
+       CLIENT SIDE CONTROLS
+       ======================================================================== */
     .habit-pill {
-      min-height: 46px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
       border: 1px solid var(--bd);
       background: var(--well);
       color: var(--tx2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       text-align: left;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
-      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
     }
-    .habit-pill span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .habit-pill span:last-child { overflow: hidden; text-overflow: ellipsis; }
     .habit-pill.active {
-      background: var(--sage-bg);
-      border-color: var(--sage-bd);
+      background: color-mix(in srgb, var(--c-sage) 16%, var(--well));
+      border-color: color-mix(in srgb, var(--c-sage) 44%, transparent);
       color: var(--tx);
     }
     .h-chk {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 9999px;
       border: 1.5px dashed var(--bd-d);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 10px;
       color: transparent;
     }
-    .habit-pill.active .h-chk {
-      background: var(--oli);
-      border: 1.5px solid var(--oli);
-      color: #FFFFFF;
-    }
+    .habit-pill.active .h-chk { background: var(--c-sage); border: 1.5px solid var(--c-sage); color: #FFFFFF; }
 
     .step-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      border: none;
-      background: var(--step-bg);
-      color: var(--step-fg);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--c-sage) 40%, transparent);
+      background: color-mix(in srgb, var(--c-sage) 16%, var(--well));
+      color: var(--c-sage);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 700;
       cursor: pointer;
     }
-    .step-btn:active { transform: scale(0.95); }
+    .step-btn:active { transform: scale(0.94); }
 
     .upload-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
-      padding: 16px;
-      border-radius: 14px;
+      gap: 5px;
+      padding: 15px 12px;
+      border-radius: 13px;
       border: 1.5px dashed var(--bd-d);
       background: var(--well);
       cursor: pointer;
     }
 
-    /* Quick Reply Snippets */
-    .snippet-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--bd);
-      background: var(--well);
-      color: var(--tx);
-      font-size: 12.5px;
-      line-height: 1.35;
-      cursor: pointer;
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-    .snippet-btn:hover {
-      border-color: var(--oli);
-      background: var(--sage-bg);
-    }
-
-    /* Sticky Client CTA */
-    .sticky-cta {
+    /* ========================================================================
+       FIXED BOTTOM THUMB DOCK (Mode Switcher + Primary Action)
+       ======================================================================== */
+    .bottom-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 42;
-      padding: 16px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
       background: linear-gradient(
         to top,
         var(--bg) 0%,
-        color-mix(in srgb, var(--bg) 95%, transparent) 40%,
-        color-mix(in srgb, var(--bg) 72%, transparent) 70%,
+        color-mix(in srgb, var(--bg) 96%, transparent) 68%,
         transparent 100%
       );
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .sticky-cta-inner {
-      max-width: 480px;
+    .dock-inner {
+      max-width: 680px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.28);
+    }
+    .mode-sw {
+      display: inline-flex;
+      background: var(--well);
+      border: 1px solid var(--bd);
+      padding: 3px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+    .mode-sw button {
+      min-height: 36px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--tx2);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mode-sw button.active {
+      background: var(--c-sage);
+      color: #FFFFFF;
     }
 
-    /* Bottom Sheet Modals */
+    /* ========================================================================
+       FLASH CARD DECK MODAL & SHEETS
+       ======================================================================== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(12, 15, 13, 0.54);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(8, 10, 9, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -545,46 +564,79 @@
     .sheet-backdrop.open { display: flex; }
     .sheet {
       width: 100%;
-      max-width: 500px;
-      max-height: 90vh;
-      max-height: 90svh;
+      max-width: 490px;
+      max-height: 92vh;
+      max-height: 92svh;
       overflow-y: auto;
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--bd);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 20px 26px;
-      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.35);
-      animation: rise 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px 24px;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
     }
     @media (min-width: 640px) {
       .sheet-backdrop { align-items: center; padding: 16px; }
-      .sheet { border-radius: 22px; }
+      .sheet { border-radius: 24px; }
     }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .deck-track { width: 100%; height: 4px; border-radius: 99px; background: var(--well); overflow: hidden; margin: 6px 0 10px; }
+    .deck-fill  { height: 100%; background: var(--c-sage); transition: width 240ms ease; }
+    .deck-slide { animation: slideCard 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slideCard { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+    .cadence-sw { display: inline-flex; background: var(--well); border: 1px solid var(--bd); padding: 2px; border-radius: 9px; flex-shrink: 0; }
+    .cadence-sw button { min-height: 28px; padding: 0 8px; border: none; border-radius: 7px; background: transparent; color: var(--tx2); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .cadence-sw button.active { background: var(--card); color: var(--tx); }
+
+    .day-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--well);
+      border: 1px solid var(--bd);
+      color: var(--tx2);
     }
-    .recap-pop { animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .day-dot.ok { background: var(--c-blue); border-color: var(--c-blue); color: #FFFFFF; }
+
+    .snippet-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--bd);
+      background: var(--well);
+      color: var(--tx);
+      font-size: 12px;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .snippet-btn:hover { border-color: var(--c-sage); background: color-mix(in srgb, var(--c-sage) 14%, var(--well)); }
 
     /* Toast */
     .toast {
       position: fixed;
-      top: 72px;
+      top: 62px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       opacity: 0;
       pointer-events: none;
       z-index: 95;
-      background: color-mix(in srgb, var(--accent) 22%, #111310);
+      background: #141815;
+      border: 1px solid color-mix(in srgb, var(--c-sage) 45%, transparent);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 9999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       white-space: nowrap;
       transition: opacity 200ms ease, transform 200ms ease;
     }
@@ -595,83 +647,81 @@
   <div class="shell">
     <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- ARIA-Live Toast -->
+    <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite">
-      <span style="width:8px;height:8px;border-radius:9999px;background:var(--oli);"></span>
+      <span class="cat-dot" style="background:var(--c-sage);"></span>
       <span id="toastMsg">Saved</span>
     </div>
 
-    <!-- Sticky Header -->
+    <!-- Slim 1-Row Top Header (Only Brand + Theme/Reset) -->
     <header class="top-header">
       <div class="header-inner">
-        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-          <span style="width:10px;height:10px;border-radius:9999px;background:var(--oli);flex-shrink:0;"></span>
-          <div style="min-width:0;">
-            <div id="brandTitle" class="t-h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Coach Studio</div>
-            <div id="coachSubtitle" class="sub" style="line-height:1.1;">Coach</div>
-          </div>
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="cat-dot" style="width:9px;height:9px;background:var(--c-sage);"></span>
+          <span id="brandTitle" class="t-h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Coach Studio</span>
+          <span id="coachSubtitle" class="sub" style="white-space:nowrap;">· Coach</span>
         </div>
-
         <div style="display:flex;align-items:center;gap:6px;">
-          <div class="mode-sw" role="tablist" aria-label="Workspace view">
-            <button id="btnModeCoach" type="button" class="active" onclick="window.setAppMode('coach')">Coach view</button>
-            <button id="btnModeClient" type="button" onclick="window.setAppMode('client')">Client side</button>
-          </div>
-          <button id="btnTheme" type="button" class="btn btn-ic" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Switch Paper / Dark theme"></button>
-          <button type="button" class="btn btn-ic" onclick="window.resetDemo()" aria-label="Reset demo data" title="Reset demo data">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <button id="btnTheme" type="button" class="btn btn-ic" onclick="window.toggleTheme()" aria-label="Toggle theme"></button>
+          <button type="button" class="btn btn-ic" onclick="window.resetDemo()" aria-label="Reset demo data" title="Reset demo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
         </div>
       </div>
     </header>
 
     <div class="app-wrap">
-      <!-- ====================================================================
-           1. COACH VIEW
-           ==================================================================== -->
+      <!-- 1. COACH VIEW -->
       <main id="coachView">
-        <div class="row" style="margin-bottom:14px;">
-          <div>
-            <h1 class="t-h1">Client triage</h1>
-            <p class="sub">Calories, photo status, and Month 2 credits in one glance</p>
-          </div>
-          <button type="button" class="btn btn-p btn-sm" onclick="window.openNewClientSheet()">+ New client</button>
-        </div>
-
         <div id="triageQueueRoot"></div>
         <div id="flashCardsRoot"></div>
       </main>
 
-      <!-- ====================================================================
-           2. CLIENT SIDE VIEW
-           ==================================================================== -->
+      <!-- 2. CLIENT SIDE VIEW -->
       <main id="clientView" class="client-wrap hidden">
         <div id="clientCheckInRoot"></div>
         <div id="recapCardRoot"></div>
       </main>
     </div>
 
-    <!-- Client Sticky Submit CTA -->
-    <div id="clientStickyCta" class="sticky-cta hidden">
-      <div class="sticky-cta-inner">
-        <button id="clientSubmitBtn" type="button" class="btn btn-p" style="width:100%;height:50px;font-size:15px;" onclick="window.submitClientCheckIn()">
-          Send check-in now
-        </button>
+    <!-- FIXED BOTTOM THUMB DOCK (Replaces top clutter) -->
+    <div class="bottom-dock">
+      <div class="dock-inner" id="dockInner">
+        <!-- Coach Dock Controls -->
+        <div id="coachDock" class="row" style="width:100%;gap:8px;">
+          <div class="mode-sw" role="tablist" aria-label="Workspace view">
+            <button id="btnModeCoach" type="button" class="active" onclick="window.setAppMode('coach')">Coach</button>
+            <button id="btnModeClient" type="button" onclick="window.setAppMode('client')">Client</button>
+          </div>
+          <button type="button" class="btn btn-p" style="flex:1;min-height:42px;" onclick="window.openNewClientSheet()">
+            + New client
+          </button>
+        </div>
+
+        <!-- Client Dock Controls -->
+        <div id="clientDock" class="row hidden" style="width:100%;gap:8px;">
+          <button id="clientBackToCoachBtn" type="button" class="btn" style="min-height:44px;padding:0 12px;" onclick="window.setAppMode('coach')">
+            Coach
+          </button>
+          <button id="clientSubmitBtn" type="button" class="btn btn-p" style="flex:1;min-height:44px;font-size:14.5px;" onclick="window.submitClientCheckIn()">
+            Send check-in now
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Coach Review Bottom Sheet -->
+    <!-- 1-by-1 Flash Card Report Deck Modal -->
     <div id="reviewSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.RecapRetention.closeReviewSheet()">
-      <div id="reviewSheetBody" class="sheet col" role="dialog" aria-modal="true" aria-label="Review client check-in"></div>
+      <div id="reviewSheetBody" class="sheet col" role="dialog" aria-modal="true" aria-label="Coach flash card report deck"></div>
     </div>
 
-    <!-- Add Client + Personalized Link Sheet -->
+    <!-- Add Client + Link Sheet -->
     <div id="newClientBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.closeNewClientSheet()">
       <div class="sheet col" role="dialog" aria-modal="true" aria-label="New client link">
         <div class="row">
           <div>
             <h2 class="t-h2">Add client &amp; invite link</h2>
-            <p class="sub">Client opens link directly — no password or app download</p>
+            <p class="sub">Zero password or app install for clients</p>
           </div>
           <button type="button" class="btn btn-sm" onclick="window.closeNewClientSheet()">✕</button>
         </div>
@@ -692,10 +742,10 @@
           <button type="submit" class="btn btn-p" style="width:100%;">Create client &amp; generate link</button>
         </form>
 
-        <div id="ncResultBox" class="well hidden" style="padding:12px;border:1px solid var(--sage-bd);">
+        <div id="ncResultBox" class="card card-fog fog-sage hidden" style="padding:12px;">
           <div class="pill pill-sage" style="margin-bottom:8px;">Client check-in link ready</div>
-          <div class="row" style="background:var(--card);padding:8px 10px;border-radius:10px;border:1px solid var(--bd);">
-            <span id="ncUrlText" class="tab" style="font-size:12.5px;font-weight:600;overflow-x:auto;white-space:nowrap;"></span>
+          <div class="inner-well row" style="padding:7px 9px;">
+            <span id="ncUrlText" class="tab" style="font-size:12px;font-weight:600;overflow-x:auto;white-space:nowrap;"></span>
             <button type="button" class="btn btn-p btn-sm" onclick="window.copyNewClientUrl()">Copy</button>
           </div>
         </div>
@@ -706,14 +756,14 @@
   <!-- 1. Coach Data & URL Personalization -->
   <script src="./coaches.js"></script>
 
-  <!-- 2. Feature Modules (Strict Load Order) -->
+  <!-- 2. Feature Modules -->
   <script src="./features/image-compress.js"></script>
   <script src="./features/deposit-ledger.js"></script>
   <script src="./features/triage-queue.js"></script>
   <script src="./features/flash-card.js"></script>
   <script src="./features/recap-retention.js"></script>
 
-  <!-- 3. Main Shell Boot & Client View Controller -->
+  <!-- 3. Boot & Client Side Renderer -->
   <script>
     window.escapeHtml = function (str) {
       return String(str ?? "").replace(/[&<>"']/g, (m) => ({
@@ -727,7 +777,7 @@
       document.getElementById("toastMsg").textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     };
 
     window.APP = window.loadActiveCoach();
@@ -737,13 +787,15 @@
 
     function applyBrandAndTheme() {
       document.documentElement.setAttribute("data-theme", window.APP.theme);
-      document.documentElement.style.setProperty("--accent", window.APP.accent);
+      if (window.APP.accent) {
+        document.documentElement.style.setProperty("--accent", window.APP.accent);
+      }
       document.title = `${window.APP.brand} · Check-In Portal`;
       document.getElementById("brandTitle").textContent = window.APP.brand;
-      document.getElementById("coachSubtitle").textContent = window.APP.coachName;
+      document.getElementById("coachSubtitle").textContent = `· ${window.APP.coachName}`;
       document.getElementById("btnTheme").innerHTML = window.APP.theme === "dark"
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
     }
 
     function getActiveClient() {
@@ -761,7 +813,9 @@
       if (!c || !root) return;
       const esc = window.escapeHtml;
       const delta = +(c.weightNow - c.weightPrev).toFixed(1);
-      const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg vs last wk`;
+      const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg`;
+      const missingPhotos = Number(c.photosUploaded) < Number(c.photosExpected);
+
       const habits = Array.isArray(c.habits) && c.habits.length
         ? c.habits
         : [
@@ -778,120 +832,140 @@
 
       const circ = 2 * Math.PI * 16;
       const dashOffset = (circ * (1 - c.habitsDone / c.habitsTotal)).toFixed(1);
+      const kcalPct = Math.min(100, Math.round((Number(c.kcalToday) / Math.max(1, Number(c.kcalTarget))) * 100));
 
       root.innerHTML = `
-        <div class="row well" style="padding:8px 12px;margin-bottom:14px;border:1px solid var(--bd);">
-          <span class="sub">Viewing as client:</span>
-          <select class="inp" style="width:auto;min-height:34px;padding:4px 10px;font-size:13px;background:var(--card);" onchange="window.switchClient(this.value)">
-            ${window.APP.clients
-              .map((item) => `<option value="${esc(item.id)}" ${item.id === c.id ? "selected" : ""}>${esc(item.name)} (Wk ${item.week})</option>`)
-              .join("")}
-          </select>
-        </div>
-
-        <div class="row" style="margin-bottom:14px;">
-          <div>
-            <h1 class="t-h1">Hi, ${esc(c.name.split(" ")[0])}</h1>
-            <p class="sub" style="margin-top:2px;">Week ${c.week} check-in with <strong style="color:var(--tx);">${esc(window.APP.coachName)}</strong></p>
-          </div>
-          <span class="pill pill-sage tab">${c.streakDays}-day streak</span>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          ${window.DepositLedger.renderLedgerBox(c, false)}
-        </div>
-
-        <section class="card col" style="gap:18px;">
-          <div class="row">
+        <div class="col" style="gap:12px;">
+          <!-- Greeting + Inline Client Switcher -->
+          <div class="row" style="align-items:flex-start;">
             <div>
-              <h2 class="t-h2">Daily habits</h2>
-              <p class="sub">${c.habitsDone === c.habitsTotal ? "All habits locked in today" : `${c.habitsTotal - c.habitsDone} left for 100%`}</p>
+              <h1 class="t-h1">Hi, ${esc(c.name.split(" ")[0])}</h1>
+              <p class="sub" style="margin-top:2px;">Wk ${c.week} with <strong style="color:var(--tx);">${esc(window.APP.coachName)}</strong></p>
             </div>
-            <div class="row" style="gap:8px;">
-              <strong class="t-h1 tab">${c.habitsDone}/${c.habitsTotal}</strong>
-              <svg width="38" height="38" viewBox="0 0 40 40" style="transform:rotate(-90deg);">
-                <circle cx="20" cy="20" r="16" fill="none" stroke="var(--well)" stroke-width="4"/>
-                <circle cx="20" cy="20" r="16" fill="none" stroke="var(--oli)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 220ms ease;"/>
-              </svg>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <span class="pill pill-sage tab">${c.streakDays}-day streak</span>
+              ${
+                window.APP.lockClient
+                  ? ""
+                  : `<select class="inp" style="width:auto;min-height:28px;padding:2px 8px;font-size:12px;" onchange="window.switchClient(this.value)">
+                      ${window.APP.clients
+                        .map((item) => `<option value="${esc(item.id)}" ${item.id === c.id ? "selected" : ""}>${esc(item.name)}</option>`)
+                        .join("")}
+                     </select>`
+              }
             </div>
           </div>
 
-          <div class="g2">
-            ${habits
-              .map(
-                (h, idx) => `
-              <button type="button" class="habit-pill ${h.done ? "active" : ""}" aria-pressed="${h.done}" onclick="window.toggleHabit(${idx})">
-                <span class="h-chk">✓</span>
-                <span>${esc(h.label)}</span>
-              </button>`
-              )
-              .join("")}
-          </div>
-
-          <div class="well" style="padding:14px;">
-            <div class="row" style="margin-bottom:10px;">
-              <h3 class="t-h2">Current weight</h3>
-              <span class="pill ${delta <= 0 ? "pill-sage" : "pill-amb"} tab">${deltaStr}</span>
-            </div>
+          <!-- 1. DAILY HABITS (Olive Sage Foggy Card) -->
+          <section class="card card-fog fog-sage col" style="gap:12px;">
             <div class="row">
-              <button type="button" class="step-btn" aria-label="Decrease weight" onclick="window.stepWeight(-0.1)">−</button>
-              <div style="text-align:center;">
-                <span class="t-disp">${Number(c.weightNow).toFixed(1)}</span>
-                <span class="sub" style="font-size:15px;"> kg</span>
+              <div>
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span class="cat-dot" style="background:var(--c-sage);"></span>
+                  <h2 class="t-h2">Daily habits</h2>
+                </div>
+                <p class="sub" style="margin-top:2px;">${c.habitsDone === c.habitsTotal ? "All targets locked in" : `${c.habitsTotal - c.habitsDone} left for 100%`}</p>
               </div>
-              <button type="button" class="step-btn" aria-label="Increase weight" onclick="window.stepWeight(0.1)">+</button>
+              <div class="row" style="gap:8px;">
+                <strong class="t-h1 tab" style="color:var(--c-sage);">${c.habitsDone}/${c.habitsTotal}</strong>
+                <svg width="36" height="36" viewBox="0 0 40 40" style="transform:rotate(-90deg);">
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="var(--bd)" stroke-width="4"/>
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="var(--c-sage)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 220ms ease;"/>
+                </svg>
+              </div>
             </div>
+
+            <div class="g2" style="gap:8px;">
+              ${habits
+                .map(
+                  (h, idx) => `
+                <button type="button" class="habit-pill ${h.done ? "active" : ""}" aria-pressed="${h.done}" onclick="window.toggleHabit(${idx})">
+                  <span class="h-chk">✓</span>
+                  <span>${esc(h.label)}</span>
+                </button>`
+                )
+                .join("")}
+            </div>
+          </section>
+
+          <!-- 2. WEIGHT (Sage Fog) + TODAY'S KCAL (Steel Blue Fog) SIDE-BY-SIDE -->
+          <div class="g2">
+            <section class="card card-fog fog-sage col" style="gap:10px;padding:13px;">
+              <div class="row">
+                <span style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;color:var(--c-sage);"><span class="cat-dot" style="background:var(--c-sage);"></span>Weight</span>
+                <span class="sub tab" style="color:${delta <= 0 ? "var(--c-sage)" : "var(--c-coral)"};font-weight:700;">${deltaStr}</span>
+              </div>
+              <div class="row" style="gap:4px;">
+                <button type="button" class="step-btn" aria-label="Decrease weight" onclick="window.stepWeight(-0.1)">−</button>
+                <div style="text-align:center;">
+                  <div class="t-h1 tab" style="font-size:24px;">${Number(c.weightNow).toFixed(1)}</div>
+                  <div class="sub" style="font-size:11px;">kg</div>
+                </div>
+                <button type="button" class="step-btn" aria-label="Increase weight" onclick="window.stepWeight(0.1)">+</button>
+              </div>
+            </section>
+
+            <section class="card card-fog fog-blue col" style="gap:8px;padding:13px;">
+              <div class="row">
+                <span style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;color:var(--c-blue);"><span class="cat-dot" style="background:var(--c-blue);"></span>Calories</span>
+                <span class="sub tab">${kcalPct}%</span>
+              </div>
+              <input
+                id="clientKcalInput"
+                class="inp tab"
+                type="number"
+                step="10"
+                min="500"
+                max="6000"
+                value="${Number(c.kcalToday)}"
+                onchange="window.updateClientKcal(this.value)"
+                style="min-height:36px;font-weight:700;font-size:15px;"
+              />
+              <div class="sub tab">Target: ${Number(c.kcalTarget).toLocaleString()} kcal</div>
+            </section>
           </div>
 
-          <div>
-            <label class="sub" for="clientKcalInput" style="display:block;margin-bottom:6px;font-weight:600;">
-              Today's calories (target: ${Number(c.kcalTarget).toLocaleString()} kcal)
-            </label>
-            <input
-              id="clientKcalInput"
-              class="inp tab"
-              type="number"
-              step="10"
-              min="500"
-              max="6000"
-              value="${Number(c.kcalToday)}"
-              onchange="window.updateClientKcal(this.value)"
-            />
-          </div>
-
-          <div>
-            <div class="row" style="margin-bottom:8px;">
-              <h3 class="t-h2">Progress photos <span class="sub">(optional)</span></h3>
-              <span class="pill ${c.photosUploaded >= c.photosExpected ? "pill-sage" : "pill-neu"} tab">${c.photosUploaded}/${c.photosExpected}</span>
+          <!-- 3. PROGRESS PHOTOS (Coral Fog if Missing, Sage Fog if Complete) -->
+          <section class="card card-fog ${missingPhotos ? "fog-coral" : "fog-sage"} col" style="gap:10px;">
+            <div class="row">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="cat-dot" style="background:${missingPhotos ? "var(--c-coral)" : "var(--c-sage)"};"></span>
+                <h2 class="t-h2">Progress photos</h2>
+              </div>
+              <span class="pill ${missingPhotos ? "pill-coral" : "pill-sage"} tab">${c.photosUploaded}/${c.photosExpected}</span>
             </div>
 
             <label class="upload-box" for="clientPhotoInput">
               <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePhotoPick(event)" />
-              <strong style="font-size:13.5px;">Tap to upload front / side / back photo</strong>
-              <span class="sub">Auto-compressed to ~150 KB · skipping won't block check-in</span>
+              <strong style="font-size:13.5px;">Tap to send front / side / back photo</strong>
+              <span class="sub">Auto-compressed to ~150 KB · optional</span>
               ${window.lastPhotoInfo ? `<span class="pill pill-sage" style="margin-top:4px;">${esc(window.lastPhotoInfo)}</span>` : ""}
             </label>
 
             ${
               Array.isArray(c.photoUrls) && c.photoUrls.length
-                ? `<div style="display:flex;gap:8px;margin-top:10px;overflow-x:auto;">
+                ? `<div style="display:flex;gap:8px;overflow-x:auto;">
                     ${c.photoUrls
-                      .map((u) => `<img src="${esc(u)}" alt="Uploaded progress" style="width:66px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);" />`)
+                      .map((u) => `<img src="${esc(u)}" alt="Uploaded progress" style="width:62px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);" />`)
                       .join("")}
                    </div>`
                 : ""
             }
-          </div>
+          </section>
 
+          <!-- 4. MONEY / MONTH 2 CREDIT LEDGER AT THE BOTTOM (After Image Send Card) -->
+          ${window.DepositLedger.renderLedgerBox(c, false)}
+
+          <!-- 5. Latest Coach Note -->
           ${
             c.coachNote
-              ? `<div class="well" style="padding:12px;">
-                  <div class="sub" style="margin-bottom:4px;">Latest note from ${esc(window.APP.coachName)}</div>
+              ? `<section class="card col" style="gap:6px;padding:13px 15px;">
+                  <span class="sub">Latest note from ${esc(window.APP.coachName)}</span>
                   <blockquote class="t-quote">“${esc(c.coachNote)}”</blockquote>
-                 </div>`
+                 </section>`
               : ""
           }
-        </section>
+        </div>
       `;
 
       const submitBtn = document.getElementById("clientSubmitBtn");
@@ -899,7 +973,7 @@
         submitBtn.textContent =
           c.habitsDone === c.habitsTotal
             ? `Send check-in to ${window.APP.coachName} ✓`
-            : `Send check-in · ${c.habitsTotal - c.habitsDone} habit${c.habitsTotal - c.habitsDone === 1 ? "" : "s"} left`;
+            : `Send check-in · ${c.habitsTotal - c.habitsDone} left`;
       }
     };
 
@@ -910,13 +984,16 @@
       document.getElementById("btnModeClient").classList.toggle("active", !isCoach);
       document.getElementById("coachView").classList.toggle("hidden", !isCoach);
       document.getElementById("clientView").classList.toggle("hidden", isCoach);
-      document.getElementById("clientStickyCta").classList.toggle("hidden", isCoach);
+      document.getElementById("coachDock").classList.toggle("hidden", !isCoach);
+      document.getElementById("clientDock").classList.toggle("hidden", isCoach);
+      document.getElementById("clientBackToCoachBtn").classList.toggle("hidden", Boolean(window.APP.lockClient));
 
       if (isCoach) window.renderCoachView();
       else window.renderClientView();
     };
 
     window.setAppMode = function (mode) {
+      if (window.APP.lockClient && mode === "coach") return;
       window.appMode = mode;
       window.renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -970,6 +1047,7 @@
       c.kcalToday = Math.round(num);
       c.kcalAvg7d = Math.round(((c.kcalAvg7d || num) * 6 + c.kcalToday) / 7);
       window.saveAppState();
+      window.renderClientView();
     };
 
     window.handlePhotoPick = async function (event) {
@@ -1078,7 +1156,7 @@
       window.renderCoachView();
 
       const baseOrigin = window.location.origin === "null" ? "https://demo57.vercel.app" : window.location.origin + window.location.pathname;
-      const url = `${baseOrigin}?c=${encodeURIComponent(window.APP.slug)}&mode=client&client=${encodeURIComponent(name.split(" ")[0])}`;
+      const url = `${baseOrigin}?c=${encodeURIComponent(window.APP.slug)}&mode=client&client=${encodeURIComponent(name.split(" ")[0])}&lock=1`;
       document.getElementById("ncUrlText").textContent = url;
       document.getElementById("ncResultBox").classList.remove("hidden");
       window.showToast(`Added ${name} ✓`);
