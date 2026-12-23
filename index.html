@@ -26,24 +26,25 @@
 
   <style>
     /* ========================================================================
-       1. SAME-HUE DESIGN SYSTEM + 4 FOGGY SEMANTIC ACCENTS (DARK + PAPER)
-       Strict 16px Grid · 3 Radii (20px / 12px / 999px) · >=12px Type Floor
+       1. SAME-HUE DESIGN SYSTEM + 4 FOGGY ACCENTS (DARK ATHLETIC + PAPER)
        ======================================================================== */
     :root, html[data-theme="dark"] {
       --accent: #6D874E;
-      --c-sage: color-mix(in srgb, var(--accent) 82%, #FFFFFF);
+      --c-sage: color-mix(in srgb, var(--accent) 84%, #FFFFFF);
+      --c-success: #4ADE80;
       --c-blue: #60A5FA;
       --c-gold: #F2B84B;
       --c-coral: #F87171;
 
       --bg: color-mix(in srgb, var(--accent) 5%, #0A0C0A);
       --card: color-mix(in srgb, var(--accent) 7%, #121512);
-      --well: color-mix(in srgb, var(--accent) 8%, rgba(255, 255, 255, 0.04));
+      --well: color-mix(in srgb, var(--accent) 8%, rgba(255, 255, 255, 0.045));
       --sticky: color-mix(in srgb, var(--bg) 88%, transparent);
-      --backdrop: color-mix(in srgb, var(--bg) 74%, rgba(0, 0, 0, 0.55));
+      --backdrop: color-mix(in srgb, var(--bg) 74%, rgba(0, 0, 0, 0.58));
 
-      --bd: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.08));
-      --bd-d: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.2));
+      --bd: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.09));
+      --bd-edit: color-mix(in srgb, var(--c-blue) 42%, rgba(255, 255, 255, 0.16));
+      --bd-d: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.22));
       --grid: color-mix(in srgb, var(--accent) 5%, transparent);
 
       --tx: #F4F6F2;
@@ -52,6 +53,7 @@
       --btn-p-bg: color-mix(in srgb, var(--accent) 76%, #1B2711);
       --btn-p-h: color-mix(in srgb, var(--accent) 86%, #1B2711);
       --btn-p-tx: #FFFFFF;
+      --btn-done-bg: #2F7D4A;
 
       --fog-1: 15%;
       --fog-2: 9%;
@@ -67,6 +69,7 @@
     html[data-theme="paper"] {
       --accent: #4B5E35;
       --c-sage: color-mix(in srgb, var(--accent) 92%, #000000);
+      --c-success: #15803D;
       --c-blue: #2563EB;
       --c-gold: #B45309;
       --c-coral: #DC2626;
@@ -77,8 +80,9 @@
       --sticky: color-mix(in srgb, var(--bg) 90%, transparent);
       --backdrop: color-mix(in srgb, #141712 46%, transparent);
 
-      --bd: color-mix(in srgb, var(--accent) 12%, rgba(20, 23, 18, 0.08));
-      --bd-d: color-mix(in srgb, var(--accent) 26%, rgba(20, 23, 18, 0.2));
+      --bd: color-mix(in srgb, var(--accent) 12%, rgba(20, 23, 18, 0.09));
+      --bd-edit: color-mix(in srgb, var(--c-blue) 40%, rgba(20, 23, 18, 0.14));
+      --bd-d: color-mix(in srgb, var(--accent) 26%, rgba(20, 23, 18, 0.22));
       --grid: color-mix(in srgb, var(--accent) 4%, transparent);
 
       --tx: #141712;
@@ -87,6 +91,7 @@
       --btn-p-bg: color-mix(in srgb, var(--accent) 88%, #101808);
       --btn-p-h: color-mix(in srgb, var(--accent) 76%, #000000);
       --btn-p-tx: #FFFFFF;
+      --btn-done-bg: #15803D;
 
       --fog-1: 11%;
       --fog-2: 6%;
@@ -123,14 +128,8 @@
       outline-offset: 2px;
     }
 
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
-    ::view-transition-new(root) {
-      z-index: 9999;
-    }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { z-index: 9999; }
 
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -153,12 +152,10 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ========================================================================
-       2. STRICT 5-STEP TYPOGRAPHY SCALE (Minimum 12px Everywhere)
-       ======================================================================== */
-    .t-disp  { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums slashed-zero; }
-    .t-h1    { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-    .t-h2    { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    /* Typography Scale (Minimum 12px floor) */
+    .t-disp  { font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums slashed-zero; }
+    .t-h1    { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    .t-h2    { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
     .t-label { font-size: 14px; font-weight: 600; color: var(--tx); }
     .t-micro { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
     .sub     { font-size: 12px; font-weight: 500; color: var(--tx2); }
@@ -166,25 +163,25 @@
     .tab     { font-variant-numeric: tabular-nums slashed-zero; }
     .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* Coach Note: Strong Visual Weight + True Hanging Quote Marks */
     .t-quote {
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.5;
-      border-left: 2px solid var(--c-sage);
+      color: var(--tx);
+      border-left: 3px solid var(--c-sage);
       padding-left: 14px;
       text-indent: -0.42em;
       hanging-punctuation: first allow-end last;
     }
 
-    /* ========================================================================
-       3. UNIFIED 16PX ALIGNMENT GRID & FOGGY COLORED CARDS
-       ======================================================================== */
+    /* Header & Shell */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 52px;
+      height: 50px;
       background-color: var(--sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -200,25 +197,24 @@
       justify-content: space-between;
       gap: 12px;
     }
-
     .app-wrap {
       max-width: 640px;
       margin: 0 auto;
-      padding: 16px 16px 104px;
+      padding: 12px 16px 100px;
     }
     .client-wrap {
       max-width: 480px;
       margin: 0 auto;
     }
 
+    /* Foggy Colored Cards */
     .card {
       background-color: var(--card);
       border: 1px solid var(--bd);
-      border-radius: 20px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 14px 16px;
       box-shadow: inset 0 1px 0 var(--hi-edge), 0 8px 22px -6px var(--shadow-tint);
     }
-
     .card-fog {
       --fog: var(--c-sage);
       border: 1px solid color-mix(in srgb, var(--fog) var(--fog-bd), var(--bd));
@@ -235,11 +231,32 @@
     .fog-gold  { --fog: var(--c-gold); }
     .fog-coral { --fog: var(--c-coral); }
 
+    /* Celebratory Gold Streak Bonus Glow */
+    .credit-celebrate {
+      border-color: color-mix(in srgb, var(--c-gold) 58%, var(--bd));
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--c-gold) 36%, var(--hi-edge)),
+        0 10px 26px -8px color-mix(in srgb, var(--c-gold) 28%, var(--shadow-tint));
+    }
+    .bonus-banner {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--c-gold) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c-gold) 34%, transparent);
+      color: var(--c-gold);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
     .inner-well {
       background-color: var(--well);
       border: 1px solid var(--bd);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
     }
 
     .cat-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
@@ -250,12 +267,13 @@
 
     .row        { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .row-inline { display: inline-flex; align-items: center; gap: 6px; }
-    .col        { display: flex; flex-direction: column; gap: 12px; }
-    .g2         { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .col        { display: flex; flex-direction: column; gap: 10px; }
+    .g2         { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .g3         { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .hidden     { display: none !important; }
     .empty-state { text-align: center; padding: 24px 16px; }
 
+    /* Pills & Badges */
     .pill {
       display: inline-flex;
       align-items: center;
@@ -269,17 +287,31 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .pill-sage  { background: color-mix(in srgb, var(--c-sage) 16%, transparent);  color: var(--c-sage);  border: 1px solid color-mix(in srgb, var(--c-sage) 34%, transparent); }
-    .pill-blue  { background: color-mix(in srgb, var(--c-blue) 16%, transparent);  color: var(--c-blue);  border: 1px solid color-mix(in srgb, var(--c-blue) 34%, transparent); }
-    .pill-gold  { background: color-mix(in srgb, var(--c-gold) 16%, transparent);  color: var(--c-gold);  border: 1px solid color-mix(in srgb, var(--c-gold) 34%, transparent); }
-    .pill-coral { background: color-mix(in srgb, var(--c-coral) 16%, transparent); color: var(--c-coral); border: 1px solid color-mix(in srgb, var(--c-coral) 34%, transparent); }
+    .pill-sage  { background: color-mix(in srgb, var(--c-sage) 18%, transparent);  color: var(--c-sage);  border: 1px solid color-mix(in srgb, var(--c-sage) 38%, transparent); }
+    .pill-blue  { background: color-mix(in srgb, var(--c-blue) 18%, transparent);  color: var(--c-blue);  border: 1px solid color-mix(in srgb, var(--c-blue) 38%, transparent); }
+    .pill-gold  { background: color-mix(in srgb, var(--c-gold) 18%, transparent);  color: var(--c-gold);  border: 1px solid color-mix(in srgb, var(--c-gold) 38%, transparent); }
+    .pill-coral { background: color-mix(in srgb, var(--c-coral) 18%, transparent); color: var(--c-coral); border: 1px solid color-mix(in srgb, var(--c-coral) 38%, transparent); }
     .pill-neu   { background: var(--well); color: var(--tx2); border: 1px solid var(--bd); }
 
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-sage  { background: color-mix(in srgb, var(--c-sage) 18%, transparent);  color: var(--c-sage); }
+    .badge-gold  { background: color-mix(in srgb, var(--c-gold) 20%, transparent);  color: var(--c-gold); }
+    .badge-coral { background: color-mix(in srgb, var(--c-coral) 20%, transparent); color: var(--c-coral); }
+
+    /* Buttons & Inputs */
     .btn {
       position: relative;
       overflow: hidden;
-      min-height: 42px;
-      padding: 0 14px;
+      min-height: 40px;
+      padding: 0 13px;
       border-radius: 12px;
       border: 1px solid var(--bd);
       background-color: var(--well);
@@ -297,17 +329,18 @@
       transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-sm { min-height: 36px; padding: 0 11px; font-size: 12px; }
-    .btn-ic { width: 38px; min-height: 38px; padding: 0; border-radius: 12px; }
+    .btn-sm { min-height: 34px; padding: 0 11px; font-size: 12px; }
+    .btn-ic { width: 36px; min-height: 36px; padding: 0; border-radius: 11px; }
     .btn-p {
       background-color: var(--btn-p-bg);
       border-color: transparent;
       color: var(--btn-p-tx);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
     }
     .btn-p:hover { background-color: var(--btn-p-h); }
     .btn-blue { background-color: var(--c-blue); border-color: transparent; color: #FFFFFF; }
 
+    /* Hold-to-Confirm Coral Button */
     .btn-hold-coral {
       border-color: color-mix(in srgb, var(--c-coral) 40%, transparent);
       color: var(--c-coral);
@@ -323,21 +356,18 @@
       transition: transform 150ms ease;
       pointer-events: none;
     }
-    .btn-hold-coral.holding .hold-fill {
-      transform: scaleX(1);
-      transition: transform 650ms linear;
-    }
+    .btn-hold-coral.holding .hold-fill { transform: scaleX(1); transition: transform 650ms linear; }
     .hold-txt { position: relative; z-index: 1; }
 
     .tiny-link { border: none; background: none; font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
 
     .inp {
       width: 100%;
-      min-height: 44px;
+      min-height: 42px;
       background-color: var(--well);
       border: 1px solid var(--bd);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       color: var(--tx);
       font-family: 'Inter', sans-serif;
       font-size: 14px;
@@ -349,26 +379,73 @@
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-coral) 20%, transparent);
     }
 
+    /* Obviously Editable Calorie Input with Pencil Icon + Quick Tap Buttons */
+    .edit-inp-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .edit-inp-wrap .inp {
+      border: 1.5px solid var(--bd-edit);
+      padding-right: 38px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .edit-inp-wrap .inp:focus {
+      border-color: var(--c-blue);
+    }
+    .edit-pencil {
+      position: absolute;
+      right: 12px;
+      color: var(--c-blue);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .quick-cal-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quick-cal-btn {
+      flex: 1;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--c-blue) 32%, var(--bd));
+      background: color-mix(in srgb, var(--c-blue) 12%, var(--well));
+      color: var(--c-blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease, background-color 150ms ease;
+    }
+    .quick-cal-btn:active { transform: scale(0.96); }
+
     /* ========================================================================
-       4. COACH VIEW: MERGED 4-TILE BAR + LONG REPORT BUTTON + CLEAN 2-LINE ROWS
+       2. COACH DASHBOARD (4 Tappable Summary Cards + Filters + Scannable Cards)
        ======================================================================== */
     .triage-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
     .triage-tile {
       --fog: var(--c-sage);
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 14px;
-      border: 1px solid var(--bd);
-      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--fog) 26%, var(--bd));
+      background:
+        radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--fog) 14%, transparent), transparent 72%),
+        var(--card);
       color: var(--tx);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      text-align: center;
+      gap: 3px;
       cursor: pointer;
       box-shadow: inset 0 1px 0 var(--hi-edge);
       transition: transform 130ms ease, border-color 160ms ease, background-color 160ms ease;
@@ -377,21 +454,23 @@
     .tile-sage  { --fog: var(--c-sage); }
     .tile-gold  { --fog: var(--c-gold); }
     .tile-coral { --fog: var(--c-coral); }
-    .triage-tile .triage-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.1; color: var(--fog); }
-    .triage-tile .triage-lbl { font-size: 12px; font-weight: 600; color: var(--tx2); }
+    .tile-blue  { --fog: var(--c-blue); }
+    .triage-tile .triage-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.05; color: var(--fog); }
+    .triage-tile .triage-lbl { font-size: 11px; font-weight: 600; color: var(--tx2); line-height: 1.15; }
     .triage-tile.active {
-      border-color: color-mix(in srgb, var(--fog) 65%, transparent);
+      border-color: color-mix(in srgb, var(--fog) 78%, transparent);
       background:
-        radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--fog) 22%, transparent), transparent 72%),
-        color-mix(in srgb, var(--fog) 8%, var(--card));
+        radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--fog) 26%, transparent), transparent 74%),
+        color-mix(in srgb, var(--fog) 10%, var(--card));
     }
     .triage-tile.active .triage-lbl { color: var(--tx); }
 
+    /* Long Report Launcher Button */
     .report-launch-btn {
       width: 100%;
-      min-height: 60px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      min-height: 56px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       border-radius: 16px;
       border: none;
       background: linear-gradient(135deg, var(--btn-p-bg) 0%, color-mix(in srgb, var(--btn-p-bg) 82%, var(--c-sage)) 100%);
@@ -401,84 +480,140 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -8px color-mix(in srgb, var(--accent) 48%, transparent);
-      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 24px -8px color-mix(in srgb, var(--accent) 46%, transparent);
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .report-launch-btn:active { transform: scale(0.98); }
-    .report-launch-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .report-launch-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .report-play-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
+      font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
     }
     .report-copy { text-align: left; min-width: 0; }
-    .report-launch-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.2; }
-    .report-launch-sub   { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
+    .report-launch-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+    .report-launch-sub   { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.84); margin-top: 2px; }
     .report-launch-arrow { font-size: 18px; font-weight: 700; flex-shrink: 0; }
 
-    .roster-row {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
+    /* Optional Filter Chips */
+    .chips { display: flex; align-items: center; gap: 7px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 2px; }
+    .chip {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx2);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .chip.active.chip-sage  { background: var(--btn-p-bg); border-color: var(--btn-p-bg); color: #FFFFFF; }
+    .chip.active.chip-gold  { background: var(--c-gold);   border-color: var(--c-gold);   color: #141712; }
+    .chip.active.chip-coral { background: var(--c-coral);  border-color: var(--c-coral);  color: #FFFFFF; }
+
+    /* Coach Roster Cards */
+    .roster-card {
+      padding: 13px 14px;
       border-radius: 16px;
       border-left-width: 3px;
-      color: var(--tx);
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      cursor: pointer;
-      transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 9px;
     }
-    .roster-row:active { transform: scale(0.985); }
-    .row-chev { font-size: 18px; color: var(--tx2); line-height: 1; margin-left: 2px; }
-    .roster-subline {
+    .roster-scannable {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .streak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--well);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+    }
+    .streak-chip.high {
+      background: color-mix(in srgb, var(--c-sage) 18%, transparent);
+      border-color: color-mix(in srgb, var(--c-sage) 36%, transparent);
+      color: var(--c-sage);
+    }
+    .time-chip {
+      color: var(--tx2);
+      font-weight: 500;
+    }
+    .roster-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--bd);
       font-size: 12.5px;
       font-weight: 600;
       color: var(--tx2);
     }
-    .meta-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .metric-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .metric-alert {
+      color: var(--c-coral);
+      background: color-mix(in srgb, var(--c-coral) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c-coral) 32%, transparent);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
     .m-dot { width: 6px; height: 6px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-    .meta-sep { opacity: 0.4; }
 
     /* ========================================================================
-       5. CLIENT SIDE CONTROLS (SVG Checkmark Draw + Odometer + Progress Bar)
+       3. CLIENT CHECK-IN CONTROLS (Rewarding Habits + Photo Silhouettes)
        ======================================================================== */
     .habit-pill {
       position: relative;
       overflow: hidden;
-      min-height: 48px;
-      padding: 10px 12px;
+      min-height: 44px;
+      padding: 8px 10px;
       border-radius: 12px;
       border: 1px solid var(--bd);
       background: var(--well);
       color: var(--tx2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-align: left;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 130ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+      transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
     }
-    .habit-pill:active { transform: scale(0.97); }
+    .habit-pill:active { transform: scale(0.95); }
     .habit-pill span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+    /* Stronger rewarding green fill when completed */
     .habit-pill[aria-pressed="true"] {
-      background: color-mix(in srgb, var(--c-sage) 15%, var(--well));
-      border-color: color-mix(in srgb, var(--c-sage) 44%, transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c-sage) 32%, var(--card)), color-mix(in srgb, var(--c-success) 20%, var(--card)));
+      border-color: color-mix(in srgb, var(--c-success) 56%, var(--c-sage));
       color: var(--tx);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px -4px color-mix(in srgb, var(--c-success) 34%, transparent);
     }
+    .habit-pill.just-done {
+      animation: habitBounce 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes habitBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
     .h-chk {
       width: 20px;
       height: 20px;
@@ -489,27 +624,42 @@
       justify-content: center;
       flex-shrink: 0;
       color: #FFFFFF;
-      transition: background-color 180ms ease, border-color 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .habit-pill[aria-pressed="true"] .h-chk {
-      background: var(--btn-p-bg);
-      border: 1.5px solid var(--btn-p-bg);
+      background: var(--btn-done-bg);
+      border: 1.5px solid var(--btn-done-bg);
+      transform: scale(1.06);
     }
     .tick-path {
       stroke-dasharray: 24;
       stroke-dashoffset: 24;
       transition: stroke-dashoffset 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .habit-pill[aria-pressed="true"] .tick-path {
-      stroke-dashoffset: 0;
+    .habit-pill[aria-pressed="true"] .tick-path { stroke-dashoffset: 0; }
+
+    /* Micro-confetti particle burst */
+    .confetti-dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 99;
+      animation: confettiFly 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes confettiFly {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(180deg); }
     }
 
+    /* Weight Stepper */
     .step-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
-      border: 1px solid color-mix(in srgb, var(--c-sage) 36%, transparent);
-      background: color-mix(in srgb, var(--c-sage) 14%, var(--well));
+      border: 1px solid color-mix(in srgb, var(--c-sage) 38%, transparent);
+      background: color-mix(in srgb, var(--c-sage) 16%, var(--well));
       color: var(--c-sage);
       font-family: 'Space Grotesk', sans-serif;
       font-size: 24px;
@@ -517,35 +667,76 @@
       cursor: pointer;
       transition: transform 120ms ease;
     }
-    .step-btn:active { transform: scale(0.94); }
+    .step-btn:active { transform: scale(0.93); }
 
-    .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--well); overflow: hidden; margin-top: 8px; }
+    /* Calorie Bar */
+    .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--well); overflow: hidden; }
     .bar-fill  { height: 100%; border-radius: 999px; background: var(--c-blue); transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .upload-box {
+    /* 3-Silhouette Photo Placeholders (Front / Side / Back) */
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pose-slot {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 5px;
-      padding: 16px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 6px 10px;
+      border-radius: 13px;
       border: 1.5px dashed var(--bd-d);
       background: var(--well);
+      color: var(--tx2);
       cursor: pointer;
+      overflow: hidden;
+      min-height: 112px;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease;
     }
-    .thumb-strip { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
-    .thumb-img   { width: 64px; height: 78px; object-fit: cover; border-radius: 10px; border: 1px solid var(--bd); }
+    .pose-slot:active { transform: scale(0.97); }
+    .pose-slot.filled {
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--c-sage) 50%, transparent);
+      background: color-mix(in srgb, var(--c-sage) 14%, var(--well));
+      color: var(--c-sage);
+    }
+    .pose-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pose-slot-badge {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      color: var(--tx);
+    }
+    .pose-slot.filled .pose-slot-badge {
+      background: var(--btn-done-bg);
+      color: #FFFFFF;
+    }
+
+    .thumb-strip { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+    .thumb-img   { width: 62px; height: 74px; object-fit: cover; border-radius: 10px; border: 1px solid var(--bd); }
 
     @keyframes odoUp   { from { opacity: 0; transform: translateY(10px); }  to { opacity: 1; transform: none; } }
     @keyframes odoDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
     .odo-up   { display: inline-block; animation: odoUp 190ms cubic-bezier(0.22, 1, 0.36, 1); }
     .odo-down { display: inline-block; animation: odoDown 190ms cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes ringPop { 0% { transform: scale(1) rotate(-90deg); } 45% { transform: scale(1.16) rotate(-90deg); } 100% { transform: scale(1) rotate(-90deg); } }
+    @keyframes ringPop { 0% { transform: scale(1) rotate(-90deg); } 45% { transform: scale(1.18) rotate(-90deg); } 100% { transform: scale(1) rotate(-90deg); } }
     .ring-pop { animation: ringPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 
     /* ========================================================================
-       6. FIXED BOTTOM THUMB DOCK (Eased Multi-Stop Scrim + Gliding Pill)
+       4. FIXED BOTTOM THUMB DOCK (Gliding Mode Pill + Success-Shift Client CTA)
        ======================================================================== */
     .bottom-dock {
       position: fixed;
@@ -553,13 +744,12 @@
       right: 0;
       bottom: 0;
       z-index: 45;
-      padding: 18px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 16px 16px calc(12px + env(safe-area-inset-bottom, 0px));
       background: linear-gradient(
         to top,
         var(--bg) 0%,
-        color-mix(in srgb, var(--bg) 94%, transparent) 38%,
-        color-mix(in srgb, var(--bg) 70%, transparent) 66%,
-        color-mix(in srgb, var(--bg) 28%, transparent) 86%,
+        color-mix(in srgb, var(--bg) 94%, transparent) 40%,
+        color-mix(in srgb, var(--bg) 68%, transparent) 70%,
         transparent 100%
       );
       pointer-events: none;
@@ -588,9 +778,7 @@
     }
     .mode-glider {
       position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
+      top: 3px; bottom: 3px; left: 3px;
       width: calc(50% - 3px);
       border-radius: 9px;
       background: var(--btn-p-bg);
@@ -598,18 +786,11 @@
       pointer-events: none;
     }
     .mode-sw button {
-      position: relative;
-      z-index: 1;
-      min-height: 36px;
-      padding: 0 12px;
-      border: none;
-      background: transparent;
-      color: var(--tx2);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: color 180ms ease;
+      position: relative; z-index: 1;
+      min-height: 36px; padding: 0 12px;
+      border: none; background: transparent;
+      color: var(--tx2); font-size: 13px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
     .mode-sw button.active { color: #FFFFFF; }
 
@@ -620,14 +801,14 @@
       min-height: 44px;
       border-radius: 12px;
       border: none;
-      background: color-mix(in srgb, var(--btn-p-bg) 52%, var(--card));
+      background: color-mix(in srgb, var(--btn-p-bg) 50%, var(--card));
       color: #FFFFFF;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 130ms ease;
+      transition: transform 130ms ease, box-shadow 220ms ease;
     }
     .cta-progress-btn:active { transform: scale(0.98); }
     .cta-progress-fill {
@@ -635,13 +816,20 @@
       inset: 0;
       background: var(--btn-p-bg);
       transform-origin: left center;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
       pointer-events: none;
+    }
+    /* Stronger success color shift when 100% habits complete */
+    .cta-progress-btn.all-done {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 24px -4px color-mix(in srgb, var(--c-success) 52%, transparent);
+    }
+    .cta-progress-btn.all-done .cta-progress-fill {
+      background: linear-gradient(135deg, var(--btn-done-bg), #22A055);
     }
     .cta-progress-lbl { position: relative; z-index: 1; }
 
     /* ========================================================================
-       7. STACKED 1-BY-1 FLASH CARD DECK & SHEETS (Group Opacity Fade)
+       5. STACKED 1-BY-1 FLASH CARD DECK & SHEETS
        ======================================================================== */
     .sheet-backdrop {
       position: fixed;
@@ -659,11 +847,7 @@
       pointer-events: none;
       transition: opacity 220ms ease, visibility 220ms ease;
     }
-    .sheet-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+    .sheet-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .sheet {
       width: 100%;
       max-width: 490px;
@@ -713,38 +897,25 @@
     }
 
     .seg-mini {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--well);
-      border: 1px solid var(--bd);
-      padding: 2px;
-      border-radius: 10px;
-      flex-shrink: 0;
+      position: relative; display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--well); border: 1px solid var(--bd);
+      padding: 2px; border-radius: 10px; flex-shrink: 0;
     }
     .seg-glider {
-      position: absolute;
-      top: 2px; bottom: 2px; left: 2px;
-      width: calc(50% - 2px);
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid var(--bd);
-      transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
+      position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px);
+      border-radius: 8px; background: var(--card); border: 1px solid var(--bd);
+      transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none;
     }
     .seg-mini button {
-      position: relative; z-index: 1;
-      min-height: 28px; padding: 0 9px;
-      border: none; background: transparent;
-      color: var(--tx2); font-size: 12px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      position: relative; z-index: 1; min-height: 28px; padding: 0 9px;
+      border: none; background: transparent; color: var(--tx2);
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .seg-mini button.active { color: var(--tx); }
 
     .day-strip { display: flex; gap: 3px; margin-top: 7px; }
     .day-dot {
-      width: 20px; height: 20px; border-radius: 6px;
-      font-size: 11px; font-weight: 700;
+      width: 20px; height: 20px; border-radius: 6px; font-size: 11px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--well); border: 1px solid var(--bd); color: var(--tx2);
     }
@@ -756,49 +927,22 @@
 
     .snippets-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .snippet-chip {
-      flex: 0 0 auto;
-      max-width: 230px;
-      text-align: left;
-      padding: 8px 11px;
-      border-radius: 12px;
-      border: 1px solid var(--bd);
-      background: var(--card);
-      color: var(--tx);
-      font-size: 12px;
-      line-height: 1.3;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: border-color 150ms ease;
+      flex: 0 0 auto; max-width: 230px; text-align: left;
+      padding: 8px 11px; border-radius: 12px; border: 1px solid var(--bd);
+      background: var(--card); color: var(--tx); font-size: 12px;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .snippet-chip:hover { border-color: var(--c-sage); }
 
     .toast-stack {
-      position: fixed;
-      top: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 95;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
     }
     .toast-item {
-      background: var(--card);
-      border: 1px solid var(--bd);
-      color: var(--tx);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
+      background: var(--card); border: 1px solid var(--bd); color: var(--tx);
+      font-size: 12.5px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
       box-shadow: 0 10px 26px var(--shadow-tint);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
       animation: odoDown 200ms cubic-bezier(0.22, 1, 0.36, 1);
       transition: opacity 200ms ease, transform 200ms ease;
     }
@@ -816,7 +960,7 @@
     <!-- Stacked Toast Container -->
     <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
 
-    <!-- Slim 52px Single-Row Header -->
+    <!-- Slim 50px Single-Row Header -->
     <header class="top-header">
       <div class="header-inner">
         <div class="row-inline" style="min-width:0;gap:8px;">
@@ -847,6 +991,9 @@
       </main>
     </div>
 
+    <!-- Hidden Shared Photo File Input (supports Front / Side / Back slot selection) -->
+    <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePhotoPick(event)" />
+
     <!-- FIXED BOTTOM THUMB DOCK -->
     <div class="bottom-dock">
       <div class="dock-inner">
@@ -867,7 +1014,7 @@
           </button>
           <button id="clientSubmitBtn" type="button" class="cta-progress-btn" onclick="window.submitClientCheckIn()">
             <span id="clientSubmitFill" class="cta-progress-fill" style="transform:scaleX(0.5);"></span>
-            <span id="clientSubmitLbl" class="cta-progress-lbl">Send check-in now</span>
+            <span id="clientSubmitLbl" class="cta-progress-lbl">Send check-in</span>
           </button>
         </div>
       </div>
@@ -890,7 +1037,7 @@
         </div>
 
         <form id="newClientForm" class="col" onsubmit="event.preventDefault(); window.createNewClient();">
-          <input id="ncName" class="inp" type="text" placeholder="Client full name (e.g. Ananya Sharma)" required />
+          <input id="ncName" class="inp" type="text" placeholder="Client full name (e.g. Riya Deshpande)" required />
           <div class="g2">
             <input id="ncWeight" class="inp tab" type="number" step="0.1" value="68.5" placeholder="Weight (kg)" required />
             <input id="ncKcal" class="inp tab" type="number" step="10" value="1850" placeholder="Daily kcal" required />
@@ -902,6 +1049,7 @@
             </select>
             <input id="ncDeposit" class="inp tab" type="number" step="50" value="500" placeholder="Deposit (₹)" />
           </div>
+          <input id="ncHabits" class="inp" type="text" value="10,000 steps | Hit kcal | Protein target | 3.5L water | 7.5h sleep | Zero sugar" placeholder="Custom habits separated by |" />
           <button type="submit" class="btn btn-p" style="width:100%;">Create client &amp; generate link</button>
         </form>
 
@@ -919,9 +1067,9 @@
   <!-- 1. Segmented Single Features File -->
   <script src="./features.js"></script>
 
-  <!-- 2. Dynamic Coach Loader (coaches/<slug>.js) + App Controller -->
+  <!-- 2. Dynamic Coach Loader (coaches/<slug>.js -> defaults to coaches/default.js) -->
   <script>
-    window.STORAGE_PREFIX = "coach_portal_v3_";
+    window.STORAGE_PREFIX = "coach_portal_v4_";
 
     window.FALLBACK_COACH_PROFILE = {
       slug: "default",
@@ -946,7 +1094,9 @@
             { id: "sleep", label: "7.5h sleep", done: true },
             { id: "sugar", label: "Zero sugar", done: false }
           ],
-          habitsDone: 5, habitsTotal: 6, photosUploaded: 2, photosExpected: 3, photoUrls: [],
+          habitsDone: 5, habitsTotal: 6, photosUploaded: 2, photosExpected: 3,
+          photoSlots: { front: "uploaded", side: "uploaded", back: null },
+          photoUrls: [], lastPhotoAgo: "6 days ago",
           streakDays: 14, reviewed: false, lastCheckIn: "Today, 9:12 AM",
           deposit: 500, deductions: [], streakBonus: 200,
           coachNote: "Waistline tightened noticeably in the side view—keep protein steady at 145g this week."
@@ -974,6 +1124,38 @@
       }, 2200);
     };
 
+    /* Subtle Micro-Confetti Burst for Habit Completions */
+    function spawnConfetti(originEl, count = 10) {
+      if (!originEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ["#4ADE80", "#7D9B58", "#F2B84B", "#60A5FA"];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "confetti-dot";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 26 + Math.random() * 34;
+        dot.style.left = `${cx}px`;
+        dot.style.top = `${cy}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty("--dx", `${Math.round(Math.cos(angle) * dist)}px`);
+        dot.style.setProperty("--dy", `${Math.round(Math.sin(angle) * dist - 14)}px`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 680);
+      }
+    }
+
+    function poseSilhouetteSvg(pose) {
+      if (pose === "side") {
+        return `<svg width="42" height="54" viewBox="0 0 100 100" fill="currentColor" opacity="0.52"><circle cx="51" cy="18" r="8"/><path d="M43 30 C43 27, 59 28, 60 35 L58 58 L59 92 L47 92 L45 60 L42 44 Z"/></svg>`;
+      }
+      if (pose === "back") {
+        return `<svg width="42" height="54" viewBox="0 0 100 100" fill="currentColor" opacity="0.52"><circle cx="50" cy="18" r="8"/><path d="M32 32 C32 27, 68 27, 68 32 L72 54 L65 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L35 55 L28 54 Z"/></svg>`;
+      }
+      return `<svg width="42" height="54" viewBox="0 0 100 100" fill="currentColor" opacity="0.52"><circle cx="50" cy="18" r="8"/><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z"/></svg>`;
+    }
+
     window.saveAppState = function () {
       if (!window.APP) return;
       try {
@@ -993,9 +1175,10 @@
     window.activeFilter = "all";
     window.appMode = "coach";
     window.lastPhotoInfo = "";
+    window.pendingPhotoPose = "front";
     window.rawBaseProfile = null;
 
-    let stepHoldT = null, stepHoldI = null;
+    let stepHoldT = null, stepHoldI = null, longPressHintShown = false;
 
     window.initPortalApp = function (profile, loadedSlug) {
       window.rawBaseProfile = profile;
@@ -1070,19 +1253,28 @@
       window.renderCoachView();
     };
 
+    /* Tapping an already-active summary card toggles cleanly back to All */
+    window.toggleTriageFilter = function (key) {
+      window.activeFilter = window.activeFilter === key ? "all" : key;
+      window.renderCoachView();
+    };
+
     window.renderCoachView = function () {
       window.TriageQueue.render("triageQueueRoot", window.APP.clients);
       window.FlashCard.renderList("flashCardsRoot", window.APP.clients, window.activeFilter);
     };
 
     function syncClientCta(c) {
+      const btn = document.getElementById("clientSubmitBtn");
       const fill = document.getElementById("clientSubmitFill");
       const lbl = document.getElementById("clientSubmitLbl");
-      if (!fill || !lbl || !c) return;
+      if (!btn || !fill || !lbl || !c) return;
       const ratio = c.habitsTotal ? c.habitsDone / c.habitsTotal : 0;
+      const allDone = c.habitsDone === c.habitsTotal;
       fill.style.transform = `scaleX(${Math.max(0.08, ratio).toFixed(2)})`;
-      lbl.textContent = c.habitsDone === c.habitsTotal
-        ? `Send check-in to ${window.APP.coachName} ✓`
+      btn.classList.toggle("all-done", allDone);
+      lbl.textContent = allDone
+        ? "Send check-in ✓"
         : `Send check-in · ${c.habitsTotal - c.habitsDone} left`;
     }
 
@@ -1095,37 +1287,52 @@
       const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg vs last wk`;
       const missingPhotos = Number(c.photosUploaded) < Number(c.photosExpected);
 
-      const habits = Array.isArray(c.habits) && c.habits.length
-        ? c.habits
-        : [
-            { id: "steps", label: "10,000 steps", done: true },
-            { id: "kcal", label: `${c.kcalTarget} kcal hit`, done: true },
-            { id: "prot", label: "Protein target", done: true },
-            { id: "water", label: "3.5L water", done: false },
-            { id: "sleep", label: "7.5h sleep", done: false },
-            { id: "sugar", label: "Zero sugar", done: false }
-          ];
-      c.habits = habits;
-      c.habitsDone = habits.filter((h) => h.done).length;
-      c.habitsTotal = habits.length;
+      if (!Array.isArray(c.habits) || !c.habits.length) {
+        c.habits = [
+          { id: "steps", label: "10,000 steps", done: true },
+          { id: "kcal", label: `${c.kcalTarget} kcal hit`, done: true },
+          { id: "prot", label: "Protein target", done: true },
+          { id: "water", label: "3.5L water", done: false },
+          { id: "sleep", label: "7.5h sleep", done: false },
+          { id: "sugar", label: "Zero sugar", done: false }
+        ];
+      }
+      c.habitsDone = c.habits.filter((h) => h.done).length;
+      c.habitsTotal = c.habits.length;
+      const leftCount = c.habitsTotal - c.habitsDone;
+
+      if (!c.photoSlots) {
+        c.photoSlots = {
+          front: c.photosUploaded >= 1 ? "uploaded" : null,
+          side: c.photosUploaded >= 2 ? "uploaded" : null,
+          back: c.photosUploaded >= 3 ? "uploaded" : null
+        };
+      }
 
       const circ = 2 * Math.PI * 16;
       const dashOffset = (circ * (1 - c.habitsDone / c.habitsTotal)).toFixed(1);
       const kcalPct = Math.min(100, Math.round((Number(c.kcalToday) / Math.max(1, Number(c.kcalTarget))) * 100));
 
+      const poses = [
+        { key: "front", label: "Front" },
+        { key: "side", label: "Side" },
+        { key: "back", label: "Back" }
+      ];
+
       root.innerHTML = `
-        <div class="col" style="gap:14px;">
+        <div class="col" style="gap:10px;">
+          <!-- Greeting + Streak Pill -->
           <div class="row" style="align-items:flex-start;">
             <div>
               <h1 class="t-h1">Hi, ${esc(c.name.split(" ")[0])}</h1>
-              <p class="sub" style="margin-top:3px;">Week ${c.week} with <strong class="tx-main">${esc(window.APP.coachName)}</strong></p>
+              <p class="sub" style="margin-top:2px;">Week ${c.week} with <strong class="tx-main">${esc(window.APP.coachName)}</strong></p>
             </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-              <span class="pill pill-sage tab">${c.streakDays}-day streak</span>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+              <span class="pill pill-sage tab">🔥 ${c.streakDays}-day streak</span>
               ${
                 window.APP.lockClient
                   ? ""
-                  : `<select class="inp" style="width:auto;min-height:32px;padding:3px 10px;font-size:12px;" onchange="window.switchClient(this.value)">
+                  : `<select class="inp" style="width:auto;min-height:30px;padding:2px 9px;font-size:12px;" onchange="window.switchClient(this.value)">
                       ${window.APP.clients
                         .map((item) => `<option value="${esc(item.id)}" ${item.id === c.id ? "selected" : ""}>${esc(item.name)}</option>`)
                         .join("")}
@@ -1134,26 +1341,31 @@
             </div>
           </div>
 
-          <section class="card card-fog fog-sage col">
+          <!-- 1. DAILY HABITS (Tighter 2-Col + Prominent "X left for 100%" Next to Ring) -->
+          <section class="card card-fog fog-sage col" style="gap:10px;">
             <div class="row">
-              <div>
-                <div class="row-inline">
-                  <span class="cat-dot dot-sage"></span>
-                  <h2 class="t-h2">Daily habits</h2>
-                </div>
-                <p id="cHabitSub" class="sub" style="margin-top:2px;">${c.habitsDone === c.habitsTotal ? "All targets locked in" : `${c.habitsTotal - c.habitsDone} left for 100%`}</p>
+              <div class="row-inline">
+                <span class="cat-dot dot-sage"></span>
+                <h2 class="t-h2">Daily habits</h2>
               </div>
-              <div class="row-inline" style="gap:10px;">
-                <strong class="t-h1 tab" style="color:var(--c-sage);"><span id="cHabitDoneNum">${c.habitsDone}</span>/${c.habitsTotal}</strong>
-                <svg id="cHabitRingSvg" width="40" height="40" viewBox="0 0 40 40" style="transform:rotate(-90deg);">
+              <div class="row-inline" style="gap:9px;">
+                <div style="text-align:right;">
+                  <div class="tab" style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--c-sage);line-height:1.1;">
+                    <span id="cHabitDoneNum">${c.habitsDone}</span>/${c.habitsTotal}
+                  </div>
+                  <div id="cHabitLeftLbl" class="sub" style="font-weight:700;color:${leftCount === 0 ? "var(--c-success)" : "var(--c-gold)"};">
+                    ${leftCount === 0 ? "100% complete ✓" : `${leftCount} left for 100%`}
+                  </div>
+                </div>
+                <svg id="cHabitRingSvg" width="40" height="40" viewBox="0 0 40 40" style="transform:rotate(-90deg);flex-shrink:0;">
                   <circle cx="20" cy="20" r="16" fill="none" stroke="var(--bd)" stroke-width="4"/>
-                  <circle id="cHabitRingArc" cx="20" cy="20" r="16" fill="none" stroke="var(--c-sage)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 260ms cubic-bezier(0.22,1,0.36,1);"/>
+                  <circle id="cHabitRingArc" cx="20" cy="20" r="16" fill="none" stroke="${leftCount === 0 ? "var(--c-success)" : "var(--c-sage)"}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 260ms cubic-bezier(0.22,1,0.36,1), stroke 220ms ease;"/>
                 </svg>
               </div>
             </div>
 
             <div class="g2">
-              ${habits
+              ${c.habits
                 .map(
                   (h, idx) => `
                 <button type="button" class="habit-pill" data-habit-idx="${idx}" aria-pressed="${h.done}" onclick="window.toggleHabit(${idx}, this)">
@@ -1169,7 +1381,8 @@
             </div>
           </section>
 
-          <section class="card card-fog fog-sage col">
+          <!-- 2. CURRENT WEIGHT (Last Week Context + Persistent Long-Press Label) -->
+          <section class="card card-fog fog-sage col" style="gap:8px;">
             <div class="row">
               <div class="row-inline">
                 <span class="cat-dot dot-sage"></span>
@@ -1178,18 +1391,24 @@
               <span id="cWeightDeltaPill" class="pill ${delta <= 0 ? "pill-sage" : "pill-coral"} tab">${deltaStr}</span>
             </div>
 
-            <div class="row" style="padding:4px 0;">
+            <div class="row" style="padding:2px 0;">
               <button id="btnStepMinus" type="button" class="step-btn" aria-label="Decrease weight by 0.1 kg">−</button>
               <div style="text-align:center;">
-                <span id="cWeightHero" class="t-disp">${Number(c.weightNow).toFixed(1)}</span>
-                <span class="sub" style="font-size:15px;font-weight:600;"> kg</span>
-                <div class="sub" style="margin-top:4px;">Hold − / + to step quickly</div>
+                <div>
+                  <span id="cWeightHero" class="t-disp">${Number(c.weightNow).toFixed(1)}</span>
+                  <span class="sub" style="font-size:15px;font-weight:600;"> kg</span>
+                </div>
+                <div class="sub tab" style="margin-top:3px;font-weight:600;color:var(--tx);">
+                  Last week: ${Number(c.weightPrev).toFixed(1)} kg
+                </div>
+                <div class="sub" style="margin-top:2px;">Hold − / + to step quickly</div>
               </div>
               <button id="btnStepPlus" type="button" class="step-btn" aria-label="Increase weight by 0.1 kg">+</button>
             </div>
           </section>
 
-          <section class="card card-fog fog-blue col" style="gap:10px;">
+          <!-- 3. TODAY'S CALORIES (Pencil Editable Cue + Quick-Tap Buttons + Fill Bar) -->
+          <section class="card card-fog fog-blue col" style="gap:8px;">
             <div class="row">
               <div class="row-inline">
                 <span class="cat-dot dot-blue"></span>
@@ -1197,52 +1416,75 @@
               </div>
               <span id="cKcalPctPill" class="pill pill-blue tab">${kcalPct}% of ${Number(c.kcalTarget).toLocaleString()}</span>
             </div>
-            <input
-              id="clientKcalInput"
-              class="inp tab"
-              type="number"
-              step="10"
-              min="500"
-              max="6000"
-              value="${Number(c.kcalToday)}"
-              oninput="window.updateClientKcal(this)"
-              placeholder="Enter today's calories (kcal)"
-            />
+
+            <div class="edit-inp-wrap">
+              <input
+                id="clientKcalInput"
+                class="inp tab"
+                type="number"
+                step="10"
+                min="500"
+                max="6000"
+                value="${Number(c.kcalToday)}"
+                oninput="window.updateClientKcal(this)"
+                placeholder="Enter today's calories"
+              />
+              <span class="edit-pencil" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+            </div>
+
             <div id="cKcalErr" class="sub hidden" style="color:var(--c-coral);">Enter a value between 500 and 6,000 kcal.</div>
             <div class="bar-track"><div id="cKcalBarFill" class="bar-fill" style="width:${kcalPct}%;"></div></div>
+
+            <div class="quick-cal-row">
+              <button type="button" class="quick-cal-btn tab" onclick="window.quickSetKcal(${Number(c.kcalTarget)})">
+                Hit target (${Number(c.kcalTarget).toLocaleString()})
+              </button>
+              <button type="button" class="quick-cal-btn tab" onclick="window.quickSetKcal(${Math.max(500, Number(c.kcalTarget) - 100)})">
+                Log 100 under (${Math.max(500, Number(c.kcalTarget) - 100).toLocaleString()})
+              </button>
+            </div>
           </section>
 
-          <section class="card card-fog ${missingPhotos ? "fog-coral" : "fog-sage"} col">
+          <!-- 4. PROGRESS PHOTOS (3 Silhouette Placeholders + Last Photo Timestamp) -->
+          <section class="card card-fog ${missingPhotos ? "fog-coral" : "fog-sage"} col" style="gap:9px;">
             <div class="row">
-              <div class="row-inline">
-                <span class="cat-dot ${missingPhotos ? "dot-coral" : "dot-sage"}"></span>
-                <h2 class="t-h2">Progress photos</h2>
+              <div>
+                <div class="row-inline">
+                  <span class="cat-dot ${missingPhotos ? "dot-coral" : "dot-sage"}"></span>
+                  <h2 class="t-h2">Progress photos</h2>
+                </div>
+                <div class="sub" style="margin-top:2px;">Last photo: ${esc(c.lastPhotoAgo || "Not uploaded yet")} · Auto-compressed</div>
               </div>
               <span class="pill ${missingPhotos ? "pill-coral" : "pill-sage"} tab">${c.photosUploaded}/${c.photosExpected}</span>
             </div>
 
-            <label class="upload-box" for="clientPhotoInput">
-              <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePhotoPick(event)" />
-              <strong style="font-size:14px;">Tap to upload front / side / back photo</strong>
-              <span class="sub">Auto-compressed to ~150 KB · optional</span>
-              ${window.lastPhotoInfo ? `<span class="pill pill-sage" style="margin-top:4px;">${esc(window.lastPhotoInfo)}</span>` : ""}
-            </label>
-
-            ${
-              Array.isArray(c.photoUrls) && c.photoUrls.length
-                ? `<div class="thumb-strip">
-                    ${c.photoUrls.map((u) => `<img src="${esc(u)}" alt="Uploaded progress" class="thumb-img" />`).join("")}
-                   </div>`
-                : ""
-            }
+            <div class="pose-grid">
+              ${poses
+                .map((p) => {
+                  const slotVal = c.photoSlots[p.key];
+                  const hasDataImg = typeof slotVal === "string" && slotVal.startsWith("data:image");
+                  const isFilled = Boolean(slotVal);
+                  return `
+                    <button type="button" class="pose-slot ${isFilled ? "filled" : ""}" onclick="window.triggerPoseUpload('${p.key}')">
+                      ${hasDataImg ? `<img src="${esc(slotVal)}" alt="${p.label} pose" />` : poseSilhouetteSvg(p.key)}
+                      <span class="pose-slot-badge">${p.label}${isFilled ? " ✓" : " +"}</span>
+                    </button>`;
+                })
+                .join("")}
+            </div>
+            ${window.lastPhotoInfo ? `<div class="sub" style="text-align:center;color:var(--c-sage);font-weight:600;">${esc(window.lastPhotoInfo)}</div>` : ""}
           </section>
 
+          <!-- 5. MONEY / MONTH 2 CREDIT LEDGER (Right After Photos, Celebratory Bonus) -->
           ${window.DepositLedger.renderClientLedger(c)}
 
+          <!-- 6. Coach Note (Strong Visual Weight) -->
           ${
             c.coachNote
               ? `<section class="card col" style="gap:6px;">
-                  <span class="sub">Latest note from ${esc(window.APP.coachName)}</span>
+                  <span class="sub" style="font-weight:600;">Latest note from ${esc(window.APP.coachName)}</span>
                   <blockquote class="t-quote">“${esc(c.coachNote)}”</blockquote>
                  </section>`
               : ""
@@ -1279,7 +1521,16 @@
         if (navigator.vibrate) navigator.vibrate(7);
       };
       const stop = () => { clearTimeout(stepHoldT); clearInterval(stepHoldI); };
-      btn.onpointerdown = () => { stepOnce(); stepHoldT = setTimeout(() => { stepHoldI = setInterval(stepOnce, 90); }, 340); };
+      btn.onpointerdown = () => {
+        stepOnce();
+        stepHoldT = setTimeout(() => {
+          if (!longPressHintShown) {
+            longPressHintShown = true;
+            window.showToast("Fast-stepping weight...", "sage");
+          }
+          stepHoldI = setInterval(stepOnce, 90);
+        }, 340);
+      };
       btn.onpointerup = btn.onpointerleave = btn.onpointercancel = stop;
     }
 
@@ -1289,9 +1540,18 @@
       const prevDone = c.habitsDone;
       c.habits[idx].done = !c.habits[idx].done;
       c.habitsDone = c.habits.filter((h) => h.done).length;
+      const leftCount = c.habitsTotal - c.habitsDone;
       window.saveAppState();
 
-      if (btnEl) btnEl.setAttribute("aria-pressed", String(c.habits[idx].done));
+      if (btnEl) {
+        btnEl.setAttribute("aria-pressed", String(c.habits[idx].done));
+        if (c.habits[idx].done) {
+          btnEl.classList.remove("just-done");
+          void btnEl.offsetWidth;
+          btnEl.classList.add("just-done");
+          spawnConfetti(btnEl, leftCount === 0 ? 18 : 7);
+        }
+      }
 
       const numEl = document.getElementById("cHabitDoneNum");
       if (numEl) {
@@ -1301,20 +1561,20 @@
         numEl.classList.add(c.habitsDone > prevDone ? "odo-up" : "odo-down");
       }
 
-      const subEl = document.getElementById("cHabitSub");
-      if (subEl) {
-        subEl.textContent = c.habitsDone === c.habitsTotal
-          ? "All targets locked in"
-          : `${c.habitsTotal - c.habitsDone} left for 100%`;
+      const leftEl = document.getElementById("cHabitLeftLbl");
+      if (leftEl) {
+        leftEl.textContent = leftCount === 0 ? "100% complete ✓" : `${leftCount} left for 100%`;
+        leftEl.style.color = leftCount === 0 ? "var(--c-success)" : "var(--c-gold)";
       }
 
       const arc = document.getElementById("cHabitRingArc");
       if (arc) {
         const circ = 2 * Math.PI * 16;
         arc.style.strokeDashoffset = (circ * (1 - c.habitsDone / c.habitsTotal)).toFixed(1);
+        arc.setAttribute("stroke", leftCount === 0 ? "var(--c-success)" : "var(--c-sage)");
       }
 
-      if (c.habitsDone === c.habitsTotal && prevDone < c.habitsTotal) {
+      if (leftCount === 0 && prevDone < c.habitsTotal) {
         const ring = document.getElementById("cHabitRingSvg");
         if (ring) {
           ring.classList.remove("ring-pop");
@@ -1322,7 +1582,7 @@
           ring.classList.add("ring-pop");
         }
         if (navigator.vibrate) navigator.vibrate([14, 42, 22]);
-        window.showToast("All 6 habits completed!", "sage");
+        window.showToast("100% habits hit today!", "sage");
       } else if (navigator.vibrate) {
         navigator.vibrate(9);
       }
@@ -1350,6 +1610,44 @@
       const bar = document.getElementById("cKcalBarFill");
       if (pill) pill.textContent = `${pct}% of ${Number(c.kcalTarget).toLocaleString()}`;
       if (bar) bar.style.width = `${pct}%`;
+    };
+
+    window.quickSetKcal = function (kcalValue) {
+      const inp = document.getElementById("clientKcalInput");
+      if (!inp) return;
+      inp.value = kcalValue;
+      window.updateClientKcal(inp);
+      if (navigator.vibrate) navigator.vibrate(9);
+      window.showToast(`Calories set to ${Number(kcalValue).toLocaleString()} kcal`, "blue");
+    };
+
+    window.triggerPoseUpload = function (poseKey) {
+      window.pendingPhotoPose = poseKey || "front";
+      const input = document.getElementById("clientPhotoInput");
+      if (input) input.click();
+    };
+
+    window.handlePhotoPick = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      const c = getActiveClient();
+      if (!file || !c) return;
+      try {
+        window.showToast("Compressing photo...", "blue");
+        const { dataUrl, sizeKB } = await window.ImageCompress.compress(file, 1080, 0.75);
+        c.photoSlots = c.photoSlots || { front: null, side: null, back: null };
+        c.photoSlots[window.pendingPhotoPose] = dataUrl;
+        c.photoUrls = Object.values(c.photoSlots).filter((v) => typeof v === "string" && v.startsWith("data:image"));
+        c.photosUploaded = Object.values(c.photoSlots).filter(Boolean).length;
+        c.lastPhotoAgo = "Just now";
+        window.lastPhotoInfo = `${window.pendingPhotoPose[0].toUpperCase() + window.pendingPhotoPose.slice(1)} pose compressed to ${sizeKB} KB ✓`;
+        window.saveAppState();
+        window.renderClientView();
+        window.showToast(`Photo saved (${sizeKB} KB) ✓`, "sage");
+      } catch (err) {
+        window.showToast(err.message || "Could not process image", "coral");
+      } finally {
+        event.target.value = "";
+      }
     };
 
     window.renderApp = function () {
@@ -1415,28 +1713,6 @@
       window.renderClientView();
     };
 
-    window.handlePhotoPick = async function (event) {
-      const file = event.target.files && event.target.files[0];
-      const c = getActiveClient();
-      if (!file || !c) return;
-      try {
-        window.showToast("Compressing photo...", "blue");
-        const { dataUrl, sizeKB } = await window.ImageCompress.compress(file, 1080, 0.75);
-        c.photoUrls = c.photoUrls || [];
-        c.photoUrls.unshift(dataUrl);
-        if (c.photoUrls.length > 3) c.photoUrls = c.photoUrls.slice(0, 3);
-        c.photosUploaded = Math.min(c.photosExpected, Number(c.photosUploaded || 0) + 1);
-        window.lastPhotoInfo = `Compressed to ${sizeKB} KB ✓`;
-        window.saveAppState();
-        window.renderClientView();
-        window.showToast(`Photo compressed to ${sizeKB} KB ✓`, "sage");
-      } catch (err) {
-        window.showToast(err.message || "Could not process image", "coral");
-      } finally {
-        event.target.value = "";
-      }
-    };
-
     window.submitClientCheckIn = function () {
       const c = getActiveClient();
       if (!c) return;
@@ -1462,7 +1738,8 @@
         c.lastCheckIn = "Just now";
         window.saveAppState();
 
-        if (lbl) lbl.textContent = `Sent to ${window.APP.coachName} ✓`;
+        if (lbl) lbl.textContent = "Sent ✓";
+        if (btn) spawnConfetti(btn, 16);
         if (navigator.vibrate) navigator.vibrate([16, 40, 24]);
 
         window.renderClientView();
@@ -1470,7 +1747,7 @@
         document.getElementById("recapCardRoot").scrollIntoView({ behavior: "smooth", block: "center" });
         window.showToast(`Check-in sent to ${window.APP.coachName} ✓`, "sage");
         if (btn) btn.disabled = false;
-      }, 360);
+      }, 340);
     };
 
     window.openNewClientSheet = function () {
@@ -1491,6 +1768,14 @@
       const kcal = parseInt(document.getElementById("ncKcal").value, 10) || 1850;
       const cadence = document.getElementById("ncCadence").value;
       const deposit = parseInt(document.getElementById("ncDeposit").value, 10) || 500;
+      const rawHabits = (document.getElementById("ncHabits").value || "")
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const habits = (rawHabits.length ? rawHabits : ["10,000 steps", `${kcal} kcal hit`, "Protein target", "3.5L water", "7.5h sleep", "Zero sugar"])
+        .map((label, idx) => ({ id: `h_${idx}`, label, done: idx === 0 }));
 
       const newClient = {
         id: "c_" + Date.now(),
@@ -1506,19 +1791,14 @@
         weightPrev: w,
         weightNow: w,
         weightGoal: +(w - 5).toFixed(1),
-        habits: [
-          { id: "steps", label: "10,000 steps", done: true },
-          { id: "kcal", label: `${kcal} kcal hit`, done: false },
-          { id: "prot", label: "Protein target", done: false },
-          { id: "water", label: "3.5L water", done: false },
-          { id: "sleep", label: "7.5h sleep", done: false },
-          { id: "sugar", label: "Zero sugar", done: false }
-        ],
+        habits,
         habitsDone: 1,
-        habitsTotal: 6,
+        habitsTotal: habits.length,
         photosUploaded: 0,
         photosExpected: 3,
+        photoSlots: { front: null, side: null, back: null },
         photoUrls: [],
+        lastPhotoAgo: "Not uploaded yet",
         streakDays: 1,
         reviewed: false,
         lastCheckIn: "Invited just now",
@@ -1549,7 +1829,7 @@
       window.showToast("Copied client link ✓", "sage");
     };
 
-    /* Boot: dynamically load coaches/<slug>.js based on URL ?c=<slug> */
+    /* Boot: dynamically load coaches/<slug>.js (defaults cleanly to coaches/default.js) */
     (function loadCoachScript() {
       const params = new URLSearchParams(window.location.search);
       const raw = (params.get("c") || params.get("coach") || "default").toLowerCase().trim();
@@ -1572,7 +1852,6 @@
           if (!isFallback && name !== "default") {
             inject("default", true);
           } else {
-            console.warn(`[Portal] Could not load ./coaches/${name}.js — using built-in fallback.`);
             window.initPortalApp(window.FALLBACK_COACH_PROFILE, "default");
           }
         };
