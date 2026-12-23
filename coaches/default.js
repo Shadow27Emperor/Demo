@@ -7,7 +7,7 @@
 window.COACH_PROFILE = {
   slug: "default",
   brand: "Coach Studio",
-  coachName: "Coach Kabir",
+  coachName: "Coach",
   accent: "#6D874E",
   theme: "dark",
   defaultCadence: "weekly",
@@ -16,7 +16,7 @@ window.COACH_PROFILE = {
   clients: [
     {
       id: "c1",
-      name: "Rahul Verma",
+      name: "DEMO 1",
       week: 4,
       cadence: "weekly",
       kcalTarget: 2100,
@@ -53,7 +53,7 @@ window.COACH_PROFILE = {
     },
     {
       id: "c2",
-      name: "Meera Nair",
+      name: "DEMO 2",
       week: 3,
       cadence: "daily",
       kcalTarget: 1750,
@@ -90,7 +90,7 @@ window.COACH_PROFILE = {
     },
     {
       id: "c3",
-      name: "Devansh Rao",
+      name: "DEMO 3",
       week: 6,
       cadence: "weekly",
       kcalTarget: 2750,
@@ -127,7 +127,7 @@ window.COACH_PROFILE = {
     },
     {
       id: "c4",
-      name: "Ananya Kapoor",
+      name: "DEMO 4",
       week: 2,
       cadence: "daily",
       kcalTarget: 1650,
