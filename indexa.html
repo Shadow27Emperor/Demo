@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Studio · Client Check-In Portal</title>
+  <meta name="description" content="Mobile weekly check-in, calorie logging, progress photos, and 1-by-1 coach reports." />
+  <meta name="theme-color" content="#11140F" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Client Check-In &amp; Coach Dashboard" />
+  <meta property="og:description" content="Log daily habits, calories, weight, and progress photos in 30 seconds." />
+  <meta property="og:image" content="https://demo57.vercel.app/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Client Check-In &amp; Coach Dashboard" />
+  <meta name="twitter:description" content="Log daily habits, calories, weight, and progress photos in 30 seconds." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B6B2E'/%3E%3Cpath d='M20 33l8 8 16-18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       1. DISCIPLINED DESIGN SYSTEM (ALL 8 UI FIXES)
+       - Neutral card surfaces (#1E241A dark / #FFFFFF paper) — NEVER tinted
+       - One primary brand accent for interactive controls only
+       - Status colors ONLY in 8px chips or 4px left card border
+       - Strict radius system: chips 8px · buttons/inputs 12px · cards 16px
+       - Strict 8px spacing grid: 16px card padding · 12px section gap
+       - WCAG AA contrast: >=72% white opacity secondary text on dark
+       ======================================================================== */
+    :root, html[data-theme="dark"] {
+      --accent: #5C7F3B;
+      --btn-primary: color-mix(in srgb, var(--accent) 82%, #1A290D);
+      --btn-primary-hover: color-mix(in srgb, var(--accent) 92%, #1A290D);
+
+      /* Neutral Surfaces — Boring by Design */
+      --bg: #11140F;
+      --card: #1E241A;
+      --well: #151A12;
+      --header-bg: rgba(17, 20, 15, 0.94);
+      --backdrop: rgba(8, 10, 7, 0.72);
+
+      /* Borders & Dividers */
+      --bd: rgba(255, 255, 255, 0.10);
+      --bd-strong: rgba(255, 255, 255, 0.22);
+
+      /* High-Contrast Typography (100% primary / 72% secondary) */
+      --tx: #FFFFFF;
+      --tx-muted: rgba(255, 255, 255, 0.72);
+
+      /* Semantic Status Colors (Chips & 4px Left Borders ONLY) */
+      --ok-tx: #86EFAC;
+      --ok-bg: rgba(74, 222, 128, 0.15);
+      --ok-bd: #4ADE80;
+
+      --warn-tx: #FCD34D;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-bd: #F59E0B;
+
+      --danger-tx: #FCA5A5;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-bd: #EF4444;
+
+      /* Strict Radius Tokens */
+      --r-chip: 8px;
+      --r-btn: 12px;
+      --r-card: 16px;
+    }
+
+    html[data-theme="paper"] {
+      --accent: #4B6B2E;
+      --btn-primary: color-mix(in srgb, var(--accent) 90%, #101A08);
+      --btn-primary-hover: color-mix(in srgb, var(--accent) 78%, #000000);
+
+      --bg: #F6F6F3;
+      --card: #FFFFFF;
+      --well: #EFEFEA;
+      --header-bg: rgba(246, 246, 243, 0.94);
+      --backdrop: rgba(17, 20, 15, 0.48);
+
+      --bd: rgba(20, 23, 18, 0.10);
+      --bd-strong: rgba(20, 23, 18, 0.24);
+
+      --tx: #121510;
+      --tx-muted: #494F45;
+
+      --ok-tx: #166534;
+      --ok-bg: #DCFCE7;
+      --ok-bd: #16A34A;
+
+      --warn-tx: #92400E;
+      --warn-bg: #FEF3C7;
+      --warn-bd: #D97706;
+
+      --danger-tx: #991B1B;
+      --danger-bg: #FEE2E2;
+      --danger-bd: #DC2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: var(--bg);
+      color: var(--tx);
+      font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* ========================================================================
+       2. TYPOGRAPHY HIERARCHY BY SIZE & WEIGHT (NOT BY COLOR)
+       ======================================================================== */
+    .t-disp       { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums slashed-zero; }
+    .client-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--tx); }
+    .t-h2         { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--tx); }
+    .t-label      { font-size: 14px; font-weight: 600; color: var(--tx); }
+    .stat-val     { font-size: 16px; font-weight: 600; color: var(--tx); line-height: 1.2; }
+    .stat-unit    { font-size: 12px; font-weight: 400; color: var(--tx-muted); }
+    .meta-text    { font-size: 12px; font-weight: 400; color: var(--tx-muted); }
+    .tx-primary   { color: var(--tx); }
+    .tx-ok        { color: var(--ok-tx); }
+    .tx-warn      { color: var(--warn-tx); }
+    .tx-danger    { color: var(--danger-tx); }
+    .tab          { font-variant-numeric: tabular-nums slashed-zero; }
+    .truncate     { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .t-quote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--tx);
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      text-indent: -0.4em;
+      hanging-punctuation: first allow-end last;
+    }
+
+    /* ========================================================================
+       3. LAYOUT SHELL & 8PX GRID DISCIPLINE (Fix 7 & Fix 8: padding-bottom >= 96px)
+       ======================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bd);
+      padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 640px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 16px 112px; /* Fix 8: >= 96px clearance for fixed bottom dock */
+    }
+    .client-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Neutral Solid Card Surface (16px radius, 16px padding, NEVER tinted) */
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-card);
+      padding: 16px;
+    }
+    .compact-card {
+      padding: 12px 16px;
+    }
+
+    /* Status 4px Left Border Accents ONLY */
+    .border-ok     { border-left: 4px solid var(--ok-bd); }
+    .border-warn   { border-left: 4px solid var(--warn-bd); }
+    .border-danger { border-left: 4px solid var(--danger-bd); }
+
+    .well {
+      background-color: var(--well);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-btn);
+      padding: 10px 12px;
+    }
+
+    .row        { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .row-inline { display: inline-flex; align-items: center; gap: 8px; }
+    .col        { display: flex; flex-direction: column; gap: 12px; }
+    .g2         { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .hidden     { display: none !important; }
+    .empty-state { text-align: center; padding: 24px 16px; }
+
+    /* ========================================================================
+       4. STATUS CHIPS (8px Radius — Fix 3)
+       ======================================================================== */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: var(--r-chip);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip-ok      { background: var(--ok-bg);     color: var(--ok-tx); }
+    .chip-warn    { background: var(--warn-bg);   color: var(--warn-tx); }
+    .chip-danger  { background: var(--danger-bg); color: var(--danger-tx); }
+    .chip-neutral { background: var(--well);      color: var(--tx-muted); border: 1px solid var(--bd); }
+
+    /* ========================================================================
+       5. BUTTON LANGUAGE (Fix 3: 12px Radius · Fix 5: Primary vs Ghost vs Text)
+       ======================================================================== */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--r-btn);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .btn-ic { width: 36px; min-height: 36px; padding: 0; border-radius: var(--r-btn); }
+
+    /* Primary Filled Button (Max ONE per card/screen) */
+    .btn-primary {
+      background-color: var(--btn-primary);
+      border: 1px solid transparent;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); }
+
+    /* Ghost Button (Secondary actions) */
+    .btn-ghost {
+      background-color: transparent;
+      border: 1px solid var(--bd-strong);
+      color: var(--tx);
+    }
+    .btn-ghost:hover { background-color: var(--well); }
+
+    /* Text Button (Tertiary actions) */
+    .btn-text {
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: var(--tx-muted);
+      padding: 0 8px;
+    }
+    .btn-text:hover { color: var(--tx); background-color: var(--well); }
+
+    .btn-inline-link {
+      border: none;
+      background: transparent;
+      color: var(--ok-tx);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+
+    /* Hold-to-Confirm Ghost Danger Button */
+    .btn-hold-danger {
+      border-color: var(--danger-bd);
+      color: var(--danger-tx);
+      user-select: none;
+    }
+    .hold-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--danger-bg);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 150ms ease;
+      pointer-events: none;
+    }
+    .btn-hold-danger.holding .hold-fill { transform: scaleX(1); transition: transform 650ms linear; }
+    .hold-txt { position: relative; z-index: 1; }
+
+    /* Inputs (12px Radius) */
+    .inp {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--well);
+      border: 1px solid var(--bd-strong);
+      border-radius: var(--r-btn);
+      padding: 10px 12px;
+      color: var(--tx);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .inp:focus { border-color: var(--accent); outline: none; }
+    .inp.inp-error { border-color: var(--danger-bd); }
+
+    .edit-inp-wrap { position: relative; display: flex; align-items: center; }
+    .edit-inp-wrap .inp { padding-right: 40px; font-size: 16px; font-weight: 600; }
+    .edit-pencil { position: absolute; right: 12px; color: var(--tx-muted); pointer-events: none; display: flex; }
+
+    /* ========================================================================
+       6. COACH DASHBOARD (Neutral Tiles + Fixed 4-Column Stats Grid)
+       ======================================================================== */
+    .triage-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .triage-tile {
+      padding: 12px 6px;
+      border-radius: var(--r-card);
+      border: 1px solid var(--bd);
+      background-color: var(--card);
+      color: var(--tx);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 150ms ease, transform 120ms ease;
+    }
+    .triage-tile:active { transform: scale(0.97); }
+    .triage-tile.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .triage-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1; }
+    .triage-lbl { font-size: 12px; font-weight: 400; color: var(--tx-muted); line-height: 1.2; }
+    .tone-neutral { color: var(--tx); }
+    .tone-warn    { color: var(--warn-tx); }
+    .tone-danger  { color: var(--danger-tx); }
+
+    .report-cta {
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    /* Filter Chips (8px Radius) */
+    .chips { display: flex; align-items: center; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
+    .chip {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--r-chip);
+      border: 1px solid var(--bd);
+      background-color: transparent;
+      color: var(--tx-muted);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+    .chip.active {
+      background-color: var(--card);
+      border-color: var(--accent);
+      color: var(--tx);
+      font-weight: 600;
+    }
+
+    /* Coach Client Roster Card */
+    .roster-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Fix 2 & Fix 7: Fixed 4-Column One-Line Stats Row with Vertical Dividers */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--bd);
+    }
+    .stat-cell {
+      font-size: clamp(13.5px, 3.7vw, 16px);
+      font-weight: 600;
+      color: var(--tx);
+      white-space: nowrap;
+      padding-right: 10px;
+      margin-right: 10px;
+      border-right: 1px solid var(--bd);
+    }
+    .stat-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+      margin-right: 0;
+    }
+    .stat-money {
+      text-align: right;
+      color: var(--tx); /* Neutral primary text — no glowing yellow */
+    }
+
+    /* ========================================================================
+       7. CLIENT SIDE CONTROLS (Clean Neutral Cards + Interactive Accent Only)
+       ======================================================================== */
+    .habit-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--bd);
+      background-color: var(--well);
+      color: var(--tx-muted);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+    .habit-pill span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    .habit-pill[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: color-mix(in srgb, var(--accent) 16%, var(--well));
+      color: var(--tx);
+      font-weight: 600;
+    }
+    .h-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1.5px solid var(--bd-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .habit-pill[aria-pressed="true"] .h-chk {
+      background-color: var(--btn-primary);
+      border-color: var(--btn-primary);
+    }
+    .tick-path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 180ms ease; }
+    .habit-pill[aria-pressed="true"] .tick-path { stroke-dashoffset: 0; }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--bd-strong);
+      background-color: transparent;
+      color: var(--tx);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-btn:active { background-color: var(--well); transform: scale(0.95); }
+
+    .bar-track { width: 100%; height: 6px; border-radius: 99px; background-color: var(--well); overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 99px; background-color: var(--accent); transition: width 220ms ease; }
+
+    /* 3 Pose Slots (Front / Side / Back) */
+    .pose-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pose-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: var(--r-btn);
+      border: 1px dashed var(--bd-strong);
+      background-color: var(--well);
+      color: var(--tx-muted);
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 104px;
+    }
+    .pose-slot.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--tx);
+    }
+    .pose-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pose-slot-lbl {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--r-chip);
+      background-color: var(--card);
+      color: var(--tx);
+    }
+    .pose-slot.filled .pose-slot-lbl { background-color: var(--btn-primary); color: #FFFFFF; }
+
+    .thumb-strip { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+    .thumb-img   { width: 60px; height: 72px; object-fit: cover; border-radius: var(--r-chip); border: 1px solid var(--bd); }
+
+    /* ========================================================================
+       8. FIXED BOTTOM DOCK & SHEETS (Fix 8: Never Overlaps Scrollable Content)
+       ======================================================================== */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--bd);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .dock-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .mode-sw {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--well);
+      border: 1px solid var(--bd);
+      padding: 3px;
+      border-radius: var(--r-btn);
+      min-width: 152px;
+      flex-shrink: 0;
+    }
+    .mode-sw button {
+      min-height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--tx-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-sw button.active {
+      background-color: var(--card);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+    }
+
+    /* Bottom Sheet Modal (Flex layout: Fixed Header + Scrollable Body + Pinned Footer) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--backdrop);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+    .sheet-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88svh;
+      background-color: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-card) var(--r-card) 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-backdrop.open .sheet { transform: translateY(0); }
+    @media (min-width: 640px) {
+      .sheet-backdrop { align-items: center; padding: 16px; }
+      .sheet { border-radius: var(--r-card); }
+    }
+    .sheet-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--bd);
+      background-color: var(--bg);
+      flex-shrink: 0;
+    }
+    .sheet-scroll {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .sheet-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--bd);
+      background-color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .deck-slide { animation: slideIn 180ms ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+    .seg-mini {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--well);
+      border: 1px solid var(--bd);
+      padding: 2px;
+      border-radius: var(--r-chip);
+      flex-shrink: 0;
+    }
+    .seg-mini button {
+      min-height: 28px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--tx-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-mini button.active { background-color: var(--card); color: var(--tx); }
+
+    .day-strip { display: flex; gap: 4px; margin-top: 8px; }
+    .day-dot {
+      width: 20px; height: 20px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+      background-color: var(--well); border: 1px solid var(--bd); color: var(--tx-muted);
+    }
+    .day-dot.ok { background-color: var(--btn-primary); border-color: var(--btn-primary); color: #FFFFFF; }
+
+    .ledger-toggle { width: 100%; border: none; background: none; color: inherit; cursor: pointer; }
+    .ledger-expand { margin-top: 12px; gap: 8px; }
+
+    .snippets-scroll { display: flex; gap: 8px; overflow-x: auto; }
+    .snippet-chip {
+      flex: 0 0 auto; max-width: 220px; text-align: left;
+      padding: 8px 10px; border-radius: var(--r-chip);
+      border: 1px solid var(--bd); background-color: transparent;
+      color: var(--tx-muted); font-size: 12px; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .snippet-chip:hover { color: var(--tx); border-color: var(--bd-strong); }
+
+    /* Minimal Toast */
+    .toast-stack {
+      position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 95;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .toast-item {
+      background-color: var(--card);
+      border: 1px solid var(--bd-strong);
+      color: var(--tx);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--r-chip);
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
+    .toast-item.out { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
+
+  <!-- Slim 52px Single-Row Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="row-inline" style="min-width:0;">
+        <span id="brandTitle" class="t-h2 truncate">Coach Studio</span>
+        <span id="coachSubtitle" class="meta-text truncate">· Coach</span>
+      </div>
+      <div class="row-inline">
+        <button id="btnTheme" type="button" class="btn btn-ghost btn-ic" onclick="window.toggleTheme()" aria-label="Toggle theme"></button>
+        <button type="button" class="btn btn-ghost btn-ic" onclick="window.resetDemo()" aria-label="Reset demo data" title="Reset demo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-wrap">
+    <!-- 1. COACH VIEW -->
+    <main id="coachView">
+      <div id="triageQueueRoot"></div>
+      <div id="flashCardsRoot"></div>
+    </main>
+
+    <!-- 2. CLIENT SIDE VIEW -->
+    <main id="clientView" class="client-wrap hidden">
+      <div id="clientCheckInRoot"></div>
+      <div id="recapCardRoot"></div>
+    </main>
+  </div>
+
+  <!-- Hidden Shared Photo File Input -->
+  <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePhotoPick(event)" />
+
+  <!-- FIXED BOTTOM BAR (Never Covers Scrollable Content — app-wrap has 112px bottom padding) -->
+  <div class="bottom-dock">
+    <div class="dock-inner">
+      <!-- Coach Dock: Neutral Mode Switch + Ghost + New Client (Primary CTA is Start Giving Reports) -->
+      <div id="coachDock" class="row">
+        <div class="mode-sw" role="tablist" aria-label="Workspace view">
+          <button id="btnModeCoach" type="button" class="active" onclick="window.setAppMode('coach')">Coach</button>
+          <button id="btnModeClient" type="button" onclick="window.setAppMode('client')">Client</button>
+        </div>
+        <button type="button" class="btn btn-ghost" style="flex:1;" onclick="window.openNewClientSheet()">
+          + New client
+        </button>
+      </div>
+
+      <!-- Client Dock: Ghost Coach Switch + THE ONE Primary Filled CTA -->
+      <div id="clientDock" class="row hidden">
+        <button id="clientBackToCoachBtn" type="button" class="btn btn-ghost" onclick="window.setAppMode('coach')">
+          Coach
+        </button>
+        <button id="clientSubmitBtn" type="button" class="btn btn-primary" style="flex:1;min-height:44px;" onclick="window.submitClientCheckIn()">
+          Send check-in
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-by-1 Report Deck Modal -->
+  <div id="reviewSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.RecapRetention.closeReviewSheet()">
+    <div id="reviewSheetBody" class="sheet" role="dialog" aria-modal="true" aria-label="Coach report deck"></div>
+  </div>
+
+  <!-- Add Client Modal -->
+  <div id="newClientBackdrop" class="sheet-backdrop" onclick="if(event.target===this) window.closeNewClientSheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="New client link">
+      <div class="sheet-header row">
+        <h2 class="t-h2">Add client</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="window.closeNewClientSheet()">Close</button>
+      </div>
+
+      <div class="sheet-scroll">
+        <form id="newClientForm" class="col" onsubmit="event.preventDefault(); window.createNewClient();">
+          <input id="ncName" class="inp" type="text" placeholder="Client full name (e.g. Riya Deshpande)" required />
+          <div class="g2">
+            <input id="ncWeight" class="inp tab" type="number" step="0.1" value="68.5" placeholder="Weight (kg)" required />
+            <input id="ncKcal" class="inp tab" type="number" step="10" value="1850" placeholder="Daily kcal" required />
+          </div>
+          <div class="g2">
+            <select id="ncCadence" class="inp">
+              <option value="weekly">Weekly cadence</option>
+              <option value="daily">Daily cadence</option>
+            </select>
+            <input id="ncDeposit" class="inp tab" type="number" step="50" value="500" placeholder="Deposit (₹)" />
+          </div>
+          <input id="ncHabits" class="inp" type="text" value="10,000 steps | Hit kcal | Protein target | 3.5L water | 7.5h sleep | Zero sugar" placeholder="Custom habits separated by |" />
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create client &amp; generate link</button>
+        </form>
+
+        <div id="ncResultBox" class="card border-ok hidden" style="margin-top:12px;">
+          <div class="status-chip chip-ok" style="margin-bottom:8px;">Client link ready</div>
+          <div class="well row" style="padding:8px 12px;">
+            <span id="ncUrlText" class="meta-text tab truncate tx-primary"></span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.copyNewClientUrl()">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Segmented Single Features File -->
+  <script src="./features.js"></script>
+
+  <!-- 2. Dynamic Coach Loader (coaches/<slug>.js -> defaults to coaches/default.js) -->
+  <script>
+    window.STORAGE_PREFIX = "coach_portal_v5_";
+
+    window.FALLBACK_COACH_PROFILE = {
+      slug: "default",
+      brand: "Coach Studio",
+      coachName: "Coach Kabir",
+      accent: "#5C7F3B",
+      theme: "dark",
+      defaultCadence: "weekly",
+      depositAmount: 500,
+      maxBonus: 500,
+      clients: [
+        {
+          id: "c1", name: "Rahul Verma", week: 4, cadence: "weekly",
+          kcalTarget: 2100, kcalToday: 1940, kcalAvg7d: 2020, daysLogged: 5,
+          weekLogDots: [true, true, true, false, true, true, false],
+          weightStart: 78.6, weightPrev: 74.8, weightNow: 74.2, weightGoal: 72.0,
+          habits: [
+            { id: "steps", label: "10,000 steps", done: true },
+            { id: "kcal", label: "2,100 kcal hit", done: true },
+            { id: "prot", label: "145g protein", done: true },
+            { id: "water", label: "3.5L water", done: true },
+            { id: "sleep", label: "7.5h sleep", done: true },
+            { id: "sugar", label: "Zero sugar", done: false }
+          ],
+          habitsDone: 5, habitsTotal: 6, photosUploaded: 2, photosExpected: 3,
+          photoSlots: { front: "uploaded", side: "uploaded", back: null },
+          photoUrls: [], lastPhotoAgo: "6 days ago",
+          streakDays: 14, reviewed: false, lastCheckIn: "Today, 9:12 AM",
+          deposit: 500, deductions: [], streakBonus: 200,
+          coachNote: "Waistline tightened noticeably in the side view—keep protein steady at 145g this week."
+        }
+      ]
+    };
+
+    window.escapeHtml = function (str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    };
+
+    window.showToast = function (msg) {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const item = document.createElement("div");
+      item.className = "toast-item";
+      item.textContent = msg;
+      stack.appendChild(item);
+      while (stack.children.length > 2) stack.firstElementChild.remove();
+      setTimeout(() => {
+        item.classList.add("out");
+        setTimeout(() => item.remove(), 180);
+      }, 2000);
+    };
+
+    function poseSilhouetteSvg(pose) {
+      if (pose === "side") {
+        return `<svg width="36" height="46" viewBox="0 0 100 100" fill="currentColor" opacity="0.5"><circle cx="51" cy="18" r="8"/><path d="M43 30 C43 27, 59 28, 60 35 L58 58 L59 92 L47 92 L45 60 L42 44 Z"/></svg>`;
+      }
+      if (pose === "back") {
+        return `<svg width="36" height="46" viewBox="0 0 100 100" fill="currentColor" opacity="0.5"><circle cx="50" cy="18" r="8"/><path d="M32 32 C32 27, 68 27, 68 32 L72 54 L65 55 L61 38 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L39 38 L35 55 L28 54 Z"/></svg>`;
+      }
+      return `<svg width="36" height="46" viewBox="0 0 100 100" fill="currentColor" opacity="0.5"><circle cx="50" cy="18" r="8"/><path d="M35 32 C35 28, 65 28, 65 32 L69 54 L63 55 L60 39 L58 62 L61 92 L53 92 L50 66 L47 92 L39 92 L42 62 L40 39 L37 55 L31 54 Z"/></svg>`;
+    }
+
+    window.saveAppState = function () {
+      if (!window.APP) return;
+      try {
+        localStorage.setItem(
+          window.STORAGE_PREFIX + window.APP.slug,
+          JSON.stringify({
+            brand: window.APP.brand,
+            coachName: window.APP.coachName,
+            accent: window.APP.accent,
+            theme: window.APP.theme,
+            clients: window.APP.clients
+          })
+        );
+      } catch (_) {}
+    };
+
+    window.activeFilter = "all";
+    window.appMode = "coach";
+    window.lastPhotoInfo = "";
+    window.pendingPhotoPose = "front";
+    window.rawBaseProfile = null;
+
+    let stepHoldT = null, stepHoldI = null, longPressHintShown = false;
+
+    window.initPortalApp = function (profile, loadedSlug) {
+      window.rawBaseProfile = profile;
+      const params = new URLSearchParams(window.location.search);
+      const slug = loadedSlug || profile.slug || "default";
+
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(window.STORAGE_PREFIX + slug);
+        if (raw) saved = JSON.parse(raw);
+      } catch (_) {}
+
+      const accentParam = params.get("accent");
+      const validAccent = accentParam && /^#?[0-9a-f]{6}$/i.test(accentParam)
+        ? (accentParam.startsWith("#") ? accentParam : "#" + accentParam)
+        : null;
+      const themeParam = params.get("theme");
+      const validTheme = themeParam === "dark" || themeParam === "paper" ? themeParam : null;
+      const cadenceParam = params.get("cadence");
+      const validCadence = cadenceParam === "daily" || cadenceParam === "weekly" ? cadenceParam : null;
+      const clientParam = params.get("client");
+      const modeParam = params.get("mode");
+
+      const clients = saved && Array.isArray(saved.clients) && saved.clients.length
+        ? saved.clients
+        : structuredClone(profile.clients || []);
+
+      let activeClientId = clients[0]?.id || null;
+      if (clientParam) {
+        const match = clients.find(
+          (c) => c.id.toLowerCase() === clientParam.toLowerCase() ||
+                 c.name.toLowerCase().includes(clientParam.toLowerCase())
+        );
+        if (match) activeClientId = match.id;
+      }
+
+      window.APP = {
+        slug,
+        brand: params.get("brand") || (saved && saved.brand) || profile.brand,
+        coachName: params.get("coachName") || (saved && saved.coachName) || profile.coachName,
+        accent: validAccent || (saved && saved.accent) || profile.accent || "#5C7F3B",
+        theme: validTheme || (saved && saved.theme) || profile.theme || "dark",
+        defaultCadence: validCadence || profile.defaultCadence || "weekly",
+        depositAmount: profile.depositAmount || 500,
+        maxBonus: profile.maxBonus || 500,
+        lockClient: params.get("lock") === "1",
+        activeClientId,
+        clients
+      };
+
+      window.appMode = modeParam === "client" || clientParam ? "client" : "coach";
+      window.renderApp();
+    };
+
+    function applyBrandAndTheme() {
+      document.documentElement.setAttribute("data-theme", window.APP.theme);
+      document.documentElement.style.setProperty("--accent", window.APP.accent);
+      document.title = `${window.APP.brand} · Check-In Portal`;
+      document.getElementById("brandTitle").textContent = window.APP.brand;
+      document.getElementById("coachSubtitle").textContent = `· ${window.APP.coachName}`;
+      document.getElementById("btnTheme").innerHTML = window.APP.theme === "dark"
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+    }
+
+    function getActiveClient() {
+      return window.APP.clients.find((c) => c.id === window.APP.activeClientId) || window.APP.clients[0];
+    }
+
+    window.setTriageFilter = function (key) {
+      window.activeFilter = key;
+      window.renderCoachView();
+    };
+
+    window.toggleTriageFilter = function (key) {
+      window.activeFilter = window.activeFilter === key ? "all" : key;
+      window.renderCoachView();
+    };
+
+    window.renderCoachView = function () {
+      window.TriageQueue.render("triageQueueRoot", window.APP.clients);
+      window.FlashCard.renderList("flashCardsRoot", window.APP.clients, window.activeFilter);
+    };
+
+    function syncClientCta(c) {
+      const btn = document.getElementById("clientSubmitBtn");
+      if (!btn || !c) return;
+      const left = c.habitsTotal - c.habitsDone;
+      btn.textContent = left === 0 ? "Send check-in ✓" : `Send check-in · ${left} left`;
+    }
+
+    window.renderClientView = function () {
+      const c = getActiveClient();
+      const root = document.getElementById("clientCheckInRoot");
+      if (!c || !root) return;
+      const esc = window.escapeHtml;
+      const delta = +(c.weightNow - c.weightPrev).toFixed(1);
+      const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg`;
+      const missingPhotos = Number(c.photosUploaded) < Number(c.photosExpected);
+
+      if (!Array.isArray(c.habits) || !c.habits.length) {
+        c.habits = [
+          { id: "steps", label: "10,000 steps", done: true },
+          { id: "kcal", label: `${c.kcalTarget} kcal hit`, done: true },
+          { id: "prot", label: "Protein target", done: true },
+          { id: "water", label: "3.5L water", done: false },
+          { id: "sleep", label: "7.5h sleep", done: false },
+          { id: "sugar", label: "Zero sugar", done: false }
+        ];
+      }
+      c.habitsDone = c.habits.filter((h) => h.done).length;
+      c.habitsTotal = c.habits.length;
+      const leftCount = c.habitsTotal - c.habitsDone;
+
+      if (!c.photoSlots) {
+        c.photoSlots = {
+          front: c.photosUploaded >= 1 ? "uploaded" : null,
+          side: c.photosUploaded >= 2 ? "uploaded" : null,
+          back: c.photosUploaded >= 3 ? "uploaded" : null
+        };
+      }
+
+      const kcalPct = Math.min(100, Math.round((Number(c.kcalToday) / Math.max(1, Number(c.kcalTarget))) * 100));
+      const poses = [
+        { key: "front", label: "Front" },
+        { key: "side", label: "Side" },
+        { key: "back", label: "Back" }
+      ];
+
+      root.innerHTML = `
+        <div class="col">
+          <!-- Client Greeting -->
+          <div class="row" style="align-items:flex-start;">
+            <div>
+              <h1 class="client-title">Hi, ${esc(c.name.split(" ")[0])}</h1>
+              <p class="meta-text" style="margin-top:4px;">Week ${c.week} · ${esc(window.APP.coachName)} · ${c.streakDays}d streak</p>
+            </div>
+            ${
+              window.APP.lockClient
+                ? ""
+                : `<select class="inp" style="width:auto;min-height:36px;padding:4px 10px;font-size:13px;" onchange="window.switchClient(this.value)">
+                    ${window.APP.clients
+                      .map((item) => `<option value="${esc(item.id)}" ${item.id === c.id ? "selected" : ""}>${esc(item.name)}</option>`)
+                      .join("")}
+                   </select>`
+            }
+          </div>
+
+          <!-- 1. DAILY HABITS (Single Representation: Number Only, No Duplicate Ring) -->
+          <section class="card col">
+            <div class="row">
+              <h2 class="t-h2">Daily habits</h2>
+              <span id="cHabitStatus" class="status-chip ${leftCount === 0 ? "chip-ok" : "chip-neutral"} tab">
+                ${leftCount === 0 ? `${c.habitsDone}/${c.habitsTotal} complete` : `${c.habitsDone}/${c.habitsTotal} · ${leftCount} left`}
+              </span>
+            </div>
+
+            <div class="g2">
+              ${c.habits
+                .map(
+                  (h, idx) => `
+                <button type="button" class="habit-pill" data-habit-idx="${idx}" aria-pressed="${h.done}" onclick="window.toggleHabit(${idx}, this)">
+                  <span class="h-chk">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                      <polyline class="tick-path" points="20 6 9 17 4 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>${esc(h.label)}</span>
+                </button>`
+                )
+                .join("")}
+            </div>
+          </section>
+
+          <!-- 2. CURRENT WEIGHT (Neutral Card + Size Hierarchy + Last Week Context) -->
+          <section class="card col">
+            <div class="row">
+              <h2 class="t-h2">Current weight</h2>
+              <span id="cWeightDeltaChip" class="status-chip ${delta <= 0 ? "chip-ok" : "chip-danger"} tab">${deltaStr}</span>
+            </div>
+
+            <div class="row" style="padding:4px 0;">
+              <button id="btnStepMinus" type="button" class="step-btn" aria-label="Decrease weight by 0.1 kg">−</button>
+              <div style="text-align:center;">
+                <div>
+                  <span id="cWeightHero" class="t-disp">${Number(c.weightNow).toFixed(1)}</span>
+                  <span class="stat-unit" style="font-size:15px;"> kg</span>
+                </div>
+                <div class="meta-text tab" style="margin-top:6px;">
+                  Last week: ${Number(c.weightPrev).toFixed(1)} kg · Hold − / + to step fast
+                </div>
+              </div>
+              <button id="btnStepPlus" type="button" class="step-btn" aria-label="Increase weight by 0.1 kg">+</button>
+            </div>
+          </section>
+
+          <!-- 3. TODAY'S CALORIES (Single Progress Bar + Ghost Quick-Adjust Buttons) -->
+          <section class="card col">
+            <div class="row">
+              <h2 class="t-h2">Today's calories</h2>
+              <span id="cKcalTargetMeta" class="meta-text tab">${Number(c.kcalToday).toLocaleString()} / ${Number(c.kcalTarget).toLocaleString()} kcal</span>
+            </div>
+
+            <div class="edit-inp-wrap">
+              <input
+                id="clientKcalInput"
+                class="inp tab"
+                type="number"
+                step="10"
+                min="500"
+                max="6000"
+                value="${Number(c.kcalToday)}"
+                oninput="window.updateClientKcal(this)"
+                placeholder="Enter today's calories"
+              />
+              <span class="edit-pencil" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+            </div>
+
+            <div id="cKcalErr" class="meta-text tx-danger hidden">Enter a value between 500 and 6,000 kcal.</div>
+            <div class="bar-track"><div id="cKcalBarFill" class="bar-fill" style="width:${kcalPct}%;"></div></div>
+
+            <!-- Fix 5: Ghost Buttons Side-by-Side (Never Two Filled Buttons) -->
+            <div class="g2">
+              <button type="button" class="btn btn-ghost btn-sm tab" onclick="window.quickSetKcal(${Number(c.kcalTarget)})">
+                Hit target (${Number(c.kcalTarget).toLocaleString()})
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm tab" onclick="window.quickSetKcal(${Math.max(500, Number(c.kcalTarget) - 100)})">
+                100 under (${Math.max(500, Number(c.kcalTarget) - 100).toLocaleString()})
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. PROGRESS PHOTOS (Neutral Card + Red Chip Only If Missing) -->
+          <section class="card ${missingPhotos ? "border-danger" : ""} col">
+            <div class="row">
+              <div>
+                <h2 class="t-h2">Progress photos</h2>
+                <div class="meta-text" style="margin-top:2px;">Last photo: ${esc(c.lastPhotoAgo || "Not uploaded yet")} · Optional</div>
+              </div>
+              <span class="status-chip ${missingPhotos ? "chip-danger" : "chip-ok"} tab">${c.photosUploaded}/${c.photosExpected}</span>
+            </div>
+
+            <div class="pose-grid">
+              ${poses
+                .map((p) => {
+                  const slotVal = c.photoSlots[p.key];
+                  const hasDataImg = typeof slotVal === "string" && slotVal.startsWith("data:image");
+                  const isFilled = Boolean(slotVal);
+                  return `
+                    <button type="button" class="pose-slot ${isFilled ? "filled" : ""}" onclick="window.triggerPoseUpload('${p.key}')">
+                      ${hasDataImg ? `<img src="${esc(slotVal)}" alt="${p.label} pose" />` : poseSilhouetteSvg(p.key)}
+                      <span class="pose-slot-lbl">${p.label}${isFilled ? " ✓" : " +"}</span>
+                    </button>`;
+                })
+                .join("")}
+            </div>
+            ${window.lastPhotoInfo ? `<div class="meta-text tx-ok" style="text-align:center;">${esc(window.lastPhotoInfo)}</div>` : ""}
+          </section>
+
+          <!-- 5. MONTH 2 CREDIT LEDGER (After Photos, Neutral Card Surface) -->
+          ${window.DepositLedger.renderClientLedger(c)}
+
+          <!-- 6. Latest Coach Note -->
+          ${
+            c.coachNote
+              ? `<section class="card col" style="gap:8px;">
+                  <span class="meta-text">Note from ${esc(window.APP.coachName)}</span>
+                  <blockquote class="t-quote">“${esc(c.coachNote)}”</blockquote>
+                 </section>`
+              : ""
+          }
+        </div>
+      `;
+
+      bindWeightStepper(document.getElementById("btnStepMinus"), -0.1);
+      bindWeightStepper(document.getElementById("btnStepPlus"), 0.1);
+      syncClientCta(c);
+    };
+
+    function bindWeightStepper(btn, delta) {
+      if (!btn) return;
+      const stepOnce = () => {
+        const c = getActiveClient();
+        if (!c) return;
+        c.weightNow = Math.max(35, Math.min(220, +(Number(c.weightNow) + delta).toFixed(1)));
+        window.saveAppState();
+
+        const hero = document.getElementById("cWeightHero");
+        if (hero) hero.textContent = c.weightNow.toFixed(1);
+
+        const chip = document.getElementById("cWeightDeltaChip");
+        if (chip) {
+          const d = +(c.weightNow - c.weightPrev).toFixed(1);
+          chip.textContent = `${d > 0 ? "+" : ""}${d.toFixed(1)} kg`;
+          chip.className = `status-chip ${d <= 0 ? "chip-ok" : "chip-danger"} tab`;
+        }
+        if (navigator.vibrate) navigator.vibrate(7);
+      };
+      const stop = () => { clearTimeout(stepHoldT); clearInterval(stepHoldI); };
+      btn.onpointerdown = () => {
+        stepOnce();
+        stepHoldT = setTimeout(() => {
+          if (!longPressHintShown) {
+            longPressHintShown = true;
+            window.showToast("Fast-stepping weight");
+          }
+          stepHoldI = setInterval(stepOnce, 90);
+        }, 340);
+      };
+      btn.onpointerup = btn.onpointerleave = btn.onpointercancel = stop;
+    }
+
+    window.toggleHabit = function (idx, btnEl) {
+      const c = getActiveClient();
+      if (!c || !c.habits[idx]) return;
+      c.habits[idx].done = !c.habits[idx].done;
+      c.habitsDone = c.habits.filter((h) => h.done).length;
+      const leftCount = c.habitsTotal - c.habitsDone;
+      window.saveAppState();
+
+      if (btnEl) btnEl.setAttribute("aria-pressed", String(c.habits[idx].done));
+
+      const status = document.getElementById("cHabitStatus");
+      if (status) {
+        status.className = `status-chip ${leftCount === 0 ? "chip-ok" : "chip-neutral"} tab`;
+        status.textContent = leftCount === 0
+          ? `${c.habitsDone}/${c.habitsTotal} complete`
+          : `${c.habitsDone}/${c.habitsTotal} · ${leftCount} left`;
+      }
+
+      if (navigator.vibrate) navigator.vibrate(leftCount === 0 ? [12, 36, 18] : 8);
+      syncClientCta(c);
+    };
+
+    window.updateClientKcal = function (inputEl) {
+      const c = getActiveClient();
+      const errEl = document.getElementById("cKcalErr");
+      const val = Number(inputEl.value);
+      if (!c || !val || isNaN(val) || val < 500 || val > 6000) {
+        inputEl.classList.add("inp-error");
+        if (errEl) errEl.classList.remove("hidden");
+        return;
+      }
+      inputEl.classList.remove("inp-error");
+      if (errEl) errEl.classList.add("hidden");
+      c.kcalToday = Math.round(val);
+      c.kcalAvg7d = Math.round(((c.kcalAvg7d || val) * 6 + c.kcalToday) / 7);
+      window.saveAppState();
+
+      const pct = Math.min(100, Math.round((c.kcalToday / Math.max(1, Number(c.kcalTarget))) * 100));
+      const meta = document.getElementById("cKcalTargetMeta");
+      const bar = document.getElementById("cKcalBarFill");
+      if (meta) meta.textContent = `${c.kcalToday.toLocaleString()} / ${Number(c.kcalTarget).toLocaleString()} kcal`;
+      if (bar) bar.style.width = `${pct}%`;
+    };
+
+    window.quickSetKcal = function (kcalValue) {
+      const inp = document.getElementById("clientKcalInput");
+      if (!inp) return;
+      inp.value = kcalValue;
+      window.updateClientKcal(inp);
+      window.showToast(`Calories set to ${Number(kcalValue).toLocaleString()} kcal`);
+    };
+
+    window.triggerPoseUpload = function (poseKey) {
+      window.pendingPhotoPose = poseKey || "front";
+      const input = document.getElementById("clientPhotoInput");
+      if (input) input.click();
+    };
+
+    window.handlePhotoPick = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      const c = getActiveClient();
+      if (!file || !c) return;
+      try {
+        window.showToast("Compressing photo...");
+        const { dataUrl, sizeKB } = await window.ImageCompress.compress(file, 1080, 0.75);
+        c.photoSlots = c.photoSlots || { front: null, side: null, back: null };
+        c.photoSlots[window.pendingPhotoPose] = dataUrl;
+        c.photoUrls = Object.values(c.photoSlots).filter((v) => typeof v === "string" && v.startsWith("data:image"));
+        c.photosUploaded = Object.values(c.photoSlots).filter(Boolean).length;
+        c.lastPhotoAgo = "Just now";
+        window.lastPhotoInfo = `${window.pendingPhotoPose[0].toUpperCase() + window.pendingPhotoPose.slice(1)} pose saved (${sizeKB} KB)`;
+        window.saveAppState();
+        window.renderClientView();
+        window.showToast(`Photo saved (${sizeKB} KB)`);
+      } catch (err) {
+        window.showToast(err.message || "Could not process image");
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    window.renderApp = function () {
+      if (!window.APP) return;
+      applyBrandAndTheme();
+      const isCoach = window.appMode === "coach";
+      document.getElementById("btnModeCoach").classList.toggle("active", isCoach);
+      document.getElementById("btnModeClient").classList.toggle("active", !isCoach);
+      document.getElementById("coachView").classList.toggle("hidden", !isCoach);
+      document.getElementById("clientView").classList.toggle("hidden", isCoach);
+      document.getElementById("coachDock").classList.toggle("hidden", !isCoach);
+      document.getElementById("clientDock").classList.toggle("hidden", isCoach);
+      document.getElementById("clientBackToCoachBtn").classList.toggle("hidden", Boolean(window.APP.lockClient));
+
+      if (isCoach) window.renderCoachView();
+      else window.renderClientView();
+    };
+
+    window.setAppMode = function (mode) {
+      if (window.APP.lockClient && mode === "coach") return;
+      window.appMode = mode;
+      window.renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleTheme = function () {
+      window.APP.theme = window.APP.theme === "dark" ? "paper" : "dark";
+      window.saveAppState();
+      applyBrandAndTheme();
+    };
+
+    window.resetDemo = function () {
+      if (!window.APP || !window.rawBaseProfile) return;
+      try { localStorage.removeItem(window.STORAGE_PREFIX + window.APP.slug); } catch (_) {}
+      window.activeFilter = "all";
+      window.lastPhotoInfo = "";
+      document.getElementById("recapCardRoot").innerHTML = "";
+      window.initPortalApp(window.rawBaseProfile, window.APP.slug);
+      window.showToast("Demo data reset");
+    };
+
+    window.switchClient = function (clientId) {
+      window.APP.activeClientId = clientId;
+      window.lastPhotoInfo = "";
+      document.getElementById("recapCardRoot").innerHTML = "";
+      window.renderClientView();
+    };
+
+    window.submitClientCheckIn = function () {
+      const c = getActiveClient();
+      if (!c) return;
+      const kcalEl = document.getElementById("clientKcalInput");
+      if (kcalEl && kcalEl.classList.contains("inp-error")) {
+        kcalEl.focus();
+        window.showToast("Fix calorie value before sending");
+        return;
+      }
+
+      const btn = document.getElementById("clientSubmitBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+
+      setTimeout(() => {
+        c.daysLogged = Math.min(7, Number(c.daysLogged || 0) + 1);
+        if (Array.isArray(c.weekLogDots) && c.weekLogDots.length === 7) c.weekLogDots[6] = true;
+        c.streakDays = Number(c.streakDays || 0) + 1;
+        c.reviewed = false;
+        c.lastCheckIn = "Just now";
+        window.saveAppState();
+
+        if (navigator.vibrate) navigator.vibrate([14, 36, 20]);
+        window.renderClientView();
+        window.RecapRetention.renderClientRecap("recapCardRoot", c);
+        document.getElementById("recapCardRoot").scrollIntoView({ behavior: "smooth", block: "center" });
+        window.showToast(`Check-in sent to ${window.APP.coachName}`);
+        if (btn) btn.disabled = false;
+      }, 260);
+    };
+
+    window.openNewClientSheet = function () {
+      document.getElementById("newClientForm").reset();
+      document.getElementById("ncDeposit").value = window.APP.depositAmount || 500;
+      document.getElementById("ncResultBox").classList.add("hidden");
+      document.getElementById("newClientBackdrop").classList.add("open");
+    };
+
+    window.closeNewClientSheet = function () {
+      document.getElementById("newClientBackdrop").classList.remove("open");
+    };
+
+    window.createNewClient = function () {
+      const name = document.getElementById("ncName").value.trim();
+      if (!name) return;
+      const w = parseFloat(document.getElementById("ncWeight").value) || 68.5;
+      const kcal = parseInt(document.getElementById("ncKcal").value, 10) || 1850;
+      const cadence = document.getElementById("ncCadence").value;
+      const deposit = parseInt(document.getElementById("ncDeposit").value, 10) || 500;
+      const rawHabits = (document.getElementById("ncHabits").value || "")
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const habits = (rawHabits.length ? rawHabits : ["10,000 steps", `${kcal} kcal hit`, "Protein target", "3.5L water", "7.5h sleep", "Zero sugar"])
+        .map((label, idx) => ({ id: `h_${idx}`, label, done: idx === 0 }));
+
+      const newClient = {
+        id: "c_" + Date.now(),
+        name,
+        week: 1,
+        cadence,
+        kcalTarget: kcal,
+        kcalToday: kcal,
+        kcalAvg7d: kcal,
+        daysLogged: 1,
+        weekLogDots: [true, false, false, false, false, false, false],
+        weightStart: w,
+        weightPrev: w,
+        weightNow: w,
+        weightGoal: +(w - 5).toFixed(1),
+        habits,
+        habitsDone: 1,
+        habitsTotal: habits.length,
+        photosUploaded: 0,
+        photosExpected: 3,
+        photoSlots: { front: null, side: null, back: null },
+        photoUrls: [],
+        lastPhotoAgo: "Not uploaded yet",
+        streakDays: 1,
+        reviewed: false,
+        lastCheckIn: "Invited just now",
+        deposit,
+        deductions: [],
+        streakBonus: 0,
+        coachNote: `Welcome to ${window.APP.brand}! Log your starting habits whenever you're ready.`
+      };
+
+      window.APP.clients.unshift(newClient);
+      window.saveAppState();
+      window.renderCoachView();
+
+      const baseOrigin = window.location.origin === "null"
+        ? "https://demo57.vercel.app/"
+        : window.location.origin + window.location.pathname;
+      const url = `${baseOrigin}?c=${encodeURIComponent(window.APP.slug)}&mode=client&client=${encodeURIComponent(name.split(" ")[0])}&lock=1`;
+      document.getElementById("ncUrlText").textContent = url;
+      document.getElementById("ncResultBox").classList.remove("hidden");
+      window.showToast(`Added ${name}`);
+    };
+
+    window.copyNewClientUrl = function () {
+      const txt = document.getElementById("ncUrlText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      window.showToast("Copied client link");
+    };
+
+    /* Boot: dynamically load coaches/<slug>.js (defaults cleanly to coaches/default.js) */
+    (function loadCoachScript() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("c") || params.get("coach") || "default").toLowerCase().trim();
+      const slug = /^[a-z0-9-]+$/.test(raw) ? raw : "default";
+
+      function inject(name, isFallback) {
+        window.COACH_PROFILE = null;
+        const script = document.createElement("script");
+        script.src = `./coaches/${name}.js`;
+        script.onload = () => {
+          if (window.COACH_PROFILE) {
+            window.initPortalApp(window.COACH_PROFILE, name);
+          } else if (!isFallback && name !== "default") {
+            inject("default", true);
+          } else {
+            window.initPortalApp(window.FALLBACK_COACH_PROFILE, "default");
+          }
+        };
+        script.onerror = () => {
+          if (!isFallback && name !== "default") {
+            inject("default", true);
+          } else {
+            window.initPortalApp(window.FALLBACK_COACH_PROFILE, "default");
+          }
+        };
+        document.body.appendChild(script);
+      }
+
+      inject(slug, false);
+    })();
+  </script>
+</body>
+</html>
