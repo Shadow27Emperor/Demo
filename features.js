@@ -1,52 +1,46 @@
 /* ==========================================================================
-   FEATURES.JS — SEGMENTED FEATURE MODULES (Clean Hierarchy Edition)
+   FEATURES.JS — SEGMENTED FEATURE MODULES (Journey + Coach PWA Edition)
    --------------------------------------------------------------------------
    [SEGMENT 1] ImageCompress   — Browser <canvas> photo resizer (~150 KB)
    [SEGMENT 2] DepositLedger   — ₹500 deposit, Hold-to-Confirm -₹100, Credit
    [SEGMENT 3] TriageQueue     — 4 Neutral Tappable Summary Tiles + Filters
-   [SEGMENT 4] FlashCard       — Neutral Cards, Status Chip, 4-Col Grid
-   [SEGMENT 5] RecapRetention  — 1-by-1 Report Deck (Pinned Footer) + Client Recap
+   [SEGMENT 4] FlashCard       — Neutral Cards, 4px Status Border, 4-Col Grid
+   [SEGMENT 5] RecapRetention  — 1-by-1 Report Deck (Pinned Footer) + Swipe
    ========================================================================== */
 
-
-/* ==========================================================================
-   [SEGMENT 1] IMAGE COMPRESS (Browser <canvas> Resizer)
-   ========================================================================== */
+/* [SEGMENT 1] IMAGE COMPRESS */
 window.ImageCompress = {
-  compress(file, maxWidth = 1080, quality = 0.75) {
+  compress(file, maxDim = 900, quality = 0.72) {
     return new Promise((resolve, reject) => {
       if (!file || !file.type.startsWith("image/")) {
         reject(new Error("Choose a valid image file."));
         return;
       }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxWidth / img.width);
-          const width = Math.max(1, Math.round(img.width * scale));
-          const height = Math.max(1, Math.round(img.height * scale));
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL("image/jpeg", quality);
-          const sizeKB = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
-          resolve({ dataUrl, sizeKB, width, height });
-        };
-        img.onerror = () => reject(new Error("Could not decode image."));
-        img.src = e.target.result;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        URL.revokeObjectURL(url);
+        const sizeKB = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+        resolve({ dataUrl, sizeKB, width, height });
       };
-      reader.onerror = () => reject(new Error("Could not read file."));
-      reader.readAsDataURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not decode image."));
+      };
+      img.src = url;
     });
   }
 };
 
-
-/* ==========================================================================
-   [SEGMENT 2] DEPOSIT LEDGER (Neutral Card Surface + Clean Tabular Data)
-   ========================================================================== */
+/* [SEGMENT 2] DEPOSIT LEDGER */
 window.DepositLedger = {
   holdTimer: null,
 
@@ -66,7 +60,7 @@ window.DepositLedger = {
     if (!client) return;
     const summary = this.getSummary(client);
     if (summary.remainingDeposit <= 0) {
-      window.showToast("Deposit balance is already ₹0", "warn");
+      window.showToast("Deposit balance is already ₹0");
       return;
     }
     const actualAmount = Math.min(amount, summary.remainingDeposit);
@@ -78,7 +72,7 @@ window.DepositLedger = {
     if (window.RecapRetention && window.RecapRetention.isDeckOpen()) {
       window.RecapRetention.renderDeckCard(false);
     }
-    window.showToast(`Recorded -₹${actualAmount} for ${client.name.split(" ")[0]}`, "danger");
+    window.showToast(`Recorded -₹${actualAmount} for ${client.name.split(" ")[0]}`);
   },
 
   undoLastDeduction(clientId) {
@@ -90,7 +84,7 @@ window.DepositLedger = {
     if (window.RecapRetention && window.RecapRetention.isDeckOpen()) {
       window.RecapRetention.renderDeckCard(false);
     }
-    window.showToast(`Restored ₹${removed.amount} to ${client.name.split(" ")[0]}`, "ok");
+    window.showToast(`Restored ₹${removed.amount} to ${client.name.split(" ")[0]}`);
   },
 
   bindHoldButtons(container) {
@@ -119,7 +113,7 @@ window.DepositLedger = {
 
       btn.onpointerdown = startHold;
       btn.onpointerup = () => {
-        if (!fired) window.showToast("Hold button to deduct ₹100", "warn");
+        if (!fired) window.showToast("Hold button to deduct ₹100");
         cancelHold();
       };
       btn.onpointerleave = cancelHold;
@@ -127,7 +121,6 @@ window.DepositLedger = {
     });
   },
 
-  /* Neutral Client Card (Zero yellow-on-olive; clean typographic hierarchy) */
   renderClientLedger(client) {
     const s = this.getSummary(client);
     const esc = window.escapeHtml;
@@ -135,31 +128,29 @@ window.DepositLedger = {
       ? s.deductions
           .map(
             (d) => `
-          <div class="row meta-text tab" style="margin-top:8px;">
+          <div class="row meta-text tab" style="margin-top:6px;">
             <span>${esc(d.reason)} · ${esc(d.date)}</span>
             <span class="tx-danger">-₹${d.amount}</span>
           </div>`
           )
           .join("")
-      : `<div class="meta-text" style="margin-top:8px;">No missed-log deductions — full deposit protected.</div>`;
+      : `<div class="meta-text" style="margin-top:6px;">No missed-log deductions — full deposit protected.</div>`;
 
     return `
-      <section class="card">
-        <div class="row" style="margin-bottom:12px;">
-          <h2 class="t-h2">Month 2 Credit</h2>
-          <span class="stat-val tab">₹${s.netCredit}</span>
+      <div class="card ${s.bonus > 0 ? "border-ok" : ""}">
+        <div class="row">
+          <h2>Month 2 credit</h2>
+          <span class="big tab">₹${s.netCredit}</span>
         </div>
-
         <div class="well row meta-text tab">
           <span>Deposit: <strong class="tx-primary">₹${s.deposit}</strong></span>
-          <span>Streak bonus: <strong class="${s.bonus > 0 ? "tx-ok" : "tx-primary"}">+₹${s.bonus}</strong></span>
+          <span>Bonus: <strong class="${s.bonus > 0 ? "tx-ok" : "tx-primary"}">+₹${s.bonus}</strong></span>
         </div>
         ${deductionItems}
-      </section>
+      </div>
     `;
   },
 
-  /* Compact Collapsible Row inside 1-by-1 Coach Report Deck */
   renderCompactDrawerLedger(client, isOpen) {
     const s = this.getSummary(client);
     const esc = window.escapeHtml;
@@ -167,22 +158,22 @@ window.DepositLedger = {
     return `
       <div class="card compact-card">
         <button type="button" class="ledger-toggle row" onclick="window.RecapRetention.toggleLedger()">
-          <span class="t-label">Month 2 Credit</span>
-          <span class="row-inline" style="gap:8px;">
-            <span class="stat-val tab">₹${s.netCredit}</span>
+          <span class="t-label">Month 2 credit</span>
+          <span class="row-inline">
+            <strong class="stat-val tab">₹${s.netCredit}</strong>
             <span class="meta-text">${isOpen ? "Hide" : "Edit"}</span>
           </span>
         </button>
 
         ${
           isOpen
-            ? `<div class="ledger-expand col">
+            ? `<div class="col" style="margin-top:12px;">
                 <div class="well row meta-text tab">
                   <span>Held: <strong class="tx-primary">₹${s.deposit}</strong></span>
                   <span>Deducted: <strong class="${s.totalDeducted > 0 ? "tx-danger" : "tx-primary"}">-₹${s.totalDeducted}</strong></span>
                   <span>Bonus: <strong class="tx-primary">+₹${s.bonus}</strong></span>
                 </div>
-                <div class="row-inline" style="gap:8px;">
+                <div class="row-inline">
                   <button type="button" class="btn btn-ghost btn-hold-danger btn-sm" data-hold-deduct="${esc(client.id)}">
                     <span class="hold-fill" aria-hidden="true"></span>
                     <span class="hold-txt">Hold: -₹100 log</span>
@@ -201,10 +192,7 @@ window.DepositLedger = {
   }
 };
 
-
-/* ==========================================================================
-   [SEGMENT 3] TRIAGE QUEUE (Neutral Summary Tiles + Clean Primary CTA + Chips)
-   ========================================================================== */
+/* [SEGMENT 3] TRIAGE QUEUE */
 window.TriageQueue = {
   isRenewalRisk(c) {
     const ratio = c.habitsTotal ? c.habitsDone / c.habitsTotal : 1;
@@ -249,10 +237,10 @@ window.TriageQueue = {
     };
 
     const summaryCards = [
-      { key: "needs_review", num: counts.needs_review, label: "Needs review", tone: counts.needs_review ? "warn" : "neutral" },
-      { key: "missing_photos", num: counts.missing_photos, label: "Missing photos", tone: counts.missing_photos ? "missing" : "neutral" },
-      { key: "renewal_risk", num: counts.renewal_risk, label: "Renewal risk", tone: counts.renewal_risk ? "danger" : "neutral" },
-      { key: "streak_risk", num: counts.streak_risk, label: "Streak at risk", tone: counts.streak_risk ? "info" : "neutral" }
+      { key: "needs_review", num: counts.needs_review, label: "Review", tone: counts.needs_review ? "warn" : "neutral" },
+      { key: "missing_photos", num: counts.missing_photos, label: "Photos", tone: counts.missing_photos ? "danger" : "neutral" },
+      { key: "renewal_risk", num: counts.renewal_risk, label: "Risk", tone: counts.renewal_risk ? "danger" : "neutral" },
+      { key: "streak_risk", num: counts.streak_risk, label: "Streak", tone: counts.streak_risk ? "warn" : "neutral" }
     ];
 
     const chips = [
@@ -269,7 +257,6 @@ window.TriageQueue = {
       : `Review all clients (${counts.all})`;
 
     root.innerHTML = `
-      <!-- 4 Neutral Tappable Summary Tiles (No Tinted Backgrounds) -->
       <div class="triage-bar" role="tablist" aria-label="Coach triage summary">
         ${summaryCards
           .map(
@@ -288,7 +275,6 @@ window.TriageQueue = {
           .join("")}
       </div>
 
-      <!-- Clean Solid Primary Action (Zero Decorative Texture) -->
       <button
         type="button"
         class="btn btn-primary report-cta"
@@ -299,7 +285,6 @@ window.TriageQueue = {
         <span aria-hidden="true">→</span>
       </button>
 
-      <!-- 8px-Radius Neutral Filter Chips -->
       <div class="chips no-scrollbar" role="tablist" aria-label="Roster filters">
         ${chips
           .map(
@@ -318,11 +303,7 @@ window.TriageQueue = {
   }
 };
 
-
-/* ==========================================================================
-   [SEGMENT 4] FLASH CARD ROSTER
-   Neutral #1E241A Card + Status Chip + Size Hierarchy + 4-Col Row
-   ========================================================================== */
+/* [SEGMENT 4] FLASH CARD ROSTER */
 window.FlashCard = {
   renderList(rootId, clients, filter) {
     const root = document.getElementById(rootId);
@@ -333,8 +314,8 @@ window.FlashCard = {
     if (!filtered.length) {
       root.innerHTML = `
         <div class="card empty-state">
-          <div class="t-h2">All clear in this filter</div>
-          <p class="meta-text" style="margin-top:8px;">No clients match right now. Select All to see your full roster.</p>
+          <h2>All clear in this filter</h2>
+          <p class="meta-text" style="margin-top:6px;">No clients match right now. Tap All to see your full roster.</p>
         </div>
       `;
       return;
@@ -350,8 +331,7 @@ window.FlashCard = {
             const isRisk = window.TriageQueue.isRenewalRisk(c);
             const credit = window.DepositLedger.getSummary(c);
             const kcalVal = Number(isDaily ? c.kcalToday : c.kcalAvg7d).toLocaleString();
-
-            /* Status color ONLY in the small status chip — card stays neutral */
+            const borderClass = isRisk ? "border-danger" : !c.reviewed ? "border-warn" : "border-ok";
             const statusChip = isRisk
               ? `<span class="status-chip chip-danger">Renewal risk</span>`
               : !c.reviewed
@@ -359,21 +339,17 @@ window.FlashCard = {
               : `<span class="status-chip chip-ok">Reviewed</span>`;
 
             return `
-              <article class="card roster-card">
-                <!-- Top Row: 20px/700 Client Name + Small Status Chip + Single Action Button -->
+              <article class="card roster-card ${borderClass}">
                 <div class="row" style="align-items:flex-start;">
                   <div style="min-width:0;">
-                    <div class="row-inline" style="flex-wrap:wrap;gap:8px;">
+                    <div class="row-inline" style="flex-wrap:wrap;">
                       <h2 class="client-title truncate">${esc(c.name)}</h2>
                       ${statusChip}
                     </div>
-                    <!-- 12px/400 Muted Meta Line -->
                     <div class="meta-text tab" style="margin-top:4px;">
-                      Wk ${c.week} · ${c.streakDays}d streak · ${esc(c.lastCheckIn || "Recently")}
+                      Wk ${c.week}/${c.programWeeks || 10} · ${c.streakDays}d streak · ${esc(c.lastCheckIn || "Recently")}
                     </div>
                   </div>
-
-                  <!-- One Filled Button for Pending; Ghost for Already Reviewed -->
                   <button
                     type="button"
                     class="btn ${!c.reviewed ? "btn-primary" : "btn-ghost"} btn-sm"
@@ -381,11 +357,10 @@ window.FlashCard = {
                   >${!c.reviewed ? "Review" : "Open"}</button>
                 </div>
 
-                <!-- Fixed 4-Column Stats Row on ONE Line: calories | weight | photos | ₹credit -->
                 <div class="stats-grid tab">
                   <div class="stat-cell">${kcalVal} <span class="stat-unit">kcal</span></div>
                   <div class="stat-cell">${Number(c.weightNow).toFixed(1)} <span class="stat-unit">kg</span></div>
-                  <div class="stat-cell ${missingPhotos ? "tx-missing" : ""}">${c.photosUploaded}/${c.photosExpected} <span class="stat-unit">photos</span></div>
+                  <div class="stat-cell ${missingPhotos ? "tx-danger" : ""}">${c.photosUploaded}/${c.photosExpected} <span class="stat-unit">photos</span></div>
                   <div class="stat-cell stat-money">₹${credit.netCredit}</div>
                 </div>
               </article>
@@ -410,14 +385,15 @@ window.FlashCard = {
   saveKcalFromDeck(clientId, rawVal) {
     const inp = document.getElementById("deckKcalInp");
     const val = Number(rawVal);
-    if (!val || isNaN(val) || val < 500 || val > 6000) {
+    if (!val || isNaN(val) || val < 300 || val > 6000) {
       if (inp) inp.classList.add("inp-error");
-      window.showToast("Enter calories between 500 and 6,000", "danger");
+      window.showToast("Enter calories between 300 and 6,000");
       return;
     }
     const client = window.APP.clients.find((c) => c.id === clientId);
     if (!client) return;
     client.kcalToday = Math.round(val);
+    client.meals = [client.kcalToday];
     client.kcalAvg7d = Math.round(((client.kcalAvg7d || val) * 6 + client.kcalToday) / 7);
     client.daysLogged = Math.min(7, Number(client.daysLogged || 0) + 1);
     if (Array.isArray(client.weekLogDots) && client.weekLogDots.length === 7) {
@@ -429,14 +405,11 @@ window.FlashCard = {
       window.RecapRetention.showKcalEditor = false;
       window.RecapRetention.renderDeckCard(false);
     }
-    window.showToast(`Logged ${client.kcalToday.toLocaleString()} kcal`, "ok");
+    window.showToast(`Logged ${client.kcalToday.toLocaleString()} kcal`);
   }
 };
 
-
-/* ==========================================================================
-   [SEGMENT 5] RECAP & RETENTION (1-by-1 Report Deck with Pinned Footer + Recap)
-   ========================================================================== */
+/* [SEGMENT 5] RECAP & RETENTION */
 window.RecapRetention = {
   deckQueue: [],
   deckIndex: 0,
@@ -462,7 +435,7 @@ window.RecapRetention = {
       ? pending
       : window.TriageQueue.filterClients(window.APP.clients, window.activeFilter);
     if (!list.length) {
-      window.showToast("No clients available to review", "warn");
+      window.showToast("No clients available to review");
       return;
     }
     this.deckQueue = list.map((c) => c.id);
@@ -567,6 +540,7 @@ window.RecapRetention = {
     const dots = Array.isArray(client.weekLogDots) && client.weekLogDots.length === 7
       ? client.weekLogDots
       : [true, true, true, false, true, false, false];
+    const borderClass = isRisk ? "border-danger" : !client.reviewed ? "border-warn" : "border-ok";
 
     const photosHtml =
       Array.isArray(client.photoUrls) && client.photoUrls.length
@@ -576,29 +550,26 @@ window.RecapRetention = {
         : "";
 
     container.innerHTML = `
-      <!-- Fixed Sheet Top Header -->
       <div class="sheet-header row">
-        <div class="row-inline" style="gap:8px;">
+        <div class="row-inline">
           <span class="status-chip chip-neutral tab">${pos} of ${total}</span>
           ${this.deckIndex > 0 ? `<button type="button" class="btn btn-text btn-sm" onclick="window.RecapRetention.stepDeck(-1)">← Prev</button>` : ""}
           ${!isLast ? `<button type="button" class="btn btn-text btn-sm" onclick="window.RecapRetention.stepDeck(1)">Skip →</button>` : ""}
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="window.RecapRetention.closeReviewSheet()" aria-label="Close">Close</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="window.RecapRetention.closeReviewSheet()">Close</button>
       </div>
 
-      <!-- Scrollable Deck Content (Never Overlapped by Footer) -->
       <div class="sheet-scroll">
         <div id="activeDeckCard" class="col ${animateSlide ? "deck-slide" : ""}">
-          <!-- Neutral Client Identity Card -->
-          <div class="card">
+          <div class="card ${borderClass}">
             <div class="row" style="align-items:flex-start;">
               <div style="min-width:0;">
-                <div class="row-inline" style="flex-wrap:wrap;gap:8px;">
+                <div class="row-inline" style="flex-wrap:wrap;">
                   <h2 class="client-title">${esc(client.name)}</h2>
                   ${isRisk ? `<span class="status-chip chip-danger">Renewal risk</span>` : ""}
                 </div>
                 <div class="meta-text tab" style="margin-top:4px;">
-                  Wk ${client.week} · ${client.streakDays}d streak · ${esc(client.lastCheckIn || "Recently")} · ${client.habitsDone}/${client.habitsTotal} habits
+                  Wk ${client.week}/${client.programWeeks || 10} · ${client.streakDays}d streak · ${esc(client.lastCheckIn || "Recently")} · ${client.habitsDone}/${client.habitsTotal} habits
                 </div>
               </div>
               <div class="seg-mini" role="tablist" aria-label="Cadence view">
@@ -608,26 +579,25 @@ window.RecapRetention = {
             </div>
           </div>
 
-          <!-- Neutral 2-Col Data Tiles (Size Hierarchy, Zero Tinted Backgrounds) -->
           <div class="g2">
             <div class="card">
-              <div class="row" style="margin-bottom:8px;">
-                <span class="meta-text">${isDaily ? "Today kcal" : "7-day avg kcal"}</span>
+              <div class="row" style="margin-bottom:6px;">
+                <span class="meta-text">${isDaily ? "Today kcal" : "7-day avg"}</span>
                 <button type="button" class="btn-inline-link" onclick="window.RecapRetention.toggleKcalEditor()">+ Log</button>
               </div>
               <div class="stat-val tab">${Number(isDaily ? client.kcalToday : client.kcalAvg7d).toLocaleString()} <span class="stat-unit">/ ${Number(client.kcalTarget).toLocaleString()}</span></div>
               ${
                 isDaily
                   ? `<div class="day-strip">${dots.map((ok, i) => `<span class="day-dot ${ok ? "ok" : ""}">${dayLetters[i]}</span>`).join("")}</div>`
-                  : `<div class="meta-text tab" style="margin-top:8px;">Logged ${client.daysLogged}/7 days</div>`
+                  : `<div class="meta-text tab" style="margin-top:6px;">Logged ${client.daysLogged}/7 days</div>`
               }
             </div>
 
             <div class="card">
-              <div class="meta-text" style="margin-bottom:8px;">Weight</div>
+              <div class="meta-text" style="margin-bottom:6px;">Weight</div>
               <div class="stat-val tab">${Number(client.weightNow).toFixed(1)} <span class="stat-unit">kg</span></div>
-              <div class="meta-text tab" style="margin-top:8px;">
-                Last wk ${Number(client.weightPrev).toFixed(1)} · <span class="${delta <= 0 ? "tx-ok" : "tx-danger"}">${deltaStr}</span>
+              <div class="meta-text tab" style="margin-top:6px;">
+                Prev ${Number(client.weightPrev).toFixed(1)} · <span class="${delta <= 0 ? "tx-ok" : "tx-danger"}">${deltaStr}</span>
               </div>
             </div>
           </div>
@@ -635,28 +605,25 @@ window.RecapRetention = {
           ${
             this.showKcalEditor
               ? `<form class="card row" onsubmit="event.preventDefault(); window.FlashCard.saveKcalFromDeck('${esc(client.id)}', document.getElementById('deckKcalInp').value);">
-                  <input id="deckKcalInp" class="inp tab" type="number" min="500" max="6000" step="10" value="${Number(client.kcalToday)}" placeholder="WhatsApp kcal" required />
+                  <input id="deckKcalInp" class="inp tab" type="number" min="300" max="6000" step="10" value="${Number(client.kcalToday)}" placeholder="WhatsApp kcal" required />
                   <button type="submit" class="btn btn-ghost btn-sm">Save</button>
                 </form>`
               : ""
           }
 
-          <!-- Neutral Photos Card (Orange Chip if Missing) -->
           <div class="card compact-card">
             <div class="row">
               <div>
                 <span class="t-label">Weekly photos</span>
                 <span class="meta-text"> · Last: ${esc(client.lastPhotoAgo || "Never")}</span>
               </div>
-              <span class="status-chip ${missingPhotos ? "chip-missing" : "chip-ok"} tab">${client.photosUploaded}/${client.photosExpected} ${missingPhotos ? "Missing" : "Complete"}</span>
+              <span class="status-chip ${missingPhotos ? "chip-danger" : "chip-ok"} tab">${client.photosUploaded}/${client.photosExpected} ${missingPhotos ? "Missing" : "Done"}</span>
             </div>
             ${photosHtml}
           </div>
 
-          <!-- Neutral Collapsible Credit Ledger -->
           ${window.DepositLedger.renderCompactDrawerLedger(client, this.ledgerExpanded)}
 
-          <!-- Ghost Quick Reply Chips + Note Textarea -->
           <div class="snippets-scroll no-scrollbar">
             ${this.quickReplies
               .map(
@@ -672,7 +639,6 @@ window.RecapRetention = {
         </div>
       </div>
 
-      <!-- Pinned Sheet Footer (One Ghost Action + One Primary Filled Action) -->
       <div class="sheet-footer row">
         <button type="button" class="btn btn-ghost" onclick="window.RecapRetention.copyReplyForWhatsApp()">Copy WA</button>
         <button id="deckSendBtn" type="button" class="btn btn-primary" style="flex:1;" onclick="window.RecapRetention.sendAndAdvance('${esc(client.id)}')">
@@ -733,13 +699,13 @@ window.RecapRetention = {
     const box = document.getElementById("rvNoteInput");
     const text = box ? box.value.trim() : "";
     if (!text) {
-      window.showToast("Tap a quick reply or type a note first", "warn");
+      window.showToast("Tap a quick reply or type a note first");
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
-    window.showToast("Copied report for WhatsApp", "ok");
+    window.showToast("Copied report for WhatsApp");
   },
 
   sendAndAdvance(clientId) {
@@ -756,35 +722,8 @@ window.RecapRetention = {
       this.reportsSentCount += 1;
       window.saveAppState();
       window.renderApp();
-      window.showToast(`Report sent to ${client.name.split(" ")[0]}`, "ok");
+      window.showToast(`Report sent to ${client.name.split(" ")[0]}`);
     }
     setTimeout(() => this.stepDeck(1), 200);
-  },
-
-  renderClientRecap(rootId, client) {
-    const root = document.getElementById(rootId);
-    if (!root || !client) return;
-    const esc = window.escapeHtml;
-    const delta = +(client.weightNow - client.weightPrev).toFixed(1);
-    const deltaStr = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg`;
-    const credit = window.DepositLedger.getSummary(client);
-
-    root.innerHTML = `
-      <div class="card deck-slide" style="margin-top:12px;">
-        <div class="row" style="margin-bottom:8px;">
-          <span class="status-chip chip-ok">Sent to ${esc(window.APP.coachName)}</span>
-          <span class="meta-text tab">${client.streakDays}d streak</span>
-        </div>
-        <h2 class="t-h2">Week ${client.week} check-in logged</h2>
-        <p class="meta-text" style="margin-top:4px;">${esc(window.APP.coachName)} usually replies within 24h.</p>
-
-        <div class="stats-grid tab" style="margin-top:12px;">
-          <div class="stat-cell">${Number(client.weightNow).toFixed(1)} <span class="stat-unit">kg</span></div>
-          <div class="stat-cell ${delta <= 0 ? "tx-ok" : "tx-danger"}">${deltaStr}</div>
-          <div class="stat-cell">${client.habitsDone}/${client.habitsTotal} <span class="stat-unit">habits</span></div>
-          <div class="stat-cell stat-money">₹${credit.netCredit}</div>
-        </div>
-      </div>
-    `;
   }
 };

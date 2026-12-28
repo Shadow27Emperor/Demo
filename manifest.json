@@ -1,0 +1,25 @@
+{
+  "name": "Coach Studio \u2014 Journey Check-In",
+  "short_name": "Journey",
+  "description": "10-week fitness journey tracker, daily meal & photo check-ins, and 1-by-1 coach review portal.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12150D",
+  "theme_color": "#2F3A1C",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
